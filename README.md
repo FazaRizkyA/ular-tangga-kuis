@@ -74,11 +74,13 @@ soal diambil dari mapel lain pada tingkat yang sama; baru setelah ke-300 soal ti
 | | |
 | --- | --- |
 | ![Menu utama: papan nama stan pasar malam dengan untaian bohlam](docs/gambar/menu.png) | ![Layar Daftar Pemain: mode, jumlah pemain, kesulitan, nama, kategori soal](docs/gambar/pilih_pemain.png) |
-| **Menu utama** | **Daftar pemain**: mode Pass & Play / vs Bot, 2-4 pemain, kesulitan, kategori |
+| **Menu utama** (versi 1.4) | **Daftar pemain**: mode, 2-4 pemain, kesulitan, kategori; 100 soal per mapel tiap kesulitan |
 | ![Permainan tingkat Sulit dengan 8 ular, papan skor, soal Sejarah Indonesia](docs/gambar/permainan_sulit.png) | ![Papan tingkat Mudah: 6 tangga dan 3 ular](docs/gambar/papan_mudah.png) |
 | **Tingkat Sulit**: 8 ular, 4 tangga | **Tingkat Mudah**: 6 tangga, 3 ular |
-| ![Soal Matematika dengan pecahan bersusun](docs/gambar/rumus_pecahan.png) | ![Dadu 3D berguling di atas papan](docs/gambar/dadu_3d.png) |
-| **Rumus ditulis bersusun**: pecahan, pangkat, akar | **Dadu 3D** hasil render Blender |
+| ![Soal fungsi invers dengan pilihan jawaban berupa pecahan bersusun](docs/gambar/rumus_pecahan.png) | ![Soal fungsi invers dengan pangkat -1 ditulis di atas](docs/gambar/rumus_invers.png) |
+| **Rumus ditulis bersusun**: pecahan bergaris di pilihan jawaban | **Fungsi invers**: f<sup>-1</sup>(x) ditulis seperti di buku |
+| ![Dadu 3D berguling di atas papan, soal invers baru dijawab benar](docs/gambar/dadu_3d.png) | ![Jawaban salah: kunci ditandai hijau, giliran pindah](docs/gambar/jawaban_salah.png) |
+| **Dadu 3D** hasil render Blender | **Jawaban salah**: kunci ditunjukkan, giliran pindah |
 | ![Bidak berjalan dengan jalur yang menyala](docs/gambar/bidak_berjalan.png) | ![Layar pemenang dengan peringkat dan pita juara](docs/gambar/pemenang.png) |
 | **Jalur bidak menyala** petak demi petak | **Layar pemenang** + Main Lagi |
 
