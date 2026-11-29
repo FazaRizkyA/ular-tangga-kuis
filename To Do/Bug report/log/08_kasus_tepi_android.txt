@@ -1,0 +1,11 @@
+1. Back di menu -> menu konfirmasi False berjalan True
+2. P1='Bot 1' vs bot -> setup [('Bot 1', '', True), ('Bot 1', 'Nama sudah dipakai', False)]
+3. tempel 50 huruf -> panjang 50 (MAKS_KETIK 20 )
+4. kolom tersembunyi: Pemain 4 fokus [False, False, False, False]
+5. nama emoji diterima? -> main '😀👍'
+6. waktu saat konfirmasi 30 -> 30
+7. jawab saat dialog: None MENJAWAB
+8. QUIT pertama: konfirmasi True berjalan True
+10. gulir log 0
+11. timeout -> HASIL_JAWABAN None
+12. skala 0.8 geser (0, 96) rect kolom logis <rect(470, 282, 320, 42)>

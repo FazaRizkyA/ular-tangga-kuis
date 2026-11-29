@@ -1,0 +1,9 @@
+ronde 0: pass Mudah 2 pemain Matematika -> Pemain 2 menang, 6727 frame
+ronde 1: bot Sedang 3 pemain Matematika -> Bot 2 menang, 5143 frame
+ronde 2: pass Sulit 4 pemain Matematika -> Pemain 4 menang, 6169 frame
+ronde 3: bot Mudah 2 pemain Penjas Orkes -> Andi3 menang, 3778 frame
+ronde 4: pass Sedang 3 pemain Penjas Orkes -> Andi4 menang, 7072 frame
+ronde 5: bot Sulit 4 pemain Penjas Orkes -> Andi5 menang, 21568 frame
+ronde 6: pass Mudah 2 pemain Sejarah Indonesia -> Andi6 menang, 2195 frame
+ronde 7: bot Sedang 3 pemain Sejarah Indonesia -> Bot 2 menang, 7602 frame
+SEMUA RONDE OK

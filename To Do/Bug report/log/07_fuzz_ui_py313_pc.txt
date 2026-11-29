@@ -1,0 +1,4 @@
+# py313 pc seed 3, 20000 frame
+IS_ANDROID False window (962, 541) skala 1.0 geser (0, 0)
+frames=20000 layar=['cara', 'main', 'menu', 'setup'] permainan_selesai=0
+Tanpa crash.

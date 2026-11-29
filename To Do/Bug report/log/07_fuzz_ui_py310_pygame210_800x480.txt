@@ -1,0 +1,4 @@
+# py310_pygame210 800x480 seed 3, 20000 frame
+IS_ANDROID True window (800, 480) skala 0.625 geser (0, 15)
+frames=20000 layar=['cara', 'main', 'menu', 'setup'] permainan_selesai=0
+Tanpa crash.

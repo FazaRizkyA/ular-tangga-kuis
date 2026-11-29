@@ -5,6 +5,9 @@
 
 # Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.4
 
+> **Baru:** hasil pengujian pencarian bug (PC & Android, 17.264 permainan + 400.000 frame UI) ada di
+> [bagian paling bawah](#pengujian-pencarian-bug-pc--android) dan laporan lengkapnya di [`To Do/Bug report/`](../To%20Do/Bug%20report/README.md).
+
 Dijalankan 29-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 208 detik).
 
 **3960 permainan penuh** dimainkan otomatis (360 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 4 kategori soal x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 72 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
@@ -66,3 +69,55 @@ dan tanpa pesan error** (total sekitar 460 ribu frame, 13 menit).
 - Dadu adil: tiap angka muncul 16,6-16,8% dari 261.529 lemparan (teori 16,67%).
 - Soal tidak pernah berulang walau dipakai ribuan giliran; saat soal satu mapel habis, soal dipinjam dari mapel lain pada
   tingkat yang sama, dan baru diacak ulang setelah 300 soal tingkat itu habis.
+
+---
+
+## Pengujian pencarian bug (PC & Android)
+
+| | |
+| --- | --- |
+| **Hari, tanggal** | Minggu, 29 November 2026 |
+| **Jam** | 22.48 – 23.42 WIB (15.48 – 16.42 UTC), sekitar 54 menit |
+| **Versi game** | 1.4 |
+| **Lingkungan** | Python 3.13 + pygame 2.6.1, dan Python 3.10 + pygame 2.1.0 (setara APK), tanpa layar (driver dummy) |
+| **Android** | Diemulasikan (`IS_ANDROID = True`) di 2400×1080, 1600×720, 1280×800, 800×480, 1080×2400 |
+| **Laporan lengkap** | [`To Do/Bug report/README.md`](../To%20Do/Bug%20report/README.md) (log mentah, gambar bukti, skrip) |
+
+### Total simulasi
+
+| Simulasi | Jumlah | Hasil |
+| --- | --- | --- |
+| Uji logika bawaan (`alat/uji_logika.py`) | 66 kasus × 3 kali | Semua lulus |
+| Uji massal bawaan (`alat/uji_massal.py 1000`) | 1.100 permainan × 2 = **2.200 permainan** | 0 pelanggaran |
+| Fuzz logika: aksi acak ke `GameManager`, termasuk klik di state yang salah | **15.000 permainan** | 0 pelanggaran |
+| Pemain simulasi mengetuk layar (PC & Android) sampai menang, Main Lagi, Menu, Back | **64 permainan** | Semua selesai |
+| Fuzz antarmuka: klik/sentuh, tombol, teks, gulir, QUIT, Back acak | 20 putaran × 20.000 = **400.000 frame** | Tanpa crash |
+| Kasus tepi terarah (nama, emoji, tempel teks, Back, dialog, waktu habis) | 11 kasus × 4 putaran | 5 temuan |
+| Verifikasi ulang kunci jawaban Matematika (sympy) | 300 soal | 300/300 benar |
+| Audit isi `soal.json` | 900 soal | Bersih |
+| **Total** | **17.264 permainan penuh + 400.000 frame UI** | **0 crash, 0 kesalahan logika** |
+
+### Hasil
+
+- **Tidak ada crash** di PC maupun Android, termasuk di Python 3.10 + pygame 2.1.0 seperti di APK.
+- **Logika permainan benar 100%.** Posisi, skor, giliran, pantulan di 64, tangga/ular, pemenang, dan Main Lagi
+  semuanya cocok dengan wasit independen.
+- **Kunci jawaban benar.** 300/300 soal Matematika dihitung ulang dan cocok, dan tidak ada soal kembar atau terpotong di layar.
+- **Ditemukan 5 bug kecil** di input nama dan **4 catatan Android**. Tidak ada yang membuat game crash:
+
+| Kode | Temuan | Platform |
+| --- | --- | --- |
+| BUG-1 | Nama pemain 1 = "Bot 1" di VS BOT: error muncul di kolom bot yang terkunci | PC & Android |
+| BUG-2 | Nama dengan huruf lebar meluber keluar kolom | PC & Android |
+| BUG-3 | Teks tempelan melewati batas 20 karakter | PC & Android |
+| BUG-4 | Emoji di nama tampil sebagai kotak kosong | PC & Android |
+| BUG-5 | Nama 12 huruf lebar hampir menabrak kolom PETAK di layar pemenang | PC & Android |
+| AND-1 | Tombol Back di Menu Utama tidak bereaksi | Android |
+| AND-2 | Target sentuh kecil (tombol SUARA sekitar 14 dp, pedoman 48 dp) | Android |
+| AND-3 | Posisi panel keyboard memakai koordinat logis | Android |
+| AND-4 | Perlu dicoba di HP: keluar lalu masuk lagi ke aplikasi | Android |
+
+Detail, langkah reproduksi, gambar bukti, dan saran perbaikan ada di [`To Do/Bug report/README.md`](../To%20Do/Bug%20report/README.md).
+
+> Catatan: bagian atas file ini ditulis otomatis oleh `alat/uji_massal.py`. Bila skrip itu dijalankan lagi, bagian
+> pencarian bug ini perlu ditambahkan ulang (salinannya ada di laporan bug).
