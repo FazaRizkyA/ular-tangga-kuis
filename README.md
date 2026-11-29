@@ -14,6 +14,33 @@ Game papan edukasi ular tangga berbasis kuis untuk **Windows dan Android**, 100%
 Versi terbaru: **1.4**.
 Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 
+### Sekilas
+
+| | |
+| --- | --- |
+| **Platform** | Windows 10/11 (installer .exe) dan Android 7.0+ (APK), 100% offline |
+| **Bank soal** | 900 soal: 3 kesulitan x 3 mapel x 100 (Matematika, Penjas Orkes, Sejarah Indonesia) |
+| **Mode** | Pass & Play 2-4 pemain atau vs Bot; kesulitan Mudah / Sedang / Sulit |
+| **OOP** | Encapsulation, Inheritance, Polymorphism, ditandai komentar di kode |
+| **Pengujian** | 65 uji logika lulus · 3.960 permainan simulasi, **0 pelanggaran** · 36 permainan lewat tampilan tanpa crash · APK diuji di emulator Android 13 |
+
+### Pintasan
+
+| Ingin melihat... | Buka |
+| --- | --- |
+| Unduh game | [Releases terbaru](https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest) · [cara pasang](#unduh) |
+| Hasil pengujian lengkap | [docs/HASIL_UJI.md](docs/HASIL_UJI.md) · [ringkasan](#pengujian) |
+| Penerapan OOP | [penjelasan](#di-mana-prinsip-oop-berada-untuk-tanya-jawab) · [pemain.py](pemain.py) (Pemain, Bot) · [petak.py](petak.py) (Petak + turunan) |
+| Exception handling | [penjelasan](#exception-handling) · [soal.py](soal.py) (`BankSoal.muat()`) |
+| Alur permainan (game state) | [game.py](game.py) (`GameManager`) |
+| Bank soal | [soal.json](soal.json) · naskah Penjas & Sejarah: [aset_sumber/soal/](aset_sumber/soal/) · pembuat soal Matematika: [alat/buat_soal_mtk.py](alat/buat_soal_mtk.py) |
+| Aturan kesulitan, letak ular & tangga | [config.py](config.py) (`KESULITAN`) |
+| Tampilan & program utama | [main.py](main.py) (`App`) · [tampilan.py](tampilan.py) · [rumus.py](rumus.py) |
+| Alat uji | [alat/uji_logika.py](alat/uji_logika.py) · [alat/uji_massal.py](alat/uji_massal.py) · [alat/uji_simulasi.py](alat/uji_simulasi.py) |
+| Build installer & APK | [cara build](#cara-build-installer) · [installer.iss](installer.iss) · [buildozer.spec](buildozer.spec) · [workflow APK](.github/workflows/android.yml) |
+| Peran anggota | [anggota & peran](#anggota--peran) |
+| Struktur folder & riwayat versi | [struktur](#struktur) · [riwayat versi](#riwayat-versi) |
+
 Setiap giliran dimulai dengan satu soal pilihan ganda (waktu 30 detik). Jawaban benar memberi +10 poin
 dan membuka tombol **Kocok Dadu**; jawaban salah membuat giliran dilewati. Tangga: naik +5 poin.
 Ular: turun. Pemain pertama yang mendarat **tepat** di petak 64 menang (kelebihan langkah memantul).
