@@ -8,7 +8,7 @@ package.domain = id.sch.smkkrian1
 
 source.dir = .
 source.include_exts = py,png,jpg,ttf,wav,ogg,json,txt,ico
-source.exclude_dirs = venv,build,dist,alat,aset_sumber,docs,.impeccable,.github,__pycache__,bin,.buildozer,To Do
+source.exclude_dirs = venv,build,dist,alat,aset_sumber,docs,.impeccable,.github,__pycache__,bin,.buildozer
 source.exclude_patterns = *.spec,*.iss,*.bat,*.md,LICENSE
 
 # Nomor versi diambil dari config.py (VERSI), sama dengan versi Windows

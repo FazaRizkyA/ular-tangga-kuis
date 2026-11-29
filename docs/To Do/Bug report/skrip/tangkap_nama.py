@@ -1,8 +1,8 @@
 """Tangkapan layar Setup/Game/Pemenang dengan nama lebar, emoji, dan huruf beraksen.
-Jalankan:  python "To Do/Bug report/skrip/tangkap_nama.py" <folder_keluaran>
+Jalankan:  python "docs/To Do/Bug report/skrip/tangkap_nama.py" <folder_keluaran>
 """
 import os, sys
-AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
 OUT = sys.argv[1]
 import pygame, main as M

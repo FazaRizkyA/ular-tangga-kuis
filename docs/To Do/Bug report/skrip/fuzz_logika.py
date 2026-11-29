@@ -1,9 +1,9 @@
 """Fuzz GameManager: method dipanggil dalam urutan ACAK (termasuk di state yang salah)
 dan setiap langkah dibandingkan dengan wasit independen (posisi, skor, giliran, pemenang).
-Jalankan:  python "To Do/Bug report/skrip/fuzz_logika.py" [seed]
+Jalankan:  python "docs/To Do/Bug report/skrip/fuzz_logika.py" [seed]
 """
 import os, sys, random
-AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
 os.environ["SDL_VIDEODRIVER"] = "dummy"
 import pygame; pygame.init()
 from config import KESULITAN, KATEGORI, JUMLAH_PETAK, SKOR_BENAR, BONUS_TANGGA

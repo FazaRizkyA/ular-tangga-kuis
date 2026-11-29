@@ -7,7 +7,7 @@
 | **Versi game** | 1.4 |
 | **Platform diuji** | PC (Windows/Linux) dan Android (emulasi) |
 | **Total** | **17.264 permainan penuh + 400.000 frame UI**, 0 crash, 0 kesalahan logika |
-| **Ringkasan juga di** | [`docs/HASIL_UJI.md`](../../docs/HASIL_UJI.md#pengujian-pencarian-bug-pc--android) |
+| **Ringkasan juga di** | [`docs/HASIL_UJI.md`](../../HASIL_UJI.md#pengujian-pencarian-bug-pc--android) |
 
 Pengujian dilakukan sebanyak mungkin untuk mencari bug atau error: logika permainan, bank soal,
 tampilan/input, dan versi Android. Isi folder ini:
@@ -18,8 +18,7 @@ tampilan/input, dan versi Android. Isi folder ini:
 | [`gambar/`](gambar/) | Tangkapan layar bukti bug |
 | [`skrip/`](skrip/) | Skrip uji yang dipakai, bisa dijalankan ulang (cara di bagian bawah) |
 
-> Folder `To Do` dikecualikan dari APK lewat `source.exclude_dirs` di `buildozer.spec`.
-> Installer Windows tidak terpengaruh karena PyInstaller hanya membawa `main.py`, `assets/`, `soal.json`, dan `icon.ico`.
+> Folder ini berada di `docs/`, yang sudah dikecualikan dari APK (`buildozer.spec`) dan tidak dibawa installer Windows.
 
 ---
 
@@ -271,15 +270,15 @@ Jalankan dari folder utama repo. Gunakan driver dummy agar tidak butuh layar:
 export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy     # Windows (PowerShell): $env:SDL_VIDEODRIVER="dummy"
 pip install pygame sympy
 
-python "To Do/Bug report/skrip/audit_data.py"
-python "To Do/Bug report/skrip/cek_mtk.py"
-python "To Do/Bug report/skrip/fuzz_logika.py" 7
-python "To Do/Bug report/skrip/fuzz_ui.py" pc 3 20000
-python "To Do/Bug report/skrip/fuzz_ui.py" 2400x1080 3 20000     # emulasi Android
-python "To Do/Bug report/skrip/kasus.py"                          # PC
-python "To Do/Bug report/skrip/kasus.py" android                  # emulasi Android
-python "To Do/Bug report/skrip/main_sentuh.py" 800x480 8
-python "To Do/Bug report/skrip/tangkap_android.py" 2400x1080 layar.png
+python "docs/To Do/Bug report/skrip/audit_data.py"
+python "docs/To Do/Bug report/skrip/cek_mtk.py"
+python "docs/To Do/Bug report/skrip/fuzz_logika.py" 7
+python "docs/To Do/Bug report/skrip/fuzz_ui.py" pc 3 20000
+python "docs/To Do/Bug report/skrip/fuzz_ui.py" 2400x1080 3 20000     # emulasi Android
+python "docs/To Do/Bug report/skrip/kasus.py"                          # PC
+python "docs/To Do/Bug report/skrip/kasus.py" android                  # emulasi Android
+python "docs/To Do/Bug report/skrip/main_sentuh.py" 800x480 8
+python "docs/To Do/Bug report/skrip/tangkap_android.py" 2400x1080 layar.png
 ```
 
 Untuk meniru lingkungan APK, pakai Python 3.10 + `pygame==2.1.0`.

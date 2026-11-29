@@ -1,8 +1,8 @@
-"""Pemain sungguhan lewat sentuhan/klik piksel fisik. python "To Do/Bug report/skrip/main_sentuh.py" [pc|LxT] [ronde]
+"""Pemain sungguhan lewat sentuhan/klik piksel fisik. python "docs/To Do/Bug report/skrip/main_sentuh.py" [pc|LxT] [ronde]
 Pemain menjawab dan mengocok dadu lewat KETUKAN di piksel layar sampai menang,
 lalu Main Lagi / Menu Utama / Back + Batal / YA, KELUAR."""
 import os, sys, random, traceback
-AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
 ANDROID = sys.argv[1] if sys.argv[1] != "pc" else None
 if ANDROID: os.environ["ANDROID_ARGUMENT"] = "1"

@@ -6,7 +6,7 @@
 # Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.4
 
 > **Baru:** hasil pengujian pencarian bug (PC & Android, 17.264 permainan + 400.000 frame UI) ada di
-> [bagian paling bawah](#pengujian-pencarian-bug-pc--android) dan laporan lengkapnya di [`To Do/Bug report/`](../To%20Do/Bug%20report/README.md).
+> [bagian paling bawah](#pengujian-pencarian-bug-pc--android) dan laporan lengkapnya di [`docs/To Do/Bug report/`](To%20Do/Bug%20report/README.md).
 
 Dijalankan 29-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 208 detik).
 
@@ -81,7 +81,7 @@ dan tanpa pesan error** (total sekitar 460 ribu frame, 13 menit).
 | **Versi game** | 1.4 |
 | **Lingkungan** | Python 3.13 + pygame 2.6.1, dan Python 3.10 + pygame 2.1.0 (setara APK), tanpa layar (driver dummy) |
 | **Android** | Diemulasikan (`IS_ANDROID = True`) di 2400×1080, 1600×720, 1280×800, 800×480, 1080×2400 |
-| **Laporan lengkap** | [`To Do/Bug report/README.md`](../To%20Do/Bug%20report/README.md) (log mentah, gambar bukti, skrip) |
+| **Laporan lengkap** | [`docs/To Do/Bug report/README.md`](To%20Do/Bug%20report/README.md) (log mentah, gambar bukti, skrip) |
 
 ### Total simulasi
 
@@ -117,7 +117,7 @@ dan tanpa pesan error** (total sekitar 460 ribu frame, 13 menit).
 | AND-3 | Posisi panel keyboard memakai koordinat logis | Android |
 | AND-4 | Perlu dicoba di HP: keluar lalu masuk lagi ke aplikasi | Android |
 
-Detail, langkah reproduksi, gambar bukti, dan saran perbaikan ada di [`To Do/Bug report/README.md`](../To%20Do/Bug%20report/README.md).
+Detail, langkah reproduksi, gambar bukti, dan saran perbaikan ada di [`docs/To Do/Bug report/README.md`](To%20Do/Bug%20report/README.md).
 
 > Catatan: bagian atas file ini ditulis otomatis oleh `alat/uji_massal.py`. Bila skrip itu dijalankan lagi, bagian
 > pencarian bug ini perlu ditambahkan ulang (salinannya ada di laporan bug).

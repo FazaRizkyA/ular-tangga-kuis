@@ -1,10 +1,10 @@
 """Kasus tepi terarah di layar Setup & Game (nama 'Bot 1', tempel teks panjang, emoji,
 Back di menu, waktu saat dialog konfirmasi, dll).
-Jalankan:  python "To Do/Bug report/skrip/kasus.py"            (PC)
-           python "To Do/Bug report/skrip/kasus.py" android    (emulasi Android)
+Jalankan:  python "docs/To Do/Bug report/skrip/kasus.py"            (PC)
+           python "docs/To Do/Bug report/skrip/kasus.py" android    (emulasi Android)
 """
 import os, sys
-AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
 if len(sys.argv) > 1: os.environ["ANDROID_ARGUMENT"] = "1"
 import pygame

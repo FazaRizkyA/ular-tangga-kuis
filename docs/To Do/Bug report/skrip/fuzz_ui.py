@@ -1,9 +1,9 @@
 """Fuzz UI: event acak ke App (klik/sentuh, tombol, teks, gulir, QUIT, back)
-python "To Do/Bug report/skrip/fuzz_ui.py" [pc|LxT] [seed] [frames]
+python "docs/To Do/Bug report/skrip/fuzz_ui.py" [pc|LxT] [seed] [frames]
 Contoh Android:  ... fuzz_ui.py 2400x1080 3 20000
 """
 import os, sys, random, traceback
-AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
 ANDROID = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "pc" else None
 if ANDROID:

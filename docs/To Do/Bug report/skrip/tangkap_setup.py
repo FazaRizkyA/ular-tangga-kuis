@@ -1,8 +1,8 @@
 """Tangkapan layar Setup: nama 'Bot 1' di mode VS BOT dan nama 50 huruf.
-Jalankan:  python "To Do/Bug report/skrip/tangkap_setup.py" <folder_keluaran>
+Jalankan:  python "docs/To Do/Bug report/skrip/tangkap_setup.py" <folder_keluaran>
 """
 import os, sys
-AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"
 OUT = sys.argv[1]
 import pygame, main as M

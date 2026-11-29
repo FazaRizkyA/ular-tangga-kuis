@@ -1,12 +1,12 @@
 """Verifikasi independen kunci jawaban 300 soal Matematika (sympy + Fraction).
 Butuh:  pip install sympy
-Jalankan:  python "To Do/Bug report/skrip/cek_mtk.py"
+Jalankan:  python "docs/To Do/Bug report/skrip/cek_mtk.py"
 """
 import json, os, re, statistics
 from fractions import Fraction as F
 import sympy as sp
 x, M = sp.symbols("x M")
-d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "soal.json"), encoding="utf-8"))
+d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "soal.json"), encoding="utf-8"))
 
 def ke_sympy(t):
     t = t.strip().rstrip(".")

@@ -1,10 +1,10 @@
 """Audit soal.json: ID/pertanyaan duplikat, pilihan kembar, spasi & kurung, sebaran kunci,
 kunci = pilihan terpanjang, karakter yang tidak ada di font, dan soal/jawaban yang terpotong di layar.
-Jalankan:  python "To Do/Bug report/skrip/audit_data.py"
+Jalankan:  python "docs/To Do/Bug report/skrip/audit_data.py"
 """
 import os, sys, json, re
 from collections import Counter, defaultdict
-AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", ".."))
 sys.path.insert(0, AKAR); os.chdir(AKAR)
 os.environ["SDL_VIDEODRIVER"] = "dummy"
 import pygame; pygame.init(); pygame.display.set_mode((10,10))

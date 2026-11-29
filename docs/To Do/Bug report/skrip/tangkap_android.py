@@ -1,8 +1,8 @@
 """Tangkapan layar game dalam emulasi Android + ukuran target sentuh dalam piksel fisik.
-Jalankan:  python "To Do/Bug report/skrip/tangkap_android.py" 2400x1080 <file.png>
+Jalankan:  python "docs/To Do/Bug report/skrip/tangkap_android.py" 2400x1080 <file.png>
 """
 import os, sys
-AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..")); sys.path.insert(0, AKAR); os.chdir(AKAR)
 os.environ["SDL_VIDEODRIVER"] = "dummy"; os.environ["SDL_AUDIODRIVER"] = "dummy"; os.environ["ANDROID_ARGUMENT"] = "1"
 import pygame
 LW, LH = map(int, sys.argv[1].split("x")); asli = pygame.display.set_mode
