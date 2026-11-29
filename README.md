@@ -105,7 +105,7 @@ menu dan installer mengikuti otomatis.
 
 | Versi | Perubahan |
 | --- | --- |
-| 1.4 | Bank soal menjadi 900 soal: tiap kesulitan punya 100 soal per mapel (Campuran 300). Matematika diganti ke materi bunga tunggal & majemuk, fungsi komposisi, fungsi invers, dan mean/median/modus; soal Penjas dan Sejarah tingkat Mudah dan Sulit ditambahkan |
+| 1.4 | Diuji 3.960 permainan simulasi tanpa pelanggaran (docs/HASIL_UJI.md). Bank soal menjadi 900 soal: tiap kesulitan punya 100 soal per mapel (Campuran 300). Matematika diganti ke materi bunga tunggal & majemuk, fungsi komposisi, fungsi invers, dan mean/median/modus; soal Penjas dan Sejarah tingkat Mudah dan Sulit ditambahkan |
 | 1.3 | Letak tangga ditata ulang: tidak ada lagi tangga yang menempel atau segaris (dulu tampak seperti satu tangga panjang) dan tangga tidak ditindih ular; diperiksa otomatis oleh `alat/cek_tata_letak.py`. APK rilis bertanda tangan v1+v2+v3 |
 | 1.2 | Versi Android (APK) dari kode yang sama: layar penuh landscape, kendali sentuh, keyboard layar; build APK otomatis lewat GitHub Actions |
 | 1.1 | Papan 8 x 8 (64 petak); tingkat kesulitan Mudah/Sedang/Sulit; 300 soal tanpa pengulangan; rumus Matematika ditulis bersusun (pecahan, pangkat, akar); dadu 3D hasil render Blender; tampilan digambar di resolusi layar sehingga tajam saat layar penuh (F11) |
@@ -148,7 +148,8 @@ ular-tangga-kuis/
 │   ├── cek_tata_letak.py    # pemeriksa letak tangga & ular
 │   ├── buat_soal.py         # menyusun soal.json (900 soal)
 │   ├── buat_soal_mtk.py     # pembuat 300 soal Matematika
-│   ├── uji_simulasi.py      # 12 permainan penuh tanpa layar
+│   ├── uji_simulasi.py      # permainan penuh lewat tampilan (12 atau 36)
+│   ├── uji_massal.py        # 3.960 permainan + wasit independen
 │   ├── tangkap_layar.py     # tangkapan layar semua layar
 │   ├── buat_aset.py         # ikon & efek suara
 │   ├── render_dadu_blender.py
@@ -202,8 +203,10 @@ saat bermain ditangkap di loop utama dan aplikasi kembali ke Menu Utama dengan p
 ## Pengujian
 
 `venv\Scripts\python alat\uji_logika.py` menguji otomatis kasus T2, T4-T12, T14 dari PRD, aturan kesulitan, soal tidak berulang,
-jumlah soal per kesulitan dan mapel, letak tangga, dan apakah semua soal muat di layar (65 pemeriksaan). `alat\uji_simulasi.py` memainkan 12 permainan penuh
-tanpa layar di semua mode dan kesulitan. T1, T3, T13 diuji manual lewat aplikasi dan installer.
+jumlah soal per kesulitan dan mapel, letak tangga, dan apakah semua soal muat di layar (65 pemeriksaan).
+`alat\uji_massal.py` memainkan 3.960 permainan penuh dan memeriksa setiap giliran dengan wasit independen
+(0 pelanggaran), lalu `alat\uji_simulasi.py 36` memainkan 36 permainan lewat tampilan game tanpa crash.
+Hasil lengkap dan statistiknya ada di **[docs/HASIL_UJI.md](docs/HASIL_UJI.md)**. T1, T3, T13 diuji manual lewat aplikasi dan installer.
 
 ## Sumber aset
 

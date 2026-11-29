@@ -20,14 +20,16 @@ random.seed(42)
 app = aplikasi.App()
 dt = 1 / 30
 hasil = []
-for ronde in range(12):
+# python alat/uji_simulasi.py 36 -> semua kombinasi kesulitan x kategori x jumlah pemain
+JUMLAH_RONDE = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+for ronde in range(JUMLAH_RONDE):
     mode = "bot" if ronde % 2 else "pass"
     app.layar_aktif = "setup"
     app.mode = mode
     app._App__terapkan_mode()
-    app.jumlah = 2 + ronde % 3
-    app.kategori = ["Matematika", "Penjas Orkes", "Sejarah Indonesia", "Campuran"][ronde % 4]
     app.kesulitan = ["Mudah", "Sedang", "Sulit"][ronde % 3]
+    app.kategori = ["Matematika", "Penjas Orkes", "Sejarah Indonesia", "Campuran"][(ronde // 3) % 4]
+    app.jumlah = 2 + (ronde // 12) % 3
     for i, k in enumerate(app.kolom_nama[:app.jumlah]):
         if k.bisa_diubah:
             k.teks = f"Siswa {i + 1}"
