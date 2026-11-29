@@ -1,3 +1,8 @@
+<img width="819" height="82" alt="Screenshot 2026-11-29 201303" src="https://github.com/user-attachments/assets/56b1d1a9-e38e-4a80-949f-c5d6dd2d929d" />
+
+<img width="1038" height="49" alt="Screenshot 2026-11-29 204021" src="https://github.com/user-attachments/assets/f53d7e64-3335-46b2-b683-19113b49ad21" />
+
+
 # Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.4
 
 Dijalankan 29-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 208 detik).
