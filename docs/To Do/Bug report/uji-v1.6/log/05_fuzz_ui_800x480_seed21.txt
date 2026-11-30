@@ -1,0 +1,4 @@
+﻿IS_ANDROID True window (800, 480) skala 0.625 geser (0, 15)
+latar_belakang=146 di_latar_akhir=False frame_kanvas_lepas=0
+frames=20000 layar=['cara', 'main', 'menu', 'setup'] permainan_selesai=0
+Tanpa crash.

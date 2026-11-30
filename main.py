@@ -53,6 +53,11 @@ DURASI_HILANG = 0.35  # detik dadu memudar saat bidak mulai berjalan
 JUMLAH_PANTUL = 3
 UKURAN_DADU_RENDER = 160  # px gambar dadu Blender di layar
 
+# Event Android saat aplikasi diminimalkan / dibuka lagi. pygame 2.1.0 (versi di APK)
+# belum punya nama konstantanya, padahal SDL tetap mengirim event bernomor 0x103-0x106.
+APP_KE_LATAR = (getattr(pygame, "APP_WILLENTERBACKGROUND", 0x103), getattr(pygame, "APP_DIDENTERBACKGROUND", 0x104))
+APP_KE_DEPAN = getattr(pygame, "APP_DIDENTERFOREGROUND", 0x106)
+
 
 def ease_out(t):
     t = max(0.0, min(1.0, t))
@@ -285,11 +290,11 @@ class App:
         pygame.quit()
 
     def handle_event(self, event):
-        # Android: aplikasi diminimalkan / dibuka lagi (event ada sejak SDL 2)
-        if event.type == getattr(pygame, "APP_WILLENTERBACKGROUND", -1):
+        # Android: aplikasi diminimalkan / dibuka lagi
+        if event.type in APP_KE_LATAR:
             self.di_latar = True
             return
-        if event.type == getattr(pygame, "APP_DIDENTERFOREGROUND", -1):
+        if event.type == APP_KE_DEPAN:
             self.di_latar = False
             self.__pulihkan_layar()
             return
@@ -816,12 +821,16 @@ class App:
         gm = self.gm
         # area sentuh dibuat lebih besar dari gambarnya (mengisi celah antartombol),
         # agar mudah diketuk jari di HP
-        if self.t_suara.inflate(24, 20).collidepoint(pos):
+        # SUARA diperbesar ke atas & samping saja, agar tidak menindih kartu pemain di bawahnya
+        t = self.t_suara
+        if pygame.Rect(t.x - 12, t.y - 14, t.w + 24, t.h + 14).collidepoint(pos):
             self.suara.aktif = not self.suara.aktif
             return
         if gm.state == MENJAWAB and not gm.pemain_aktif.is_bot():
+            # tombol jawaban ikut bergeser selama kartu soal meluncur masuk (lihat __gambar_soal)
+            geser = int((1 - ease_out(self.t_geser_soal)) * 40)
             for h, rect in self.t_jawab.items():
-                if rect.inflate(10, 6).collidepoint(pos):
+                if rect.move(geser, 0).inflate(10, 6).collidepoint(pos):
                     self.__jawab(h)
                     return
         if self.t_kocok.kena(pos):

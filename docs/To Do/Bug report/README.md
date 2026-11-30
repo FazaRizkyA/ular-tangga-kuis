@@ -54,11 +54,15 @@ Urut dari yang paling berdampak bagi pemain.
 
 Temuan uji ulang v1.5 ([detail](uji-v1.5/README.md#temuan-baru)):
 
-- [ ] **AND-4b** Penanganan keluar-masuk aplikasi tidak aktif di APK: pygame 2.1.0 belum punya `pygame.APP_WILLENTERBACKGROUND`, jadi `getattr(..., -1)` tidak pernah cocok · *pakai cadangan `0x103` / `0x106`*
-- [ ] **BUG-4b** Penyaring huruf meloloskan `❤️ ☺ ✌ ⭐`, huruf Kiril, dan huruf Han (tampil □), karena `Font.metrics()` mengembalikan ukuran glyph pengganti, bukan `None`
-- [ ] **ALAT-1** `alat/uji_antarmuka.py` crash di pygame 2.1.0 (`AttributeError: APP_WILLENTERBACKGROUND`)
-- [ ] **BUG-6** Area sentuh SUARA yang diperbesar menindih tepi atas kartu pemain 2 / 4
-- [ ] **BUG-7** Ketukan jawaban meleset sekitar 0,35 detik saat kartu soal meluncur masuk (area klik tidak ikut bergeser) · *sudah ada sejak 1.4*
+- [x] **AND-4b** Penanganan keluar-masuk aplikasi tidak aktif di APK: pygame 2.1.0 belum punya `pygame.APP_WILLENTERBACKGROUND`, jadi `getattr(..., -1)` tidak pernah cocok · *diperbaiki v1.6 (cadangan `0x103`/`0x104`/`0x106`)*
+- [x] **BUG-4b** Penyaring huruf meloloskan `❤️ ☺ ✌ ⭐`, huruf Kiril, dan huruf Han (tampil □), karena `Font.metrics()` mengembalikan ukuran glyph pengganti, bukan `None` · *diperbaiki v1.6 (dibandingkan dengan glyph pengganti)*
+- [x] **ALAT-1** `alat/uji_antarmuka.py` crash di pygame 2.1.0 (`AttributeError: APP_WILLENTERBACKGROUND`) · *diperbaiki v1.6*
+- [x] **BUG-6** Area sentuh SUARA yang diperbesar menindih tepi atas kartu pemain 2 / 4 · *diperbaiki v1.6 (diperbesar ke atas saja)*
+- [x] **BUG-7** Ketukan jawaban meleset sekitar 0,35 detik saat kartu soal meluncur masuk (area klik tidak ikut bergeser) · *diperbaiki v1.6*
+
+> **Status 30 November 2026 (v1.6):** kelima temuan uji ulang v1.5 sudah diperbaiki dan diuji ulang. Kasus tepi tim
+> (`kasus_v15.py`) kini **23/23** di PC dan Android. Laporan: [`uji-v1.6/README.md`](uji-v1.6/README.md).
+> Yang masih terbuka: AND-4 (coba sekali di HP sungguhan) dan SOAL-1 (opsional).
 
 ---
 

@@ -25,7 +25,7 @@ if ANDROID:
     pygame.display.set_mode = lambda ukuran=(0, 0), *a, **k: _asli((w, h) if tuple(ukuran) == (0, 0) else ukuran, *a, **k)
 
 import main as M  # noqa: E402
-from game import MENJAWAB  # noqa: E402
+from game import MENJAWAB, MENUNGGU_DADU  # noqa: E402
 
 gagal = 0
 
@@ -113,6 +113,13 @@ ketik("Andi😀👍")
 cek("BUG-4 emoji dibuang saat diketik", k1.teks == "Andi", repr(k1.teks))
 ketik("ÄÖ ñ")
 cek("BUG-4 huruf beraksen tetap diterima", k1.teks == "AndiÄÖ ñ", repr(k1.teks))
+# BUG-4b: karakter BMP yang tidak ada di font (emoji BMP, Kiril, Han, Arab) juga dibuang
+kosongkan(k1)
+ketik("A❤️☺✌⭐Сергей李华ض")
+cek("BUG-4b emoji BMP, Kiril, Han, Arab dibuang", k1.teks == "A", repr(k1.teks))
+kosongkan(k1)
+ketik("éñÄßΩ€")
+cek("BUG-4b huruf Latin beraksen, ß, Ω, € tetap diterima", k1.teks == "éñÄßΩ€", repr(k1.teks))
 k1.teks = "😀"
 klik(app.t_mulai_main.rect)
 cek("BUG-4 nama berisi huruf tak didukung ditolak validasi", app.layar_aktif == "setup" and bool(k1.error), k1.error)
@@ -133,8 +140,8 @@ app.render()
 
 # AND-2: area sentuh tombol SUARA & jawaban lebih besar dari gambarnya
 suara0 = app.suara.aktif
-klik(None, (app.t_suara.centerx, app.t_suara.bottom + 8))
-cek("AND-2 ketukan 8 px di bawah tombol SUARA tetap kena", app.suara.aktif != suara0)
+klik(None, (app.t_suara.x - 8, app.t_suara.centery))
+cek("AND-2 ketukan 8 px di kiri tombol SUARA tetap kena", app.suara.aktif != suara0)
 gm = app.gm
 if gm.state == MENJAWAB and not gm.pemain_aktif.is_bot():
     ra = app.t_jawab["A"]
@@ -148,11 +155,11 @@ for _ in range(200):
         break
     app.update(0.05)
 s0 = gm.sisa_waktu
-app.handle_event(pygame.event.Event(pygame.APP_WILLENTERBACKGROUND))
+app.handle_event(pygame.event.Event(M.APP_KE_LATAR[0]))  # pygame 2.1 tidak punya nama konstantanya
 for _ in range(100):
     app.update(0.05)
 cek("AND-4 waktu soal berhenti saat aplikasi di latar belakang", gm.sisa_waktu == s0, f"{s0} -> {gm.sisa_waktu}")
-app.handle_event(pygame.event.Event(pygame.APP_DIDENTERFOREGROUND))
+app.handle_event(pygame.event.Event(M.APP_KE_DEPAN))
 try:
     app.update(0.05)
     app.render()
@@ -161,6 +168,37 @@ except Exception as e:  # noqa: BLE001
     ok = False
     print(e)
 cek("AND-4 setelah dibuka lagi, game lanjut digambar tanpa error", ok)
+
+# AND-4b: event bernomor mentah SDL (cara pygame 2.1.0 di APK menerimanya)
+app.handle_event(pygame.event.Event(0x103))
+cek("AND-4b event mentah 0x103 (masuk latar) dikenali", app.di_latar)
+app.handle_event(pygame.event.Event(0x106))
+cek("AND-4b event mentah 0x106 (kembali) dikenali", not app.di_latar)
+
+# BUG-6: ketukan di tepi atas kartu pemain 2 tidak mengubah suara
+suara0 = app.suara.aktif
+lebar_kartu = (M.R_SKOR.w - 24 - 8) // 2
+x_kartu2 = M.R_SKOR.x + 12 + lebar_kartu + 8 + lebar_kartu // 2
+klik(None, (x_kartu2, M.R_SKOR.y + 32))
+cek("BUG-6 ketukan di tepi atas kartu pemain 2 tidak mengubah suara", app.suara.aktif == suara0)
+klik(None, (app.t_suara.centerx, app.t_suara.y - 10))
+cek("BUG-6 ketukan sedikit di atas tombol SUARA tetap kena", app.suara.aktif != suara0)
+
+# BUG-7: saat kartu soal meluncur masuk, ketukan pada tombol yang TERLIHAT tetap kena
+for _ in range(3000):
+    if gm.state == MENJAWAB and not gm.pemain_aktif.is_bot():
+        break
+    if gm.state == MENUNGGU_DADU and not gm.pemain_aktif.is_bot() and app.anim is None:
+        app._App__coba_kocok()
+    app.update(0.05)
+if gm.state == MENJAWAB and not gm.pemain_aktif.is_bot():
+    app.t_geser_soal = 0.0  # awal animasi: tombol digambar bergeser 40 px ke kanan
+    rb = app.t_jawab["B"]
+    klik(None, (rb.right + 30, rb.centery))
+    cek("BUG-7 ketukan di sisi kanan tombol B yang sedang bergeser memilih B", gm.jawaban_terakhir == "B",
+        str(gm.jawaban_terakhir))
+else:
+    cek("BUG-7 giliran pemain manusia tercapai", False, gm.state)
 
 # BUG-5: peringkat - nama 12 huruf W tidak menabrak kolom PETAK
 p = gm.pemain[0]

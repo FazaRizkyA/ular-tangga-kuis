@@ -117,11 +117,35 @@ class HurufSkala:
 
     def punya_huruf(self, ch):
         """True bila font punya gambar (glyph) untuk karakter ini.
-        Emoji dan karakter di luar BMP ditolak (SDL_ttf lama tidak mendukungnya)."""
+
+        Karakter di luar BMP (mis. 😀) langsung ditolak. Untuk karakter di BMP yang
+        tidak ada di font (mis. ❤ ☺, huruf Kiril/Han), SDL_ttf TIDAK mengembalikan None
+        melainkan ukuran glyph pengganti (.notdef, tampil sebagai kotak). Karena itu
+        hasilnya dibandingkan dengan glyph pengganti: ukuran sama DAN gambar sama
+        berarti hurufnya tidak ada.
+        """
         if ord(ch) > 0xFFFF:
             return False
+        cache = self.__dict__.setdefault("_cek_huruf", {})
+        if ch not in cache:
+            cache[ch] = self.__cek_huruf(ch)
+        return cache[ch]
+
+    def __gambar_mentah(self, ch):
+        return pygame.image.tostring(self.f.render(ch, True, (0, 0, 0), (255, 255, 255)), "RGB")
+
+    def __cek_huruf(self, ch):
         try:
-            return self.f.metrics(ch)[0] is not None
+            m = self.f.metrics(ch)[0]
+            if m is None:
+                return False
+            if ch == " ":
+                return True
+            if "_notdef" not in self.__dict__:
+                # U+FFFF bukan karakter, jadi pasti digambar sebagai glyph pengganti
+                self._notdef = (self.f.metrics("￿")[0], self.__gambar_mentah("￿"))
+            ukuran, gambar = self._notdef
+            return not (m == ukuran and self.__gambar_mentah(ch) == gambar)
         except Exception:
             return False
 

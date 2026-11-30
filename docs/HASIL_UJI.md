@@ -3,7 +3,7 @@
 <img width="1038" height="49" alt="Screenshot 2026-11-29 204021" src="https://github.com/user-attachments/assets/f53d7e64-3335-46b2-b683-19113b49ad21" />
 
 
-# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.5
+# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.6
 
 > **Terbaru (30 November 2026):** uji ulang **versi 1.5**, 28.248 permainan + 400.000 frame UI. Ringkasannya di
 > [Uji ulang versi 1.5](#uji-ulang-versi-15) dan laporan lengkapnya di [`docs/To Do/Bug report/uji-v1.5/`](To%20Do/Bug%20report/uji-v1.5/README.md).
@@ -12,7 +12,7 @@
 > [Pengujian pencarian bug](#pengujian-pencarian-bug-pc--android) dan [`docs/To Do/Bug report/`](To%20Do/Bug%20report/README.md).
 
 <!-- uji_massal:mulai -->
-Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 200 detik).
+Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 164 detik).
 
 **3960 permainan penuh** dimainkan otomatis (360 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 4 kategori soal x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 72 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
 
@@ -168,10 +168,17 @@ Detail, langkah reproduksi, gambar bukti, dan saran perbaikan ada di [`docs/To D
 
 | Kode | Temuan | Dampak |
 | --- | --- | --- |
-| AND-4b | Penanganan keluar-masuk aplikasi **tidak aktif di APK**: pygame 2.1.0 belum punya `pygame.APP_WILLENTERBACKGROUND`, sehingga waktu soal tetap berjalan (30 → 25 detik) | Sedang |
-| BUG-4b | Penyaring nama meloloskan `❤️ ☺ ✌ ⭐`, huruf Kiril, dan huruf Han, yang tampil sebagai □ | Rendah–sedang |
-| ALAT-1 | `alat/uji_antarmuka.py` crash di pygame 2.1.0 | Rendah (alat uji) |
-| BUG-6 | Area sentuh SUARA yang diperbesar menindih tepi atas kartu pemain 2 / 4 | Rendah |
-| BUG-7 | Ketukan jawaban meleset sekitar 0,35 detik saat kartu soal meluncur masuk (sejak 1.4) | Rendah |
+| AND-4b | Penanganan keluar-masuk aplikasi **tidak aktif di APK**: pygame 2.1.0 belum punya `pygame.APP_WILLENTERBACKGROUND`, sehingga waktu soal tetap berjalan (30 → 25 detik) | Sedang | Diperbaiki |
+| BUG-4b | Penyaring nama meloloskan `❤️ ☺ ✌ ⭐`, huruf Kiril, dan huruf Han, yang tampil sebagai □ | Rendah–sedang | Diperbaiki |
+| ALAT-1 | `alat/uji_antarmuka.py` crash di pygame 2.1.0 | Rendah (alat uji) | Diperbaiki |
+| BUG-6 | Area sentuh SUARA yang diperbesar menindih tepi atas kartu pemain 2 / 4 | Rendah | Diperbaiki |
+| BUG-7 | Ketukan jawaban meleset sekitar 0,35 detik saat kartu soal meluncur masuk (sejak 1.4) | Rendah | Diperbaiki |
 
 Detail, bukti, dan saran perbaikan ada di [`docs/To Do/Bug report/uji-v1.5/README.md`](To%20Do/Bug%20report/uji-v1.5/README.md#temuan-baru).
+
+## Perbaikan versi 1.6
+
+Kelima temuan di atas diperbaiki di **v1.6** (30 November 2026) dan diuji ulang: `alat/uji_antarmuka.py` kini 23 pemeriksaan
+(23/23 di PC, 2400×1080, 800×480, 1600×720), kasus tepi tim `kasus_v15.py` naik dari 17/23 menjadi **23/23**, fuzz UI
+3 × 20.000 frame tanpa crash, fuzz logika 3.000 permainan dan uji massal 3.960 permainan tanpa pelanggaran.
+Detail: [`docs/To Do/Bug report/uji-v1.6/README.md`](To%20Do/Bug%20report/uji-v1.6/README.md).
