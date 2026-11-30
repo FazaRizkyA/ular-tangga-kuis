@@ -1,0 +1,182 @@
+# Revisi PPT presentasi (disesuaikan ke v1.5)
+
+| | |
+| --- | --- |
+| **Dibuat** | Senin, 30 November 2026 |
+| **File yang direvisi** | Canva "Blue and White Modern Minimalist Presentation" (11 slide, isinya masih v1.3) |
+| **Acuan** | Game **v1.5**, PRD terbaru, [`docs/HASIL_UJI.md`](../../HASIL_UJI.md), [laporan bug](../Bug%20report/README.md) |
+| **Jumlah** | **10 revisi di 8 slide + 2 slide baru** |
+
+Teks di kolom **Ganti menjadi** sudah final, tinggal disalin ke Canva. Gambar pengganti ada di folder
+[`docs/gambar/`](../../gambar/). Unduh dengan klik gambarnya di GitHub, lalu tombol **Download raw file**.
+
+## Daftar tugas
+
+- [ ] Slide 1 · versi
+- [ ] Slide 2 · gambar menu
+- [ ] Slide 3 · jumlah soal
+- [ ] Slide 3 · gambar papan & setup
+- [ ] Slide 4 · materi tiap mapel
+- [ ] Slide 6 · nama atribut private
+- [ ] Slide 7 · salah ketik
+- [ ] Slide 9 · nama file & PyInstaller
+- [ ] Slide 9 · jumlah pengujian
+- [ ] Slide 10 · versi
+- [ ] Slide baru A · Bank Soal & Exception Handling (setelah slide 7)
+- [ ] Slide baru B · Pengujian & Perbaikan Bug (setelah slide 9)
+
+---
+
+## Revisi slide yang sudah ada
+
+### 1. Slide 1 (Judul)
+
+| Sekarang | Ganti menjadi |
+| --- | --- |
+| `v1.3` (pojok kanan bawah) | `v1.5` |
+
+### 2. Slide 2 (Konsep & Tampilan Menu Utama)
+
+Gambar menu masih bertuliskan "versi 1.2". Ganti dengan **[`docs/gambar/menu.png`](../../gambar/menu.png)**
+(sudah "versi 1.5"). Teks di slide ini sudah benar.
+
+![menu v1.5](../../gambar/menu.png)
+
+### 3. Slide 3 (Kelebihan) · teks
+
+| Sekarang | Ganti menjadi |
+| --- | --- |
+| **Soal Tidak Membosankan:** Total 300 soal acak yang tidak berulang dalam satu sesi permainan. | **Soal Tidak Membosankan:** Total 900 soal, 100 soal per mapel untuk setiap tingkat kesulitan. Soal tidak berulang, termasuk saat Main Lagi. |
+
+### 4. Slide 3 (Kelebihan) · gambar
+
+Gambar papan di slide ini masih memakai letak tangga lama (tangga tampak menyambung) dan gambar setup masih
+"300 soal". Ganti dengan:
+
+| Gambar lama | Gambar baru |
+| --- | --- |
+| Papan permainan | [`docs/gambar/permainan_sulit.png`](../../gambar/permainan_sulit.png) |
+| Layar Daftar Pemain | [`docs/gambar/pilih_pemain.png`](../../gambar/pilih_pemain.png) |
+| Menu kecil di kanan atas | [`docs/gambar/menu.png`](../../gambar/menu.png) |
+
+### 5. Slide 4 (Pengaturan Pemain, Mode, & Kategori Soal)
+
+Ganti isi kotak **PILIHAN MATERI SOAL** menjadi:
+
+```
+• MATEMATIKA: bunga tunggal & majemuk, fungsi komposisi,
+  fungsi invers, mean/median/modus
+• PENJAS ORKES: renang, sepak bola, bulu tangkis
+• SEJARAH INDONESIA: praaksara sampai Reformasi
+• CAMPURAN: semua mapel diacak
+
+100 soal per mapel di setiap tingkat kesulitan (900 soal)
+```
+
+(Tulis "PENJAS ORKES", bukan "PJOK", agar sama dengan tombol di game.)
+
+### 6. Slide 6 (Encapsulation & Inheritance)
+
+Atribut private di Python memakai **dua** garis bawah. Satu garis bawah artinya protected.
+
+| Sekarang | Ganti menjadi |
+| --- | --- |
+| `(_skor )` | `(__skor)` |
+| `(_posisi)` | `(__posisi)` |
+| `(_state)` | `(__state)` |
+
+### 7. Slide 7 (Polymorphism) · salah ketik
+
+| Sekarang | Ganti menjadi |
+| --- | --- |
+| Pada Efek **Peta** (petak. efek()) | Pada Efek **Petak** (`petak.efek()`) |
+| Bidak turun ke ekor **ula** | Bidak turun ke ekor **ular** |
+| pemain dinyatakan **menan** | pemain dinyatakan **menang** |
+| otomatis.**abg.r.n.a:ak** | otomatis. *(hapus "abg.r.n.a:ak")* |
+
+### 8. Slide 9 (Cara Penggunaan & Pengujian) · nama file
+
+| Sekarang | Ganti menjadi |
+| --- | --- |
+| Setup_UlarT anggaKuis_v1.3.exe (dikemas dengan **Pylnstaller** & Inno Setup) | Setup_UlarTanggaKuis_v1.5.exe (dikemas dengan **PyInstaller** & Inno Setup) |
+| UlarTanggaKuis_v1.3.apk | UlarTanggaKuis_v1.5.apk |
+
+### 9. Slide 9 (Cara Penggunaan & Pengujian) · pengujian
+
+| Sekarang | Ganti menjadi |
+| --- | --- |
+| **Teruji Stabil:** Sudah lolos 44 pengujian otomatis dan 12 simulasi penuh sehingga aman dan siap digunakan. | **Teruji Stabil:** Lolos 65 uji logika, 16 uji antarmuka, dan 3.960 permainan simulasi tanpa satu pun kesalahan aturan. APK diuji otomatis di emulator Android. |
+
+### 10. Slide 10 (Kesimpulan)
+
+| Sekarang | Ganti menjadi |
+| --- | --- |
+| Aplikasi Ular Tangga Kuis **v1.3** berhasil dibangun ... | Aplikasi Ular Tangga Kuis **v1.5** berhasil dibangun ... |
+
+Slide 5, 8, dan 11 sudah benar.
+
+---
+
+## Slide baru
+
+### Slide baru A · Bank Soal & Exception Handling (taruh setelah slide 7)
+
+Bagian ini bernilai **15 poin** di rubrik, tetapi belum ada di PPT.
+
+**Judul:** `BANK SOAL & EXCEPTION HANDLING`
+
+**Kiri: Bank Soal**
+```
+• 900 soal disimpan di file soal.json, tidak ditulis di kode
+• Tiap tingkat kesulitan: 100 soal per mapel
+• Soal yang sudah keluar tidak muncul lagi
+  (dicatat di __terpakai milik class BankSoal)
+• Kunci jawaban Matematika dihitung oleh program
+```
+
+**Kanan: Exception Handling** (pakai kotak kode; ini potongan asli `BankSoal.muat()` di `soal.py`)
+```python
+try:
+    with open(resource_path(path), encoding="utf-8") as f:
+        data = json.load(f)
+    ...
+except FileNotFoundError:
+    return False, "File soal tidak ditemukan"
+except json.JSONDecodeError:
+    return False, "Format soal.json rusak"
+except Exception as e:
+    return False, f"Gagal memuat soal: {e}"
+```
+
+**Kalimat bawah:** `Jika file hilang atau rusak, muncul pesan dan game tidak crash. Soal yang formatnya salah dilewati.`
+
+Gambar pendukung (opsional): [`docs/gambar/rumus_pecahan.png`](../../gambar/rumus_pecahan.png)
+
+### Slide baru B · Pengujian & Perbaikan Bug (taruh setelah slide 9)
+
+**Judul:** `PENGUJIAN & PERBAIKAN BUG`
+
+**Kiri: Hasil uji**
+
+| Uji | Hasil |
+| --- | --- |
+| Uji logika | 65/65 lulus |
+| Simulasi 3.960 permainan dengan wasit independen | 0 kesalahan |
+| Uji antarmuka (PC & Android) | 16/16 lulus |
+| Pencarian bug tim: 17.264 permainan + 400.000 frame | 0 crash |
+
+**Kanan: Bug yang ditemukan & diperbaiki di v1.5**
+```
+• Nama "Bot 1" → error kini di kolom yang bisa diketik
+• Nama panjang → tidak keluar kolom lagi
+• Emoji di nama → otomatis dibuang
+• Tombol Back Android di menu → muncul dialog keluar
+• Tombol di HP → area sentuh diperbesar
+```
+
+**Kalimat bawah (bukti tingkat kesulitan):**
+`Mudah rata-rata 27 putaran, Sulit 69,5 putaran. Dadu adil: tiap angka muncul 16,6–16,8%.`
+
+---
+
+Selesai? Centang daftar tugas di atas, lalu ekspor ulang PPT dari Canva.
