@@ -82,6 +82,16 @@ def tulis(surface, teks, font, warna, pos, anchor="topleft"):
     return pygame.Rect(round(fisik.x / s), round(fisik.y / s), round(fisik.w / s), round(fisik.h / s))
 
 
+def potong_teks(teks, font, lebar, ujung="…"):
+    """Memendekkan teks dengan '…' agar muat di lebar tertentu (nama panjang)."""
+    teks = str(teks)
+    if font.size(teks)[0] <= lebar:
+        return teks
+    while teks and font.size(teks + ujung)[0] > lebar:
+        teks = teks[:-1]
+    return teks + ujung
+
+
 def bungkus_teks(teks, font, lebar):
     """Memecah teks menjadi beberapa baris yang muat di lebar tertentu."""
     baris, sekarang = [], ""
@@ -269,13 +279,20 @@ class KolomTeks:
         self.fokus = False
         self.error = ""
         self.bisa_diubah = True
+        # penyaring huruf: diisi App dengan pemeriksa glyph font, agar emoji dan
+        # huruf yang tidak ada di font tidak tampil sebagai kotak kosong
+        self.saring = None
 
     def handle(self, event):
         if not (self.fokus and self.bisa_diubah):
             return False
         if event.type == pygame.TEXTINPUT:
-            if len(self.teks) < self.MAKS_KETIK:
-                self.teks += event.text
+            masuk = "".join(ch for ch in event.text if ch.isprintable() and ch not in "\t\r\n")
+            if self.saring:
+                masuk = self.saring(masuk)
+            # satu event bisa berisi banyak huruf (tempel/keyboard prediktif),
+            # jadi batas dipotong SETELAH huruf ditambahkan
+            self.teks = (self.teks + masuk)[:self.MAKS_KETIK]
             self.error = ""
             return True
         if event.type == pygame.KEYDOWN and event.key == pygame.K_BACKSPACE:
@@ -294,7 +311,18 @@ class KolomTeks:
         else:
             tepi = (150, 140, 120)
         gfx.rect(surface, tepi, self.rect, 3 if (self.fokus or self.error) else 2, border_radius=8)
-        r = tulis(surface, self.teks, huruf.teks_tebal, TINTA, (self.rect.x + 14, self.rect.centery), "midleft")
+        # teks tidak boleh keluar kolom: saat diketik, bagian akhir yang terlihat
+        # (seperti kolom isian biasa); saat tidak fokus, dipotong dengan '…'
+        font = huruf.teks_tebal
+        muat = self.rect.w - 30
+        tampil = self.teks
+        if font.size(tampil)[0] > muat:
+            if self.fokus:
+                while tampil and font.size(tampil)[0] > muat:
+                    tampil = tampil[1:]
+            else:
+                tampil = potong_teks(tampil, font, muat)
+        r = tulis(surface, tampil, font, TINTA, (self.rect.x + 14, self.rect.centery), "midleft")
         if self.fokus and self.bisa_diubah and int(waktu * 2) % 2 == 0:
             x = r.right + 3
             gfx.line(surface, TINTA, (x, self.rect.y + 9), (x, self.rect.bottom - 9), 2)

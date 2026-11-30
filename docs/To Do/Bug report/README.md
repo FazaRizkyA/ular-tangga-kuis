@@ -33,18 +33,66 @@ tampilan/input, dan versi Android. Isi folder ini:
 
 ## To Do (daftar perbaikan)
 
+> **Status 30 November 2026 (v1.5):** 9 dari 10 butir sudah diperbaiki dan diuji ulang. Detailnya ada di
+> [Status perbaikan v1.5](#status-perbaikan-v15). Sisa: uji AND-4 di HP sungguhan dan SOAL-1 (opsional).
+
 Urut dari yang paling berdampak bagi pemain.
 
-- [ ] **BUG-1** Nama pemain 1 = `Bot 1` di mode VS BOT: error muncul di kolom bot yang tidak bisa diedit
-- [ ] **BUG-2** Nama dengan huruf lebar meluber keluar kolom dan menimpa pesan error
-- [ ] **BUG-3** Teks tempelan / keyboard prediktif melewati batas ketik 20 karakter
-- [ ] **BUG-4** Emoji diterima sebagai nama tetapi tampil sebagai kotak kosong (□□)
-- [ ] **BUG-5** Nama 12 huruf lebar hampir menabrak kolom PETAK di tabel peringkat
-- [ ] **AND-1** Tombol Back di Menu Utama tidak melakukan apa-apa
-- [ ] **AND-2** Target sentuh terlalu kecil (tombol SUARA, tombol jawaban) dibanding pedoman Android 48 dp
-- [ ] **AND-3** Posisi panel keyboard (`set_text_input_rect`) memakai koordinat logis, bukan piksel layar
-- [ ] **AND-4** Uji di HP sungguhan: tampilan setelah aplikasi diminimalkan lalu dibuka lagi
-- [ ] **SOAL-1** (opsional) Kunci Penjas & Sejarah sering berupa pilihan terpanjang
+- [x] **BUG-1** Nama pemain 1 = `Bot 1` di mode VS BOT: error muncul di kolom bot yang tidak bisa diedit · *diperbaiki v1.5*
+- [x] **BUG-2** Nama dengan huruf lebar meluber keluar kolom dan menimpa pesan error · *diperbaiki v1.5*
+- [x] **BUG-3** Teks tempelan / keyboard prediktif melewati batas ketik 20 karakter · *diperbaiki v1.5*
+- [x] **BUG-4** Emoji diterima sebagai nama tetapi tampil sebagai kotak kosong (□□) · *diperbaiki v1.5*
+- [x] **BUG-5** Nama 12 huruf lebar hampir menabrak kolom PETAK di tabel peringkat · *diperbaiki v1.5*
+- [x] **AND-1** Tombol Back di Menu Utama tidak melakukan apa-apa · *diperbaiki v1.5*
+- [x] **AND-2** Target sentuh terlalu kecil (tombol SUARA, tombol jawaban) dibanding pedoman Android 48 dp · *diperbaiki sebagian v1.5*
+- [x] **AND-3** Posisi panel keyboard (`set_text_input_rect`) memakai koordinat logis, bukan piksel layar · *diperbaiki v1.5*
+- [ ] **AND-4** Uji di HP sungguhan: tampilan setelah aplikasi diminimalkan lalu dibuka lagi · *penanganan ditambahkan v1.5, tinggal dicoba di HP*
+- [ ] **SOAL-1** (opsional) Kunci Penjas & Sejarah sering berupa pilihan terpanjang · *belum dikerjakan*
+
+---
+
+## Status perbaikan v1.5
+
+Diperbaiki 30 November 2026. Setiap butir punya pemeriksaan otomatis di
+[`alat/uji_antarmuka.py`](../../../alat/uji_antarmuka.py) (16 pemeriksaan, lulus di PC dan emulasi Android 2400×1080).
+
+| Kode | Perbaikan | File |
+| --- | --- | --- |
+| BUG-1 | Nama kembar ditandai di kolom yang **bisa diketik**. Kolom bot yang terkunci tidak pernah diberi error. | `main.py` `__validasi_nama()` |
+| BUG-2 | Teks di kolom tidak pernah keluar batas. Saat mengetik, yang terlihat bagian akhirnya (seperti kolom isian biasa); saat tidak fokus, dipotong dengan "…". | `tampilan.py` `KolomTeks.gambar()` |
+| BUG-3 | Batas 20 huruf dipotong **setelah** teks ditambahkan: `(teks + masukan)[:20]`, sehingga tempelan dan keyboard prediktif ikut dibatasi. Tab dan baris baru dibuang. | `tampilan.py` `KolomTeks.handle()` |
+| BUG-4 | Huruf yang tidak ada di font (emoji, aksara lain) dibuang saat diketik, memakai `Font.metrics()`. Validasi juga menolak nama berisi huruf tak didukung. Huruf beraksen (`ñ`, `Ä`, `Ö`) tetap diterima. | `kanvas.py` `HurufSkala.punya_huruf()`, `main.py` `__saring_huruf()` |
+| BUG-5 | Nama di tabel peringkat dan papan skor dipotong dengan "…" agar tidak menabrak kolom PETAK. | `tampilan.py` `potong_teks()`, `main.py` |
+| AND-1 | Back (dan Esc) di Menu Utama memunculkan dialog "TUTUP APLIKASI?" (BATAL / YA, KELUAR). | `main.py` `__tombol_keyboard()` |
+| AND-2 | Area sentuh dibuat lebih besar dari gambarnya: tombol SUARA +24×20 px, tombol jawaban mengisi celah antartombol. **Sebagian:** 48 dp penuh tidak muat di tata letak 1280×720 tanpa mengubah desain layar. | `main.py` `__klik_game()` |
+| AND-3 | `set_text_input_rect` sekarang menerima rect dalam piksel layar (`x × skala + geser`). | `main.py` `__ke_layar_fisik()` |
+| AND-4 | Event `APP_WILLENTERBACKGROUND` / `APP_DIDENTERFOREGROUND` ditangani: waktu soal berhenti saat diminimalkan, dan kanvas dipasang ulang ke permukaan layar baru saat dibuka lagi. **Tetap perlu dicoba di HP sungguhan.** | `main.py` `__pulihkan_layar()` |
+
+### Sebelum dan sesudah
+
+| Sebelum (v1.4) | Sesudah (v1.5) |
+| --- | --- |
+| ![Bot 1 sebelum](gambar/setup_bot1.png) | ![Bot 1 sesudah: error di kolom pemain 1](gambar/sesudah_setup_bot1.png) |
+| ![Nama panjang sebelum](gambar/setup_panjang.png) | ![Nama panjang sesudah: terpotong rapi](gambar/sesudah_setup_panjang.png) |
+| ![Emoji sebelum](gambar/game_nama.png) | ![Emoji sesudah: dibuang, nama menjadi Budi](gambar/sesudah_game_nama.png) |
+| ![Peringkat sebelum](gambar/menang_nama.png) | ![Peringkat sesudah: nama dipotong dengan …](gambar/sesudah_menang_nama.png) |
+| Back di Menu: tidak terjadi apa-apa | ![Back di Menu sesudah: dialog tutup aplikasi](gambar/sesudah_back_menu.png) |
+
+Gambar "sesudah" dibuat dengan [`skrip/tangkap_sesudah.py`](skrip/tangkap_sesudah.py).
+
+### Uji ulang setelah perbaikan
+
+| Uji | Hasil |
+| --- | --- |
+| `alat/uji_antarmuka.py` (PC dan emulasi Android 2400×1080) | 16/16 lulus di masing-masing |
+| `alat/uji_logika.py` | 65/65 lulus |
+| `alat/uji_massal.py 3600` | 3.960 permainan, 0 pelanggaran |
+| `skrip/fuzz_ui.py` PC, 2400×1080, 800×480 | 3 × 10.000 frame, tanpa crash |
+| `skrip/fuzz_logika.py 7` | 3.000 permainan, 0 pelanggaran |
+| `skrip/main_sentuh.py 800x480` | Semua ronde selesai |
+
+Catatan: `skrip/kasus.py` ditulis untuk perilaku v1.4. Di v1.5, kasus 1 (Back di Menu) kini membuka dialog, sehingga
+langkah berikutnya di skrip itu ikut tertahan dialog. Kasus yang sama kini diperiksa oleh `alat/uji_antarmuka.py`.
 
 ---
 

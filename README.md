@@ -11,7 +11,7 @@
 </p>
 
 Game papan edukasi ular tangga berbasis kuis untuk **Windows dan Android**, 100% offline, dibuat dengan Python 3.12 + Pygame.
-Versi terbaru: **1.4**.
+Versi terbaru: **1.5**.
 Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 
 ### Sekilas
@@ -22,7 +22,7 @@ Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 | **Bank soal** | 900 soal: 3 kesulitan x 3 mapel x 100 (Matematika, Penjas Orkes, Sejarah Indonesia) |
 | **Mode** | Pass & Play 2-4 pemain atau vs Bot; kesulitan Mudah / Sedang / Sulit |
 | **OOP** | Encapsulation, Inheritance, Polymorphism, ditandai komentar di kode |
-| **Pengujian** | 65 uji logika lulus · 3.960 permainan simulasi, **0 pelanggaran** · 36 permainan lewat tampilan tanpa crash · APK diuji di emulator Android 13 |
+| **Pengujian** | 65 uji logika lulus · 3.960 permainan simulasi, **0 pelanggaran** · 16 uji antarmuka (PC & Android) · 36 permainan lewat tampilan tanpa crash · APK diuji di emulator Android 13 · [laporan bug: 9/10 diperbaiki](docs/To%20Do/Bug%20report/README.md) |
 
 ### Pintasan
 
@@ -30,13 +30,14 @@ Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 | --- | --- |
 | Unduh game | [Releases terbaru](https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest) · [cara pasang](#unduh) |
 | Hasil pengujian lengkap | [docs/HASIL_UJI.md](docs/HASIL_UJI.md) · [ringkasan](#pengujian) |
+| Laporan bug & status perbaikan | [docs/To Do/Bug report](docs/To%20Do/Bug%20report/README.md) |
 | Penerapan OOP | [penjelasan](#di-mana-prinsip-oop-berada-untuk-tanya-jawab) · [pemain.py](pemain.py) (Pemain, Bot) · [petak.py](petak.py) (Petak + turunan) |
 | Exception handling | [penjelasan](#exception-handling) · [soal.py](soal.py) (`BankSoal.muat()`) |
 | Alur permainan (game state) | [game.py](game.py) (`GameManager`) |
 | Bank soal | [soal.json](soal.json) · naskah Penjas & Sejarah: [aset_sumber/soal/](aset_sumber/soal/) · pembuat soal Matematika: [alat/buat_soal_mtk.py](alat/buat_soal_mtk.py) |
 | Aturan kesulitan, letak ular & tangga | [config.py](config.py) (`KESULITAN`) |
 | Tampilan & program utama | [main.py](main.py) (`App`) · [tampilan.py](tampilan.py) · [rumus.py](rumus.py) |
-| Alat uji | [alat/uji_logika.py](alat/uji_logika.py) · [alat/uji_massal.py](alat/uji_massal.py) · [alat/uji_simulasi.py](alat/uji_simulasi.py) |
+| Alat uji | [alat/uji_logika.py](alat/uji_logika.py) · [alat/uji_massal.py](alat/uji_massal.py) · [alat/uji_antarmuka.py](alat/uji_antarmuka.py) · [alat/uji_simulasi.py](alat/uji_simulasi.py) |
 | Build installer & APK | [cara build](#cara-build-installer) · [installer.iss](installer.iss) · [buildozer.spec](buildozer.spec) · [workflow APK](.github/workflows/android.yml) |
 | Peran anggota | [anggota & peran](#anggota--peran) |
 | Struktur folder & riwayat versi | [struktur](#struktur) · [riwayat versi](#riwayat-versi) |
@@ -134,6 +135,7 @@ menu dan installer mengikuti otomatis.
 
 | Versi | Perubahan |
 | --- | --- |
+| 1.5 | Perbaikan dari laporan bug tim: nama kembar dengan bot ditandai di kolom yang bisa diketik, nama panjang tidak keluar kolom, tempelan teks dibatasi 20 huruf, emoji dibuang dari nama, nama dipotong '…' di peringkat; Android: tombol Back di Menu memunculkan dialog tutup aplikasi, area sentuh tombol SUARA & jawaban diperbesar, posisi keyboard sesuai layar, game aman saat diminimalkan lalu dibuka lagi. Uji baru `alat/uji_antarmuka.py` |
 | 1.4 | Diuji 3.960 permainan simulasi tanpa pelanggaran (docs/HASIL_UJI.md). Bank soal menjadi 900 soal: tiap kesulitan punya 100 soal per mapel (Campuran 300). Matematika diganti ke materi bunga tunggal & majemuk, fungsi komposisi, fungsi invers, dan mean/median/modus; soal Penjas dan Sejarah tingkat Mudah dan Sulit ditambahkan |
 | 1.3 | Letak tangga ditata ulang: tidak ada lagi tangga yang menempel atau segaris (dulu tampak seperti satu tangga panjang) dan tangga tidak ditindih ular; diperiksa otomatis oleh `alat/cek_tata_letak.py`. APK rilis bertanda tangan v1+v2+v3 |
 | 1.2 | Versi Android (APK) dari kode yang sama: layar penuh landscape, kendali sentuh, keyboard layar; build APK otomatis lewat GitHub Actions |
@@ -179,6 +181,7 @@ ular-tangga-kuis/
 │   ├── buat_soal_mtk.py     # pembuat 300 soal Matematika
 │   ├── uji_simulasi.py      # permainan penuh lewat tampilan (12 atau 36)
 │   ├── uji_massal.py        # 3.960 permainan + wasit independen
+│   ├── uji_antarmuka.py     # 16 uji input nama, tombol Back, sentuh (PC & Android)
 │   ├── tangkap_layar.py     # tangkapan layar semua layar
 │   ├── buat_aset.py         # ikon & efek suara
 │   ├── render_dadu_blender.py
@@ -234,7 +237,8 @@ saat bermain ditangkap di loop utama dan aplikasi kembali ke Menu Utama dengan p
 `venv\Scripts\python alat\uji_logika.py` menguji otomatis kasus T2, T4-T12, T14 dari PRD, aturan kesulitan, soal tidak berulang,
 jumlah soal per kesulitan dan mapel, letak tangga, dan apakah semua soal muat di layar (65 pemeriksaan).
 `alat\uji_massal.py` memainkan 3.960 permainan penuh dan memeriksa setiap giliran dengan wasit independen
-(0 pelanggaran), lalu `alat\uji_simulasi.py 36` memainkan 36 permainan lewat tampilan game tanpa crash.
+(0 pelanggaran), `alat\uji_antarmuka.py` memeriksa 16 kasus input dan sentuh di PC maupun emulasi Android,
+lalu `alat\uji_simulasi.py 36` memainkan 36 permainan lewat tampilan game tanpa crash.
 Hasil lengkap dan statistiknya ada di **[docs/HASIL_UJI.md](docs/HASIL_UJI.md)**. T1, T3, T13 diuji manual lewat aplikasi dan installer.
 
 ## Sumber aset
@@ -247,8 +251,8 @@ Semua file ada di halaman **[Releases](https://github.com/FazaRizkyA/ular-tangga
 
 | Perangkat | File | Cara pasang |
 | --- | --- | --- |
-| Windows 10/11 | `Setup_UlarTanggaKuis_v1.4.exe` | Jalankan, ikuti petunjuk. Tidak butuh internet atau hak admin. |
-| HP/tablet Android 7.0+ | `UlarTanggaKuis_v1.4.apk` | Lihat langkah di bawah. |
+| Windows 10/11 | `Setup_UlarTanggaKuis_v1.5.exe` | Jalankan, ikuti petunjuk. Tidak butuh internet atau hak admin. |
+| HP/tablet Android 7.0+ | `UlarTanggaKuis_v1.5.apk` | Lihat langkah di bawah. |
 
 **Memasang di HP Android:**
 

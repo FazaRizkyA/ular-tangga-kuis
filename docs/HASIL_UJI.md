@@ -3,12 +3,13 @@
 <img width="1038" height="49" alt="Screenshot 2026-11-29 204021" src="https://github.com/user-attachments/assets/f53d7e64-3335-46b2-b683-19113b49ad21" />
 
 
-# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.4
+# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.5
 
 > **Baru:** hasil pengujian pencarian bug (PC & Android, 17.264 permainan + 400.000 frame UI) ada di
 > [bagian paling bawah](#pengujian-pencarian-bug-pc--android) dan laporan lengkapnya di [`docs/To Do/Bug report/`](To%20Do/Bug%20report/README.md).
 
-Dijalankan 29-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 208 detik).
+<!-- uji_massal:mulai -->
+Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 200 detik).
 
 **3960 permainan penuh** dimainkan otomatis (360 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 4 kategori soal x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 72 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
 
@@ -43,6 +44,7 @@ Pemain manusia disimulasikan menjawab benar 55%, salah 35%, dan kehabisan waktu 
 | Frekuensi | 16.59% | 16.65% | 16.70% | 16.75% | 16.71% | 16.59% |
 
 Total 261529 lemparan; peluang teoretis tiap angka 1/6 = 16,67%.
+<!-- uji_massal:selesai -->
 
 ## Uji lewat tampilan game (App + render)
 
@@ -58,7 +60,8 @@ dan tanpa pesan error** (total sekitar 460 ribu frame, 13 menit).
 | `alat/uji_logika.py` | 65 pemeriksaan: aturan main, kesulitan, 900 soal (jumlah, kunci seimbang, tidak kembar, muat di kartu), soal tidak berulang, exception handling, letak tangga | 65/65 lulus |
 | `alat/uji_massal.py` | 3.960 permainan dengan wasit independen (di atas) | 0 pelanggaran |
 | `alat/uji_simulasi.py 36` | 36 permainan lewat tampilan | 36/36 tanpa crash |
-| GitHub Actions | APK dipasang dan dibuka di emulator Android 13 | terpasang, menu v1.4 tampil |
+| `alat/uji_antarmuka.py` (v1.5) | 16 pemeriksaan input nama, tombol Back, area sentuh, keyboard, keluar-masuk aplikasi | 16/16 lulus di PC dan emulasi Android |
+| GitHub Actions | APK dipasang dan dibuka di emulator Android 13 | terpasang, menu tampil |
 
 ## Kesimpulan
 
@@ -105,19 +108,23 @@ dan tanpa pesan error** (total sekitar 460 ribu frame, 13 menit).
 - **Kunci jawaban benar.** 300/300 soal Matematika dihitung ulang dan cocok, dan tidak ada soal kembar atau terpotong di layar.
 - **Ditemukan 5 bug kecil** di input nama dan **4 catatan Android**. Tidak ada yang membuat game crash:
 
-| Kode | Temuan | Platform |
-| --- | --- | --- |
-| BUG-1 | Nama pemain 1 = "Bot 1" di VS BOT: error muncul di kolom bot yang terkunci | PC & Android |
-| BUG-2 | Nama dengan huruf lebar meluber keluar kolom | PC & Android |
-| BUG-3 | Teks tempelan melewati batas 20 karakter | PC & Android |
-| BUG-4 | Emoji di nama tampil sebagai kotak kosong | PC & Android |
-| BUG-5 | Nama 12 huruf lebar hampir menabrak kolom PETAK di layar pemenang | PC & Android |
-| AND-1 | Tombol Back di Menu Utama tidak bereaksi | Android |
-| AND-2 | Target sentuh kecil (tombol SUARA sekitar 14 dp, pedoman 48 dp) | Android |
-| AND-3 | Posisi panel keyboard memakai koordinat logis | Android |
-| AND-4 | Perlu dicoba di HP: keluar lalu masuk lagi ke aplikasi | Android |
+| Kode | Temuan | Platform | Status v1.5 |
+| --- | --- | --- | --- |
+| BUG-1 | Nama pemain 1 = "Bot 1" di VS BOT: error muncul di kolom bot yang terkunci | PC & Android | Diperbaiki |
+| BUG-2 | Nama dengan huruf lebar meluber keluar kolom | PC & Android | Diperbaiki |
+| BUG-3 | Teks tempelan melewati batas 20 karakter | PC & Android | Diperbaiki |
+| BUG-4 | Emoji di nama tampil sebagai kotak kosong | PC & Android | Diperbaiki |
+| BUG-5 | Nama 12 huruf lebar hampir menabrak kolom PETAK di layar pemenang | PC & Android | Diperbaiki |
+| AND-1 | Tombol Back di Menu Utama tidak bereaksi | Android | Diperbaiki |
+| AND-2 | Target sentuh kecil (tombol SUARA sekitar 14 dp, pedoman 48 dp) | Android | Diperbaiki sebagian (area sentuh diperbesar) |
+| AND-3 | Posisi panel keyboard memakai koordinat logis | Android | Diperbaiki |
+| AND-4 | Perlu dicoba di HP: keluar lalu masuk lagi ke aplikasi | Android | Penanganan ditambahkan, tinggal dicoba di HP |
+
+**Perbaikan v1.5 (30 November 2026):** semua temuan di atas diperbaiki dan diuji ulang dengan `alat/uji_antarmuka.py`
+(16/16 lulus di PC dan emulasi Android), ditambah uji massal 3.960 permainan dan fuzz UI ulang tanpa crash. Gambar
+sebelum dan sesudah ada di [laporan bug](To%20Do/Bug%20report/README.md#status-perbaikan-v15).
 
 Detail, langkah reproduksi, gambar bukti, dan saran perbaikan ada di [`docs/To Do/Bug report/README.md`](To%20Do/Bug%20report/README.md).
 
-> Catatan: bagian atas file ini ditulis otomatis oleh `alat/uji_massal.py`. Bila skrip itu dijalankan lagi, bagian
-> pencarian bug ini perlu ditambahkan ulang (salinannya ada di laporan bug).
+> Catatan: sejak v1.5, `alat/uji_massal.py` hanya mengganti bagian di antara penanda `uji_massal:mulai` dan
+> `uji_massal:selesai`, sehingga bagian pencarian bug ini tidak lagi tertimpa saat skrip dijalankan ulang.

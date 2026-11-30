@@ -35,7 +35,7 @@ from game import (
     GameManager, MENJAWAB, HASIL_JAWABAN, MENUNGGU_DADU, BERGERAK, SELESAI,
 )
 from tampilan import (
-    Huruf, Tombol, KolomTeks, tulis, bungkus_teks, papan_cat, latar_terpal,
+    Huruf, Tombol, KolomTeks, tulis, bungkus_teks, potong_teks, papan_cat, latar_terpal,
     tali_bohlam, karcis, gambar_dadu, gambar_bidak, gambar_ular, redupkan,
     terang, gelap,
 )
@@ -103,6 +103,7 @@ class App:
         # Kanvas: koordinat logis 1280x720, piksel fisik sebesar resolusi layar
         # (mis. 1920x1080), sehingga layar penuh tampil 1:1 dan tajam.
         self.window = self.__buat_jendela()
+        self.di_latar = False  # True saat aplikasi Android diminimalkan
         if IS_ANDROID:
             # HP/tablet: layar penuh landscape. Kanvas digambar pas di resolusi layar
             # (tanpa diperbesar) di tengah layar; sisa layar menjadi bilah gelap.
@@ -110,11 +111,8 @@ class App:
             s = min(lw / LEBAR, lh / TINGGI)
             self.skala_render = s
             gfx.atur_skala(s)
-            fisik = (min(lw, round(LEBAR * s)), min(lh, round(TINGGI * s)))
-            self.geser = ((lw - fisik[0]) // 2, (lh - fisik[1]) // 2)
             self.skala = s
-            self.window.fill((8, 16, 34))
-            self.canvas = gfx.Kanvas(permukaan=self.window.subsurface(pygame.Rect(self.geser, fisik)))
+            self.__pasang_kanvas_android()
         elif self.mode_gpu:
             self.canvas = gfx.Kanvas(permukaan=pygame.Surface(self.ukuran_fisik))
             self.tekstur = self.__Texture.from_surface(self.renderer, self.canvas.p)
@@ -197,6 +195,26 @@ class App:
         s = self.__ukuran_awal()
         return pygame.display.set_mode((int(LEBAR * s), int(TINGGI * s)), pygame.RESIZABLE)
 
+    def __pasang_kanvas_android(self):
+        """Kanvas = bagian tengah permukaan layar HP (skala tetap, sisanya bilah gelap)."""
+        lw, lh = self.window.get_size()
+        s = self.skala
+        fisik = (min(lw, round(LEBAR * s)), min(lh, round(TINGGI * s)))
+        self.geser = ((lw - fisik[0]) // 2, (lh - fisik[1]) // 2)
+        self.window.fill((8, 16, 34))
+        self.canvas = gfx.Kanvas(permukaan=self.window.subsurface(pygame.Rect(self.geser, fisik)))
+
+    def __pulihkan_layar(self):
+        """Android: setelah aplikasi dibuka lagi, SDL bisa membuat permukaan layar baru.
+        Kanvas dipasang ulang ke permukaan itu agar layar tidak hitam/beku."""
+        if not IS_ANDROID:
+            return
+        layar = pygame.display.get_surface()
+        if layar is not None:
+            self.window = layar
+            self.__pasang_kanvas_android()
+        self._latar_papan = None
+
     def __layar_penuh(self):
         """F11 / Alt+Enter: masuk atau keluar dari layar penuh."""
         if self.mode_gpu:
@@ -252,6 +270,8 @@ class App:
             try:
                 for event in pygame.event.get():
                     self.handle_event(event)
+                if self.di_latar:
+                    continue  # aplikasi diminimalkan: tidak menggambar ke layar
                 self.update(dt)
                 self.render()
             except Exception as e:
@@ -265,6 +285,14 @@ class App:
         pygame.quit()
 
     def handle_event(self, event):
+        # Android: aplikasi diminimalkan / dibuka lagi (event ada sejak SDL 2)
+        if event.type == getattr(pygame, "APP_WILLENTERBACKGROUND", -1):
+            self.di_latar = True
+            return
+        if event.type == getattr(pygame, "APP_DIDENTERFOREGROUND", -1):
+            self.di_latar = False
+            self.__pulihkan_layar()
+            return
         if event.type == pygame.QUIT:
             if self.layar_aktif == "main" and not self.konfirmasi:
                 self.konfirmasi = True
@@ -320,6 +348,9 @@ class App:
             self.__ke_layar("menu")
         elif self.layar_aktif == "pemenang" and kembali:
             self.__ke_layar("menu")
+        elif self.layar_aktif == "menu" and kembali:
+            # tombol Back Android / Esc di Menu Utama: tanya dulu sebelum menutup aplikasi
+            self.konfirmasi = True
 
     def __ke_layar(self, nama):
         self.layar_aktif = nama
@@ -329,7 +360,8 @@ class App:
             self.__fokus_kolom(None)
 
     def update(self, dt):
-        if self.layar_aktif == "main" and self.gm and not self.konfirmasi:
+        # waktu soal tidak berjalan saat dialog terbuka atau aplikasi di latar belakang
+        if self.layar_aktif == "main" and self.gm and not self.konfirmasi and not self.di_latar:
             self.__update_game(dt)
 
     def render(self):
@@ -506,6 +538,8 @@ class App:
         self.kategori = KATEGORI_CAMPURAN
         self.kesulitan = KESULITAN_AWAL
         self.kolom_nama = [KolomTeks((470, 282 + i * 52, 320, 42), f"Pemain {i + 1}") for i in range(MAKS_PEMAIN)]
+        for kolom in self.kolom_nama:
+            kolom.saring = self.__saring_huruf
         self.t_mode = {
             "pass": Tombol((420, 118, 230, 44), "PASS & PLAY", KREM, TINTA, "label"),
             "bot": Tombol((662, 118, 170, 44), "VS BOT", KREM, TINTA, "label"),
@@ -539,12 +573,23 @@ class App:
             elif kolom.teks.startswith("Bot "):
                 kolom.teks = f"Pemain {i + 1}"
 
+    def __saring_huruf(self, teks):
+        """Hanya huruf yang ada di font nama (emoji dll. dibuang agar tidak tampil □)."""
+        font = self.huruf.teks_tebal
+        return "".join(ch for ch in teks if ch == " " or font.punya_huruf(ch))
+
+    def __ke_layar_fisik(self, rect):
+        """Rect logis 1280x720 -> piksel jendela/layar (memperhitungkan skala & bilah gelap)."""
+        s, (gx, gy) = self.skala, self.geser
+        return pygame.Rect(round(rect.x * s + gx), round(rect.y * s + gy), round(rect.w * s), round(rect.h * s))
+
     def __fokus_kolom(self, kolom):
         for k in self.kolom_nama:
             k.fokus = k is kolom
         if kolom is not None:
             pygame.key.start_text_input()
-            pygame.key.set_text_input_rect(pygame.Rect(kolom.rect))
+            # posisi kolom dikirim dalam piksel layar, agar keyboard HP tidak menutupi kolom
+            pygame.key.set_text_input_rect(self.__ke_layar_fisik(kolom.rect))
         else:
             pygame.key.stop_text_input()
 
@@ -587,20 +632,25 @@ class App:
     def __validasi_nama(self):
         """T1: nama tidak boleh kosong, maksimal 12 karakter, tidak boleh sama."""
         aktif = self.kolom_nama[:self.jumlah]
-        semua_ok = True
         dipakai = {}
         for kolom in aktif:
             kolom.error = ""
+        for kolom in aktif:
             nama = kolom.teks.strip()
             if not nama:
                 kolom.error = "Nama tidak boleh kosong"
             elif len(nama) > MAKS_NAMA:
                 kolom.error = f"Maksimal {MAKS_NAMA} karakter"
+            elif self.__saring_huruf(nama) != nama:
+                kolom.error = "Ada huruf yang tidak didukung"
             elif nama.lower() in dipakai:
-                kolom.error = "Nama sudah dipakai"
+                # nama kembar: error ditandai di kolom yang BISA diketik,
+                # bukan di kolom bot yang terkunci (mis. pemain menulis "Bot 1")
+                lain = dipakai[nama.lower()]
+                sasaran = kolom if kolom.bisa_diubah or not lain.bisa_diubah else lain
+                sasaran.error = "Nama sudah dipakai"
             dipakai.setdefault(nama.lower(), kolom)
-            semua_ok = semua_ok and not kolom.error
-        return semua_ok
+        return not any(k.error for k in aktif)
 
     def __mulai_permainan(self):
         if not self.__validasi_nama():
@@ -764,12 +814,14 @@ class App:
 
     def __klik_game(self, pos):
         gm = self.gm
-        if self.t_suara.collidepoint(pos):
+        # area sentuh dibuat lebih besar dari gambarnya (mengisi celah antartombol),
+        # agar mudah diketuk jari di HP
+        if self.t_suara.inflate(24, 20).collidepoint(pos):
             self.suara.aktif = not self.suara.aktif
             return
         if gm.state == MENJAWAB and not gm.pemain_aktif.is_bot():
             for h, rect in self.t_jawab.items():
-                if rect.collidepoint(pos):
+                if rect.inflate(10, 6).collidepoint(pos):
                     self.__jawab(h)
                     return
         if self.t_kocok.kena(pos):
@@ -1013,10 +1065,7 @@ class App:
                 gfx.rect(c, gelap(KUNING_CAT, 0.4), sel, 2, border_radius=8)
             tinta = TINTA if aktif else TINTA_LEMBUT
             gambar_bidak(c, (sel.x + 24, sel.centery - 2), p.warna, p.nomor, self.huruf.angka_kecil, r=17)
-            nama = p.nama + (" (bot)" if p.is_bot() else "")
-            batas = sel.w - 56
-            while self.huruf.kecil_tebal.size(nama)[0] > batas and len(nama) > 1:
-                nama = nama[:-1]
+            nama = potong_teks(p.nama + (" (bot)" if p.is_bot() else ""), self.huruf.kecil_tebal, sel.w - 56)
             tulis(c, nama, self.huruf.kecil_tebal, tinta, (sel.x + 48, sel.y + 13), "midleft")
             skor = int(round(self.skor_tampil.get(p.nomor, p.skor)))
             r_skor = tulis(c, f"Petak {p.posisi}  ·  {skor} poin", self.huruf.kecil, tinta, (sel.x + 48, sel.y + 34), "midleft")
@@ -1183,7 +1232,9 @@ class App:
                 gfx.rect(c, KUNING_CAT, (tabel.x + 12, y - 22, tabel.w - 24, 44), border_radius=8)
             tulis(c, i + 1, self.huruf.angka, TINTA, (tabel.x + 36, y), "center")
             gambar_bidak(c, (tabel.x + 84, y - 2), p.warna, p.nomor, self.huruf.angka_kecil, r=15)
-            tulis(c, p.nama, self.huruf.teks_tebal, TINTA, (tabel.x + 112, y), "midleft")
+            # nama dipotong '…' agar tidak menabrak kolom PETAK
+            nama = potong_teks(p.nama, self.huruf.teks_tebal, (tabel.right - 150 - 34) - (tabel.x + 112))
+            tulis(c, nama, self.huruf.teks_tebal, TINTA, (tabel.x + 112, y), "midleft")
             tulis(c, p.posisi, self.huruf.label, TINTA, (tabel.right - 150, y), "center")
             tulis(c, p.skor, self.huruf.label, TINTA, (tabel.right - 60, y), "center")
 

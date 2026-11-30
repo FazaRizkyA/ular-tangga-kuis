@@ -297,9 +297,21 @@ def tulis_laporan(total, main_lagi, durasi):
     semua = sum(total_dadu.values()) or 1
     baris.append("| Frekuensi | " + " | ".join(f"{100 * total_dadu[d] / semua:.2f}%" for d in range(1, 7)) + " |")
     baris += ["", f"Total {semua} lemparan; peluang teoretis tiap angka 1/6 = 16,67%.", ""]
+    # Hanya bagian di antara penanda yang diganti, sehingga catatan lain di
+    # docs/HASIL_UJI.md (mis. laporan pencarian bug dari anggota tim) tidak hilang.
+    MULAI, SELESAI_ = "<!-- uji_massal:mulai -->", "<!-- uji_massal:selesai -->"
+    isi = "\n".join(baris[2:]).rstrip() + "\n"
+    path = os.path.join("docs", "HASIL_UJI.md")
     os.makedirs("docs", exist_ok=True)
-    with open(os.path.join("docs", "HASIL_UJI.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(baris))
+    lama = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    if MULAI in lama and SELESAI_ in lama:
+        awal, sisa = lama.split(MULAI, 1)
+        akhir = sisa.split(SELESAI_, 1)[1]
+        baru = f"{awal}{MULAI}\n{isi}{SELESAI_}{akhir}"
+    else:
+        baru = f"{baris[0]}\n\n{MULAI}\n{isi}{SELESAI_}\n"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(baru)
     return "\n".join(baris)
 
 

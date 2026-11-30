@@ -115,6 +115,16 @@ class HurufSkala:
         w, h = self.f.size(str(teks))
         return w / _SKALA[0], h / _SKALA[0]
 
+    def punya_huruf(self, ch):
+        """True bila font punya gambar (glyph) untuk karakter ini.
+        Emoji dan karakter di luar BMP ditolak (SDL_ttf lama tidak mendukungnya)."""
+        if ord(ch) > 0xFFFF:
+            return False
+        try:
+            return self.f.metrics(ch)[0] is not None
+        except Exception:
+            return False
+
     def get_linesize(self):
         return self.f.get_linesize() / _SKALA[0]
 
