@@ -6,6 +6,7 @@
 | **File yang direvisi** | Canva "Blue and White Modern Minimalist Presentation" (11 slide, isinya masih v1.3) |
 | **Acuan** | Game **v1.5**, PRD terbaru, [`docs/HASIL_UJI.md`](../../HASIL_UJI.md), [laporan bug](../Bug%20report/README.md) |
 | **Jumlah** | **10 revisi di 8 slide + 2 slide baru** |
+| **Versi PDF** | [Revisi_PPT_v1.5.pdf](Revisi_PPT_v1.5.pdf) (siap dicetak / dibagikan) |
 
 Teks di kolom **Ganti menjadi** sudah final, tinggal disalin ke Canva. Gambar pengganti ada di folder
 [`docs/gambar/`](../../gambar/). Unduh dengan klik gambarnya di GitHub, lalu tombol **Download raw file**.
