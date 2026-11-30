@@ -96,10 +96,10 @@ soal diambil dari mapel lain pada tingkat yang sama; baru setelah ke-300 soal ti
 
 | Peran | Nama | Kontribusi |
 | --- | --- | --- |
-| Perancang Logika/OOP | (isi nama) | pemain.py, petak.py, papan.py, game.py |
-| Desainer GUI & Aset | (isi nama) | main.py, tampilan.py, alat/buat_aset.py |
-| Penyusun Bank Soal | (isi nama) | soal.json, soal.py |
-| Packager/Tester | (isi nama) | installer.iss, build.bat, alat/uji_logika.py |
+| Perancang Logika/OOP | Faza, Erik, Ruly | pemain.py, petak.py, papan.py, game.py |
+| Desainer GUI & Aset | Ade, Rama | main.py, tampilan.py, alat/buat_aset.py |
+| Penyusun Bank Soal | Ganis, Nopal | soal.json, soal.py |
+| Pengemas/Penguji | Nizam, Shesa | installer.iss, build.bat, alat/uji_logika.py |
 
 ## Cara menjalankan (dari kode sumber)
 
