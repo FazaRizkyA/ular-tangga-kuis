@@ -7,8 +7,6 @@
   <br>
   <a href="docs/video/demo_v1.7.mp4"><b>▶ Tonton video demo v1.7 (72 detik, dengan suara)</b></a>
   &nbsp;·&nbsp;
-  <a href="docs/video/ular_tangga_kuis_promo.mp4">Video promosi</a>
-  &nbsp;·&nbsp;
   <a href="https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest"><b>⬇ Unduh untuk Windows &amp; Android</b></a>
 </p>
 
@@ -195,7 +193,7 @@ ular-tangga-kuis/
 │   └── buat_sheet_dadu.py
 ├── docs/
 │   ├── gambar/              # tangkapan layar untuk README
-│   └── video/               # video demo v1.7, video promosi + pratinjau
+│   └── video/               # video demo v1.7 + pratinjau
 ├── .github/workflows/
 │   └── android.yml          # build APK otomatis (GitHub Actions)
 └── .impeccable/             # catatan desain (arah visual & token)
