@@ -1,12 +1,12 @@
-# Revisi PPT presentasi (disesuaikan ke v1.6)
+# Revisi PPT presentasi (disesuaikan ke v1.7)
 
 | | |
 | --- | --- |
 | **Dibuat** | Senin, 30 November 2026 |
 | **File yang direvisi** | Canva "Blue and White Modern Minimalist Presentation" (11 slide, isinya masih v1.3) |
-| **Acuan** | Game **v1.6**, PRD terbaru, [`docs/HASIL_UJI.md`](../../HASIL_UJI.md), [laporan bug](../Bug%20report/README.md) |
-| **Jumlah** | **10 revisi di 8 slide + 2 slide baru** |
-| **Versi PDF** | [Revisi_PPT_v1.6.pdf](Revisi_PPT_v1.6.pdf) (siap dicetak / dibagikan) |
+| **Acuan** | Game **v1.7**, PRD terbaru, [`docs/HASIL_UJI.md`](../../HASIL_UJI.md), [laporan bug](../Bug%20report/README.md) |
+| **Jumlah** | **10 revisi di 8 slide + 2 slide baru** (+ 1 slide opsional) |
+| **Versi PDF** | [Revisi_PPT_v1.7.pdf](Revisi_PPT_v1.7.pdf) (siap dicetak / dibagikan) |
 
 Teks di kolom **Ganti menjadi** sudah final, tinggal disalin ke Canva. Gambar pengganti ada di folder
 [`docs/gambar/`](../../gambar/). Unduh dengan klik gambarnya di GitHub, lalu tombol **Download raw file**.
@@ -25,6 +25,7 @@ Teks di kolom **Ganti menjadi** sudah final, tinggal disalin ke Canva. Gambar pe
 - [ ] Slide 10 · versi
 - [ ] Slide baru A · Bank Soal & Exception Handling (setelah slide 7)
 - [ ] Slide baru B · Pengujian & Perbaikan Bug (setelah slide 9)
+- [ ] (Opsional) Slide baru C · Optimalisasi v1.7 (setelah slide baru B)
 
 ---
 
@@ -34,14 +35,14 @@ Teks di kolom **Ganti menjadi** sudah final, tinggal disalin ke Canva. Gambar pe
 
 | Sekarang | Ganti menjadi |
 | --- | --- |
-| `v1.3` (pojok kanan bawah) | `v1.6` |
+| `v1.3` (pojok kanan bawah) | `v1.7` |
 
 ### 2. Slide 2 (Konsep & Tampilan Menu Utama)
 
 Gambar menu masih bertuliskan "versi 1.2". Ganti dengan **[`docs/gambar/menu.png`](../../gambar/menu.png)**
-(sudah "versi 1.6"). Teks di slide ini sudah benar.
+(sudah "versi 1.7"). Teks di slide ini sudah benar.
 
-![menu v1.6](../../gambar/menu.png)
+![menu v1.7](../../gambar/menu.png)
 
 ### 3. Slide 3 (Kelebihan) · teks
 
@@ -99,20 +100,20 @@ Atribut private di Python memakai **dua** garis bawah. Satu garis bawah artinya 
 
 | Sekarang | Ganti menjadi |
 | --- | --- |
-| Setup_UlarT anggaKuis_v1.3.exe (dikemas dengan **Pylnstaller** & Inno Setup) | Setup_UlarTanggaKuis_v1.6.exe (dikemas dengan **PyInstaller** & Inno Setup) |
-| UlarTanggaKuis_v1.3.apk | UlarTanggaKuis_v1.6.apk |
+| Setup_UlarT anggaKuis_v1.3.exe (dikemas dengan **Pylnstaller** & Inno Setup) | Setup_UlarTanggaKuis_v1.7.exe (dikemas dengan **PyInstaller** & Inno Setup) |
+| UlarTanggaKuis_v1.3.apk | UlarTanggaKuis_v1.7.apk |
 
 ### 9. Slide 9 (Cara Penggunaan & Pengujian) · pengujian
 
 | Sekarang | Ganti menjadi |
 | --- | --- |
-| **Teruji Stabil:** Sudah lolos 44 pengujian otomatis dan 12 simulasi penuh sehingga aman dan siap digunakan. | **Teruji Stabil:** Lolos 65 uji logika, 23 uji antarmuka, dan 3.960 permainan simulasi tanpa satu pun kesalahan aturan. APK diuji otomatis di emulator Android. |
+| **Teruji Stabil:** Sudah lolos 44 pengujian otomatis dan 12 simulasi penuh sehingga aman dan siap digunakan. | **Teruji Stabil:** Lolos 65 uji logika, 25 uji antarmuka, dan 11.000 permainan simulasi tanpa satu pun kesalahan aturan. APK diuji otomatis di emulator Android (±30 FPS). |
 
 ### 10. Slide 10 (Kesimpulan)
 
 | Sekarang | Ganti menjadi |
 | --- | --- |
-| Aplikasi Ular Tangga Kuis **v1.3** berhasil dibangun ... | Aplikasi Ular Tangga Kuis **v1.6** berhasil dibangun ... |
+| Aplikasi Ular Tangga Kuis **v1.3** berhasil dibangun ... | Aplikasi Ular Tangga Kuis **v1.7** berhasil dibangun ... |
 
 Slide 5, 8, dan 11 sudah benar.
 
@@ -162,11 +163,12 @@ Gambar pendukung (opsional): [`docs/gambar/rumus_pecahan.png`](../../gambar/rumu
 | Uji | Hasil |
 | --- | --- |
 | Uji logika | 65/65 lulus |
-| Simulasi 3.960 permainan dengan wasit independen | 0 kesalahan |
-| Uji antarmuka (PC & Android) | 23/23 lulus |
-| Pencarian bug tim: 17.264 permainan + 400.000 frame | 0 crash |
+| Simulasi 11.000 permainan dengan wasit independen | 0 kesalahan |
+| Uji antarmuka (PC & Android) | 25/25 lulus |
+| Ketukan acak 240.000 frame di 6 ukuran layar | 0 crash |
+| Pemeriksaan 900 soal | 0 kunci salah |
 
-**Kanan: Bug yang ditemukan & diperbaiki (v1.5 – v1.6)**
+**Kanan: Bug yang ditemukan & diperbaiki (v1.5 – v1.7)**
 ```
 • Nama "Bot 1" → error kini di kolom yang bisa diketik
 • Nama panjang → tidak keluar kolom lagi
@@ -174,10 +176,35 @@ Gambar pendukung (opsional): [`docs/gambar/rumus_pecahan.png`](../../gambar/rumu
 • Tombol Back Android di menu → muncul dialog keluar
 • Tombol di HP → area sentuh diperbesar
 • Game aman saat HP diminimalkan lalu dibuka lagi
+• Game di HP tidak lagi lambat (v1.7, ±7× lebih ringan)
+• Panah di riwayat tidak lagi tampil kotak (v1.7)
 ```
 
 **Kalimat bawah (bukti tingkat kesulitan):**
-`Mudah rata-rata 27 putaran, Sulit 69,5 putaran. Dadu adil: tiap angka muncul 16,6–16,8%.`
+`Mudah rata-rata 27 putaran, Sulit 67 putaran. Dadu adil: tiap angka muncul 16,6–16,7% dari 726.754 lemparan.`
+
+### (Opsional) Slide baru C · Optimalisasi v1.7 (taruh setelah slide baru B)
+
+Bagus untuk menjawab pertanyaan "apa yang kalian perbaiki setelah diuji di HP?".
+
+**Judul:** `OPTIMALISASI ANDROID (v1.7)`
+
+**Kiri: Masalah**
+```
+• Di HP, game terasa "slow motion"
+• Penyebab 1: setiap frame semua gambar dihitung ulang
+  di resolusi asli HP (2400 x 1080)
+• Penyebab 2: waktu animasi dipotong saat frame lambat
+```
+
+**Kanan: Solusi & hasil**
+
+| | Sebelum (v1.6) | Sesudah (v1.7) |
+| --- | --- | --- |
+| Waktu gambar layar permainan Android | 14,0 ms | 1,94 ms (±7× lebih cepat) |
+| FPS di emulator Android 13 | tidak stabil | ±30 FPS stabil |
+
+**Kalimat bawah:** `Gambar yang tidak berubah disimpan sekali (cache), layar diperbesar oleh GPU HP, dan animasi selalu mengikuti waktu nyata.`
 
 ---
 
