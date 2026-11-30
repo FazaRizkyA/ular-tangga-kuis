@@ -49,6 +49,12 @@ Diukur dengan alat baru `alat/ukur_kinerja.py` (waktu menggambar per frame, rata
 Angka di atas diukur di laptop. HP lebih lambat beberapa kali lipat, tetapi perbandingannya sama: pekerjaan per
 frame di Android turun ke sekitar seperenamnya, ditambah target 30 FPS memberi waktu 33 ms per frame.
 
+### Di emulator Android 13 (GitHub Actions)
+
+Emulator tidak memakai GPU, jadi ini kondisi berat. v1.7 tetap stabil di sekitar 30 FPS sejak 10 detik pertama:
+
+![Menu v1.7 di emulator Android 13](gambar/emulator_android13_menu.png)
+
 ## Bug baru yang ditemukan dan diperbaiki
 
 | Kode | Masalah | Ditemukan oleh | Perbaikan |
@@ -85,6 +91,7 @@ Semua log ada di [`log/`](log/).
 | `alat/uji_simulasi.py` | 12 + 36 permainan lewat tampilan | ✅ Tanpa crash |
 | `alat/uji_memori.py 60` (baru) | 60 permainan dalam satu proses · PC dan 2400×1080 | ✅ Stabil: PC 251,6 → 253,3 MB (+1,7 MB dari permainan ke-20 sampai ke-60), Android 215,3 → 171,3 MB. Cache sprite tetap 29 |
 | `alat/audit_soal.py` (baru) + `skrip/audit_data.py` | 900 soal | ✅ Lihat bagian berikut |
+| GitHub Actions: APK v1.7 di emulator Android 13 | Pasang, buka, catat FPS 50 detik | ✅ Terpasang, `scaled=True` (kanvas 1280×720), **FPS rata-rata 28,6 / 29,8 / 29,7 / 30,0 / 29,9** dari target 30, tanpa error Python. Log: [`log/11_emulator_android13_kinerja.txt`](log/11_emulator_android13_kinerja.txt) |
 
 ## Pemeriksaan semua soal (900)
 

@@ -1,0 +1,6 @@
+11-30 14:12:10.524  2822  3007 I python  : [UTK] versi 1.7 android=True scaled=True kanvas=(1280, 720) target_fps=30
+11-30 14:12:20.291  2822  3007 I python  : [UTK] fps rata-rata 28.6
+11-30 14:12:30.302  2822  3007 I python  : [UTK] fps rata-rata 29.8
+11-30 14:12:40.331  2822  3007 I python  : [UTK] fps rata-rata 29.7
+11-30 14:12:50.360  2822  3007 I python  : [UTK] fps rata-rata 30.0
+11-30 14:13:00.391  2822  3007 I python  : [UTK] fps rata-rata 29.9
