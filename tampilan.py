@@ -127,15 +127,52 @@ def bayangan(surface, rect, radius=12, offset=(0, 6), blur=10, alpha=90):
     surface.blit(gambar, (rect.x - pad + offset[0], rect.y - pad + offset[1]))
 
 
-def papan_cat(surface, rect, warna, radius=12, tepi=None, bayang=True, tebal_tepi=3):
-    """Papan triplek dicat: bayangan lembut, isi warna, kilap tipis di atas,
-    dan garis tepi lebih gelap seperti cat tangan."""
+# ------------------------------------------------------------------ cache sprite (v1.7)
+# Komponen yang sama (panel, tombol, bohlam) dulu digambar ulang dari nol setiap frame.
+# Sekarang digambar SEKALI ke sebuah sprite lalu cukup ditempel. Ini penghematan
+# terbesar di HP, karena CPU HP jauh lebih lambat daripada laptop.
+_cache_sprite = {}
+
+
+def _sprite(kunci, ukuran_logis, gambar_fn):
+    """Sprite SRCALPHA yang digambar sekali per kunci (termasuk skala layar)."""
+    kunci = kunci + (gfx.skala(),)
+    spr = _cache_sprite.get(kunci)
+    if spr is None:
+        if len(_cache_sprite) > 600:
+            _cache_sprite.clear()
+        spr = gfx.Kanvas(ukuran_logis, pygame.SRCALPHA)
+        gambar_fn(spr)
+        _cache_sprite[kunci] = spr
+    return spr
+
+
+def _tempel(surface, spr, x, y, pad):
+    """Menempel sprite: titik (x, y) logis jatuh tepat di piksel fisik yang sama
+    seperti bila komponen digambar langsung (tidak bergeser 1 px)."""
+    s = gfx.skala()
+    tujuan = surface.p if isinstance(surface, gfx.Kanvas) else surface
+    tujuan.blit(spr.p, (round(x * s) - round(pad * s), round(y * s) - round(pad * s)))
+
+
+def _papan_cat_langsung(surface, rect, warna, radius, tepi, bayang, tebal_tepi):
     if bayang:
         bayangan(surface, rect, radius)
     gfx.rect(surface, warna, rect, border_radius=radius)
     kilap = pygame.Rect(rect.x + radius // 2, rect.y + 3, rect.w - radius, 3)
     gfx.rect(surface, terang(warna, 0.22), kilap, border_radius=2)
     gfx.rect(surface, tepi or gelap(warna, 0.35), rect, tebal_tepi, border_radius=radius)
+
+
+def papan_cat(surface, rect, warna, radius=12, tepi=None, bayang=True, tebal_tepi=3):
+    """Papan triplek dicat: bayangan lembut, isi warna, kilap tipis di atas,
+    dan garis tepi lebih gelap seperti cat tangan (digambar sekali, lalu ditempel)."""
+    rect = pygame.Rect(rect)
+    pad = 26 if bayang else 4  # bayangan: blur 20 + geser 6
+    kunci = ("papan", rect.w, rect.h, tuple(warna), radius, tuple(tepi) if tepi else None, bayang, tebal_tepi)
+    spr = _sprite(kunci, (rect.w + pad * 2, rect.h + pad * 2),
+                  lambda s: _papan_cat_langsung(s, pygame.Rect(pad, pad, rect.w, rect.h), warna, radius, tepi, bayang, tebal_tepi))
+    _tempel(surface, spr, rect.x, rect.y, pad)
 
 
 # ------------------------------------------------------------------ latar terpal
@@ -175,29 +212,36 @@ def redupkan(surface, alpha=150):
 _cache_cahaya = {}
 
 
-def bohlam(surface, pos, nyala, r=6):
-    """Satu bohlam; nyala 0 (mati) sampai 1 (menyala penuh)."""
-    x, y = int(pos[0]), int(pos[1])
+def _gambar_bohlam(s, c, r, nyala):
+    """Menggambar satu bohlam di titik c pada sprite s (dipanggil sekali per tingkat nyala)."""
+    x, y = c
     if nyala > 0.05:
-        tingkat = round(nyala * 8)
-        kunci = (r, tingkat)
-        cahaya = _cache_cahaya.get(kunci)
-        if cahaya is None:
-            rr = r * 4
-            cahaya = gfx.Kanvas((rr * 2, rr * 2), pygame.SRCALPHA)
-            for k in range(rr, 0, -2):
-                a = int(70 * (tingkat / 8) * (1 - k / rr) ** 1.6)
-                gfx.circle(cahaya, (*BOHLAM_NYALA, a), (rr, rr), k)
-            _cache_cahaya[kunci] = cahaya
-        surface.blit(cahaya, (x - r * 4, y - r * 4))
+        rr = r * 4
+        for k in range(rr, 0, -2):
+            a = int(70 * nyala * (1 - k / rr) ** 1.6)
+            gfx.circle(s, (*BOHLAM_NYALA, a), (x, y), k)
     # fiting lampu, lalu kaca: gelap kecokelatan saat mati, kuning hangat saat menyala
-    gfx.rect(surface, (30, 30, 36), (x - r // 2, y - r - 3, r, 4))
-    gfx.circle(surface, (24, 20, 16), (x, y), r + 1)
-    gfx.circle(surface, campur(BOHLAM_MATI, BOHLAM_NYALA, nyala), (x, y), r)
+    gfx.rect(s, (30, 30, 36), (x - r // 2, y - r - 3, r, 4))
+    gfx.circle(s, (24, 20, 16), (x, y), r + 1)
+    gfx.circle(s, campur(BOHLAM_MATI, BOHLAM_NYALA, nyala), (x, y), r)
     if nyala > 0.3:
-        gfx.circle(surface, BOHLAM_INTI, (x - r // 3, y - r // 3), max(1, r // 2))
+        gfx.circle(s, BOHLAM_INTI, (x - r // 3, y - r // 3), max(1, r // 2))
     else:
-        gfx.circle(surface, terang(BOHLAM_MATI, 0.35), (x - r // 3, y - r // 3), max(1, r // 3))
+        gfx.circle(s, terang(BOHLAM_MATI, 0.35), (x - r // 3, y - r // 3), max(1, r // 3))
+
+
+def bohlam(surface, pos, nyala, r=6):
+    """Satu bohlam; nyala 0 (mati) sampai 1 (menyala penuh).
+    Nyala dibulatkan ke 9 tingkat, dan tiap tingkat digambar sekali sebagai sprite."""
+    tingkat = tingkat_bohlam(nyala)
+    rr = r * 4 if tingkat else r + 4  # bohlam padam tidak bercahaya: sprite kecil saja
+    spr = _sprite(("bohlam", r, tingkat), (rr * 2, rr * 2), lambda s: _gambar_bohlam(s, (rr, rr), r, tingkat / 8))
+    _tempel(surface, spr, int(pos[0]), int(pos[1]), rr)
+
+
+def tingkat_bohlam(nyala):
+    """Nyala 0..1 dibulatkan ke 0..8 (0 = padam)."""
+    return 0 if nyala <= 0.05 else max(1, round(nyala * 8))
 
 
 def tali_bohlam(surface, x0, x1, y, kendur, jumlah, waktu, pola="kejar", r=6):
@@ -220,7 +264,16 @@ def tali_bohlam(surface, x0, x1, y, kendur, jumlah, waktu, pola="kejar", r=6):
 
 # ------------------------------------------------------------------ karcis
 def karcis(surface, rect, warna, warna_sobek, lebar_potongan=56):
-    """Karcis kertas: potongan nomor seri di kiri, garis lubang sobekan."""
+    """Karcis kertas: potongan nomor seri di kiri, garis lubang sobekan (sprite)."""
+    rect = pygame.Rect(rect)
+    pad = 14
+    spr = _sprite(("karcis", rect.w, rect.h, tuple(warna), tuple(warna_sobek), lebar_potongan),
+                  (rect.w + pad * 2, rect.h + pad * 2),
+                  lambda s: _karcis_langsung(s, pygame.Rect(pad, pad, rect.w, rect.h), warna, warna_sobek, lebar_potongan))
+    _tempel(surface, spr, rect.x, rect.y, pad)
+
+
+def _karcis_langsung(surface, rect, warna, warna_sobek, lebar_potongan):
     bayangan(surface, rect, 6, offset=(0, 3), blur=5, alpha=70)
     gfx.rect(surface, warna, rect, border_radius=6)
     potongan = pygame.Rect(rect.x, rect.y, lebar_potongan, rect.h)

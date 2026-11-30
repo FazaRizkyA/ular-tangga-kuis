@@ -1,17 +1,19 @@
 # Ular Tangga Kuis
 
 <p align="center">
-  <a href="docs/video/ular_tangga_kuis_promo.mp4">
-    <img src="docs/video/pratinjau.webp" width="320" alt="Video promosi Ular Tangga Kuis">
+  <a href="docs/video/demo_v1.7.mp4">
+    <img src="docs/video/pratinjau_demo.webp" width="560" alt="Cuplikan video demo Ular Tangga Kuis v1.7">
   </a>
   <br>
-  <a href="docs/video/ular_tangga_kuis_promo.mp4"><b>▶ Tonton video lengkap (dengan suara)</b></a>
+  <a href="docs/video/demo_v1.7.mp4"><b>▶ Tonton video demo v1.7 (72 detik, dengan suara)</b></a>
+  &nbsp;·&nbsp;
+  <a href="docs/video/ular_tangga_kuis_promo.mp4">Video promosi</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest"><b>⬇ Unduh untuk Windows &amp; Android</b></a>
 </p>
 
 Game papan edukasi ular tangga berbasis kuis untuk **Windows dan Android**, 100% offline, dibuat dengan Python 3.12 + Pygame.
-Versi terbaru: **1.6**.
+Versi terbaru: **1.7**.
 Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 
 ### Sekilas
@@ -22,7 +24,7 @@ Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 | **Bank soal** | 900 soal: 3 kesulitan x 3 mapel x 100 (Matematika, Penjas Orkes, Sejarah Indonesia) |
 | **Mode** | Pass & Play 2-4 pemain atau vs Bot; kesulitan Mudah / Sedang / Sulit |
 | **OOP** | Encapsulation, Inheritance, Polymorphism, ditandai komentar di kode |
-| **Pengujian** | 65 uji logika lulus · 3.960 permainan simulasi, **0 pelanggaran** · 23 uji antarmuka (PC & Android) · 36 permainan lewat tampilan tanpa crash · APK diuji di emulator Android 13 · [laporan bug: 14 dari 16 temuan diperbaiki](docs/To%20Do/Bug%20report/README.md) |
+| **Pengujian** | 65 uji logika lulus · 11.000 permainan simulasi, **0 pelanggaran** · 25 uji antarmuka (PC & Android) · 240.000 frame ketukan acak di 6 ukuran layar tanpa crash · 900 soal diperiksa · [optimalisasi v1.7: layar Android ±7× lebih cepat](docs/To%20Do/Bug%20report/uji-v1.7/README.md) · APK diuji di emulator Android 13 · [laporan bug: 14 dari 16 temuan diperbaiki](docs/To%20Do/Bug%20report/README.md) |
 
 ### Pintasan
 
@@ -37,7 +39,7 @@ Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 | Bank soal | [soal.json](soal.json) · naskah Penjas & Sejarah: [aset_sumber/soal/](aset_sumber/soal/) · pembuat soal Matematika: [alat/buat_soal_mtk.py](alat/buat_soal_mtk.py) |
 | Aturan kesulitan, letak ular & tangga | [config.py](config.py) (`KESULITAN`) |
 | Tampilan & program utama | [main.py](main.py) (`App`) · [tampilan.py](tampilan.py) · [rumus.py](rumus.py) |
-| Alat uji | [alat/uji_logika.py](alat/uji_logika.py) · [alat/uji_massal.py](alat/uji_massal.py) · [alat/uji_antarmuka.py](alat/uji_antarmuka.py) · [alat/uji_simulasi.py](alat/uji_simulasi.py) |
+| Alat uji | [alat/uji_logika.py](alat/uji_logika.py) · [alat/uji_massal.py](alat/uji_massal.py) · [alat/uji_antarmuka.py](alat/uji_antarmuka.py) · [alat/uji_simulasi.py](alat/uji_simulasi.py) · [alat/ukur_kinerja.py](alat/ukur_kinerja.py) · [alat/uji_memori.py](alat/uji_memori.py) · [alat/audit_soal.py](alat/audit_soal.py) |
 | Build installer & APK | [cara build](#cara-build-installer) · [installer.iss](installer.iss) · [buildozer.spec](buildozer.spec) · [workflow APK](.github/workflows/android.yml) |
 | Peran anggota | [anggota & peran](#anggota--peran) |
 | Struktur folder & riwayat versi | [struktur](#struktur) · [riwayat versi](#riwayat-versi) |
@@ -135,6 +137,7 @@ menu dan installer mengikuti otomatis.
 
 | Versi | Perubahan |
 | --- | --- |
+| 1.7 | Optimalisasi besar untuk Android dan PC: game tidak lagi "slow motion" di HP. Android digambar di 1280×720 lalu diperbesar SDL (`SCALED`) dengan target 30 FPS; animasi selalu mengikuti waktu nyata; panel, bohlam, kartu soal, dan rumus disimpan sebagai gambar siap tempel. Layar permainan Android ±7× lebih cepat digambar, PC tanpa GPU 2,2×. Perbaikan F11/Alt+Enter di mode SCALED (BUG-8) dan panah riwayat yang tampil sebagai kotak (BUG-9, kini "19 ke 35"). Diuji 11.000 permainan, fuzz UI 6 ukuran layar, uji memori 60 permainan, dan pemeriksaan 900 soal. Alat baru `ukur_kinerja.py`, `uji_memori.py`, `audit_soal.py` |
 | 1.6 | Perbaikan dari uji ulang tim v1.5: penanganan keluar-masuk aplikasi kini aktif di APK (pygame 2.1.0), emoji BMP (❤️ ☺) serta huruf Kiril/Han/Arab ikut dibuang dari nama, area sentuh SUARA tidak menindih kartu pemain, ketukan jawaban tepat walau kartu soal sedang meluncur; uji antarmuka jadi 23 pemeriksaan |
 | 1.5 | Perbaikan dari laporan bug tim: nama kembar dengan bot ditandai di kolom yang bisa diketik, nama panjang tidak keluar kolom, tempelan teks dibatasi 20 huruf, emoji dibuang dari nama, nama dipotong '…' di peringkat; Android: tombol Back di Menu memunculkan dialog tutup aplikasi, area sentuh tombol SUARA & jawaban diperbesar, posisi keyboard sesuai layar, game aman saat diminimalkan lalu dibuka lagi. Uji baru `alat/uji_antarmuka.py` |
 | 1.4 | Diuji 3.960 permainan simulasi tanpa pelanggaran (docs/HASIL_UJI.md). Bank soal menjadi 900 soal: tiap kesulitan punya 100 soal per mapel (Campuran 300). Matematika diganti ke materi bunga tunggal & majemuk, fungsi komposisi, fungsi invers, dan mean/median/modus; soal Penjas dan Sejarah tingkat Mudah dan Sulit ditambahkan |
@@ -181,15 +184,18 @@ ular-tangga-kuis/
 │   ├── buat_soal.py         # menyusun soal.json (900 soal)
 │   ├── buat_soal_mtk.py     # pembuat 300 soal Matematika
 │   ├── uji_simulasi.py      # permainan penuh lewat tampilan (12 atau 36)
-│   ├── uji_massal.py        # 3.960 permainan + wasit independen
-│   ├── uji_antarmuka.py     # 23 uji input nama, tombol Back, sentuh, keluar-masuk (PC & Android)
+│   ├── uji_massal.py        # 11.000 permainan + wasit independen
+│   ├── uji_antarmuka.py     # 25 uji input nama, tombol Back, sentuh, keluar-masuk, F11, huruf (PC & Android)
+│   ├── ukur_kinerja.py      # waktu gambar per frame tiap layar (PC, GPU, emulasi HP)
+│   ├── uji_memori.py        # 60 permainan dalam satu proses, memori harus stabil
+│   ├── audit_soal.py        # periksa penulisan, kemiripan, sebaran kunci 900 soal
 │   ├── tangkap_layar.py     # tangkapan layar semua layar
 │   ├── buat_aset.py         # ikon & efek suara
 │   ├── render_dadu_blender.py
 │   └── buat_sheet_dadu.py
 ├── docs/
 │   ├── gambar/              # tangkapan layar untuk README
-│   └── video/               # video promosi + pratinjau
+│   └── video/               # video demo v1.7, video promosi + pratinjau
 ├── .github/workflows/
 │   └── android.yml          # build APK otomatis (GitHub Actions)
 └── .impeccable/             # catatan desain (arah visual & token)
@@ -237,9 +243,11 @@ saat bermain ditangkap di loop utama dan aplikasi kembali ke Menu Utama dengan p
 
 `venv\Scripts\python alat\uji_logika.py` menguji otomatis kasus T2, T4-T12, T14 dari PRD, aturan kesulitan, soal tidak berulang,
 jumlah soal per kesulitan dan mapel, letak tangga, dan apakah semua soal muat di layar (65 pemeriksaan).
-`alat\uji_massal.py` memainkan 3.960 permainan penuh dan memeriksa setiap giliran dengan wasit independen
-(0 pelanggaran), `alat\uji_antarmuka.py` memeriksa 23 kasus input dan sentuh di PC maupun emulasi Android,
+`alat\uji_massal.py 10000` memainkan 11.000 permainan penuh dan memeriksa setiap giliran dengan wasit independen
+(0 pelanggaran), `alat\uji_antarmuka.py` memeriksa 25 kasus input dan sentuh di PC maupun emulasi Android,
 lalu `alat\uji_simulasi.py 36` memainkan 36 permainan lewat tampilan game tanpa crash.
+`alat\ukur_kinerja.py` mengukur waktu gambar per frame, `alat\uji_memori.py` memastikan memori tidak terus naik,
+dan `alat\audit_soal.py` memeriksa 900 soal. Laporan v1.7: [docs/To Do/Bug report/uji-v1.7](docs/To%20Do/Bug%20report/uji-v1.7/README.md).
 Hasil lengkap dan statistiknya ada di **[docs/HASIL_UJI.md](docs/HASIL_UJI.md)**. T1, T3, T13 diuji manual lewat aplikasi dan installer.
 
 ## Sumber aset
@@ -252,8 +260,8 @@ Semua file ada di halaman **[Releases](https://github.com/FazaRizkyA/ular-tangga
 
 | Perangkat | File | Cara pasang |
 | --- | --- | --- |
-| Windows 10/11 | `Setup_UlarTanggaKuis_v1.6.exe` | Jalankan, ikuti petunjuk. Tidak butuh internet atau hak admin. |
-| HP/tablet Android 7.0+ | `UlarTanggaKuis_v1.6.apk` | Lihat langkah di bawah. |
+| Windows 10/11 | `Setup_UlarTanggaKuis_v1.7.exe` | Jalankan, ikuti petunjuk. Tidak butuh internet atau hak admin. |
+| HP/tablet Android 7.0+ | `UlarTanggaKuis_v1.7.apk` | Lihat langkah di bawah. |
 
 **Memasang di HP Android:**
 

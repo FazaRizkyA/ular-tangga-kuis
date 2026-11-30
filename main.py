@@ -16,7 +16,7 @@ import pygame
 import kanvas as gfx
 
 from config import (
-    JUDUL, VERSI, LEBAR, TINGGI, FPS, FILE_SOAL, FILE_IKON_PNG, FOLDER_SUARA,
+    JUDUL, VERSI, LEBAR, TINGGI, FPS, FPS_ANDROID, FILE_SOAL, FILE_IKON_PNG, FOLDER_SUARA,
     IS_ANDROID, resource_path, KATEGORI, KATEGORI_CAMPURAN, HURUF_JAWABAN,
     MIN_PEMAIN, MAKS_PEMAIN, MAKS_NAMA, WARNA_PEMAIN, JEDA_BOT, JUMLAH_PETAK,
     JEDA_HASIL, WAKTU_SOAL, BONUS_TANGGA, SKOR_BENAR, KOLOM_KANAN_X,
@@ -107,9 +107,17 @@ class App:
         gfx.atur_skala(self.skala_render)
         # Kanvas: koordinat logis 1280x720, piksel fisik sebesar resolusi layar
         # (mis. 1920x1080), sehingga layar penuh tampil 1:1 dan tajam.
+        self.mode_scaled = False  # Android v1.7: digambar 1280x720, diperbesar GPU
         self.window = self.__buat_jendela()
         self.di_latar = False  # True saat aplikasi Android diminimalkan
-        if IS_ANDROID:
+        if IS_ANDROID and self.mode_scaled:
+            # HP: kanvas = layar logis 1280x720 itu sendiri; SDL/GPU yang memperbesarnya
+            # ke resolusi asli HP. CPU hanya mengerjakan 0,9 juta piksel, bukan 2-3 juta.
+            self.skala_render = 1.0
+            gfx.atur_skala(1.0)
+            self.skala, self.geser = 1.0, (0, 0)
+            self.canvas = gfx.Kanvas(permukaan=self.window)
+        elif IS_ANDROID:
             # HP/tablet: layar penuh landscape. Kanvas digambar pas di resolusi layar
             # (tanpa diperbesar) di tengah layar; sisa layar menjadi bilah gelap.
             lw, lh = self.window.get_size()
@@ -119,8 +127,15 @@ class App:
             self.skala = s
             self.__pasang_kanvas_android()
         elif self.mode_gpu:
-            self.canvas = gfx.Kanvas(permukaan=pygame.Surface(self.ukuran_fisik))
-            self.tekstur = self.__Texture.from_surface(self.renderer, self.canvas.p)
+            self.canvas = gfx.Kanvas(permukaan=pygame.Surface(self.ukuran_fisik, 0, 32))
+            try:
+                # v1.7: tekstur "streaming" memang dibuat untuk diperbarui tiap frame (lebih cepat)
+                self.tekstur = self.__Texture(self.renderer, self.ukuran_fisik, streaming=True)
+                self.tekstur.update(self.canvas.p)
+            except Exception:
+                self.tekstur = self.__Texture.from_surface(self.renderer, self.canvas.p)
+        elif self.mode_scaled:
+            self.canvas = gfx.Kanvas(permukaan=self.window)
         else:
             self.canvas = gfx.Kanvas((LEBAR, TINGGI))
         self.clock = pygame.time.Clock()
@@ -196,7 +211,25 @@ class App:
         gfx.atur_skala(1.0)
         self.ukuran_fisik = (LEBAR, TINGGI)
         if IS_ANDROID:
-            return pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+            # v1.7: layar logis 1280x720 + SCALED -> SDL memperbesar memakai GPU HP.
+            # Ini penghematan terbesar di HP (sebelumnya CPU menggambar seluruh 2400x1080).
+            try:
+                layar = pygame.display.set_mode((LEBAR, TINGGI), pygame.FULLSCREEN | pygame.SCALED)
+                if layar.get_size() == (LEBAR, TINGGI):
+                    self.mode_scaled = True
+                    return layar
+            except Exception:
+                pass
+            return pygame.display.set_mode((0, 0), pygame.FULLSCREEN)  # cadangan: cara v1.6
+        # PC tanpa jalur GPU _sdl2: dulu tiap frame seluruh layar diperkecil dengan
+        # smoothscale (±4 ms). v1.7: SCALED, sehingga SDL yang memperbesar/memperkecil.
+        try:
+            layar = pygame.display.set_mode((LEBAR, TINGGI), pygame.RESIZABLE | pygame.SCALED)
+            if layar.get_size() == (LEBAR, TINGGI):
+                self.mode_scaled = True
+                return layar
+        except Exception:
+            pass
         s = self.__ukuran_awal()
         return pygame.display.set_mode((int(LEBAR * s), int(TINGGI * s)), pygame.RESIZABLE)
 
@@ -217,7 +250,10 @@ class App:
         layar = pygame.display.get_surface()
         if layar is not None:
             self.window = layar
-            self.__pasang_kanvas_android()
+            if self.mode_scaled:
+                self.canvas = gfx.Kanvas(permukaan=layar)
+            else:
+                self.__pasang_kanvas_android()
         self._latar_papan = None
 
     def __layar_penuh(self):
@@ -227,6 +263,21 @@ class App:
                 self.win.set_windowed()
             else:
                 self.win.set_fullscreen(desktop=True)
+            self.layar_penuh = not self.layar_penuh
+            return
+        if IS_ANDROID:
+            return  # HP selalu layar penuh (F11 dari keyboard eksternal diabaikan)
+        if self.mode_scaled:
+            # toggle_fullscreen() tidak didukung di sebagian driver: buat ulang jendelanya
+            try:
+                pygame.display.toggle_fullscreen()
+            except pygame.error:
+                mode = pygame.RESIZABLE if self.layar_penuh else pygame.FULLSCREEN
+                try:
+                    self.window = pygame.display.set_mode((LEBAR, TINGGI), mode | pygame.SCALED)
+                    self.canvas = gfx.Kanvas(permukaan=self.window)
+                except pygame.error:
+                    return  # tetap di mode sekarang, game tidak terganggu
             self.layar_penuh = not self.layar_penuh
             return
         penuh = bool(self.window.get_flags() & pygame.FULLSCREEN)
@@ -241,8 +292,8 @@ class App:
         return ((pos[0] - self.geser[0]) / self.skala, (pos[1] - self.geser[1]) / self.skala)
 
     def __tampilkan(self):
-        if IS_ANDROID:
-            pygame.display.flip()  # kanvas sudah bagian dari layar (subsurface)
+        if IS_ANDROID or self.mode_scaled:
+            pygame.display.flip()  # kanvas = layar (SCALED) atau bagian dari layar (subsurface)
             return
         if self.mode_gpu:
             # unggah kanvas ke GPU, lalu tampilkan sesuai ukuran jendela (bilah hitam bila perlu)
@@ -269,9 +320,21 @@ class App:
 
     # ============================================================ loop
     def run(self):
+        target_fps = FPS_ANDROID if IS_ANDROID else FPS
+        print(f"[UTK] versi {VERSI} android={IS_ANDROID} scaled={self.mode_scaled} "
+              f"kanvas={self.canvas.p.get_size()} target_fps={target_fps}", flush=True)
+        frame, waktu_lapor = 0, 0.0
         while self.berjalan:
-            dt = min(self.clock.tick(FPS) / 1000.0, 0.05)
+            # v1.7: dulu dt dibatasi 0,05 s, sehingga di HP yang < 20 FPS waktu game
+            # ikut melambat (dadu, bidak, dan timer jadi "slow motion"). Sekarang dt
+            # mengikuti waktu nyata; batas 0,25 s hanya untuk jeda panjang (mis. HP terkunci).
+            dt = min(self.clock.tick(target_fps) / 1000.0, 0.25)
             self.waktu += dt
+            frame += 1
+            waktu_lapor += dt
+            if IS_ANDROID and waktu_lapor >= 10:
+                print(f"[UTK] fps rata-rata {frame / waktu_lapor:.1f}", flush=True)
+                frame, waktu_lapor = 0, 0.0
             try:
                 for event in pygame.event.get():
                     self.handle_event(event)
@@ -586,6 +649,14 @@ class App:
     def __ke_layar_fisik(self, rect):
         """Rect logis 1280x720 -> piksel jendela/layar (memperhitungkan skala & bilah gelap)."""
         s, (gx, gy) = self.skala, self.geser
+        if self.mode_scaled:
+            # SDL memperbesar layar logis; posisi keyboard tetap butuh piksel jendela asli
+            try:
+                lw, lh = pygame.display.get_window_size()
+                s = min(lw / LEBAR, lh / TINGGI)
+                gx, gy = (lw - LEBAR * s) / 2, (lh - TINGGI * s) / 2
+            except Exception:
+                pass
         return pygame.Rect(round(rect.x * s + gx), round(rect.y * s + gy), round(rect.w * s), round(rect.h * s))
 
     def __fokus_kolom(self, kolom):
@@ -988,6 +1059,18 @@ class App:
             latar = gfx.Kanvas((LEBAR, TINGGI))
             latar_terpal(latar)
             self.papan.gambar_tetap(latar, self.huruf)
+            # v1.7: panel kolom kanan yang bentuknya tidak pernah berubah ikut disimpan di latar
+            papan_cat(latar, R_SKOR, MERAH_CAT, radius=12)
+            tulis(latar, f"PAPAN SKOR · {self.papan.kesulitan.upper()}", self.huruf.label, KREM, (R_SKOR.x + 16, R_SKOR.y + 17), "midleft")
+            papan_cat(latar, R_SOAL, KREM, radius=12)
+            kepala = pygame.Rect(R_SOAL.x, R_SOAL.y, R_SOAL.w, 44)
+            gfx.rect(latar, KUNING_CAT, kepala, border_top_left_radius=12, border_top_right_radius=12)
+            gfx.line(latar, gelap(KUNING_CAT, 0.35), kepala.bottomleft, kepala.bottomright, 2)
+            gfx.rect(latar, gelap(KREM, 0.35), R_SOAL, 3, border_radius=12)
+            tulis(latar, "DETIK", self.huruf.angka_kecil, TINTA, (kepala.right - 56, kepala.centery + 1), "midright")
+            karcis(latar, R_LOG, KREM, TERPAL, 64)
+            tulis(latar, "NO.", self.huruf.angka_kecil, TINTA_LEMBUT, (R_LOG.x + 32, R_LOG.y + 15), "center")
+            tulis(latar, "RIWAYAT PERMAINAN", self.huruf.label, TINTA, (R_LOG.x + 80, R_LOG.y + 15), "midleft")
             self._latar_papan = (self.papan, latar)
         c.blit(self._latar_papan[1], (0, 0))
         mouse = self.__mouse()
@@ -1055,8 +1138,7 @@ class App:
 
     def __gambar_skor(self, c, mouse):
         gm = self.gm
-        papan_cat(c, R_SKOR, MERAH_CAT, radius=12)
-        tulis(c, f"PAPAN SKOR · {self.papan.kesulitan.upper()}", self.huruf.label, KREM, (R_SKOR.x + 16, R_SKOR.y + 17), "midleft")
+        # panel & judul papan skor sudah ada di latar (lihat __gambar_game)
         teks_suara = "SUARA: NYALA" if self.suara.aktif else "SUARA: MATI"
         hover = self.t_suara.collidepoint(mouse)
         gfx.rect(c, terang(MERAH_CAT, 0.2) if hover else gelap(MERAH_CAT, 0.2), self.t_suara, border_radius=6)
@@ -1090,11 +1172,8 @@ class App:
         gm = self.gm
         pemain = gm.pemain_aktif
         soal = gm.soal_aktif
-        papan_cat(c, R_SOAL, KREM, radius=12)
+        # kartu soal (kertas krem, kepala kuning, tulisan DETIK) sudah ada di latar
         kepala = pygame.Rect(R_SOAL.x, R_SOAL.y, R_SOAL.w, 44)
-        gfx.rect(c, KUNING_CAT, kepala, border_top_left_radius=12, border_top_right_radius=12)
-        gfx.line(c, gelap(KUNING_CAT, 0.35), kepala.bottomleft, kepala.bottomright, 2)
-        gfx.rect(c, gelap(KREM, 0.35), R_SOAL, 3, border_radius=12)
         gambar_bidak(c, (kepala.x + 26, kepala.centery), pemain.warna, pemain.nomor, self.huruf.angka_kecil, r=14)
         tulis(c, f"GILIRAN {pemain.nama.upper()}", self.huruf.label, TINTA, (kepala.x + 50, kepala.centery + 1), "midleft")
 
@@ -1108,7 +1187,6 @@ class App:
             if sudut > 0.05:
                 gfx.arc(c, KUNING_PUCAT, (pusat[0] - 17, pusat[1] - 17, 34, 34), math.pi / 2, math.pi / 2 + sudut, 3)
         tulis(c, int(math.ceil(sisa)), self.huruf.angka_kecil, KREM, (pusat[0], pusat[1] + 1), "center")
-        tulis(c, "DETIK", self.huruf.angka_kecil, TINTA, (pusat[0] - 26, kepala.centery + 1), "midright")
 
         if soal is None:
             tulis(c, "Soal tidak tersedia.", self.huruf.teks_tebal, MERAH_CAT, (R_SOAL.x + 18, R_SOAL.y + 70))
@@ -1182,9 +1260,7 @@ class App:
 
     def __gambar_log(self, c):
         gm = self.gm
-        karcis(c, R_LOG, KREM, TERPAL, 64)
-        tulis(c, "NO.", self.huruf.angka_kecil, TINTA_LEMBUT, (R_LOG.x + 32, R_LOG.y + 15), "center")
-        tulis(c, "RIWAYAT PERMAINAN", self.huruf.label, TINTA, (R_LOG.x + 80, R_LOG.y + 15), "midleft")
+        # karcis, kolom "NO." dan judul riwayat sudah ada di latar
         log = gm.log
         maks_gulir = max(0, len(log) - BARIS_LOG)
         self.gulir_log = min(self.gulir_log, maks_gulir)

@@ -12,7 +12,7 @@ from config import (
     MERAH_CAT, KAYU, KAYU_GELAP, KREM, BOHLAM_NYALA, OREN_JALUR,
 )
 from petak import Petak, PetakTangga, PetakUlar, PetakFinish
-from tampilan import papan_cat, bohlam, campur, gambar_ular
+from tampilan import papan_cat, bohlam, tingkat_bohlam, campur, gambar_ular
 
 # Posisi bidak bila beberapa pemain berada di petak yang sama.
 _GESER_BIDAK = [(-17, -11), (17, -11), (-17, 19), (17, 19)]
@@ -118,6 +118,10 @@ class Papan:
                 gambar_ular(lapis, (x1, y1 - 4), self.koordinat(ekor), tebal=10)
             for petak in self.__petak:
                 petak.gambar_label(lapis, huruf)  # POLYMORPHISM: lapisan nomor & tanda
+            # v1.7: bohlam bingkai dalam keadaan padam ikut disimpan di lapisan diam;
+            # tiap frame hanya bohlam yang sedang menyala yang digambar di atasnya.
+            for p in self.__titik_bohlam_bingkai(bingkai):
+                bohlam(lapis, p, 0.0, 6)
             self.__cache = lapis
             self.__cache_skala = gfx.skala()
             self.__cache_area = bingkai.inflate(70, 70).clip(pygame.Rect(0, 0, LEBAR, TINGGI))
@@ -136,10 +140,10 @@ class Papan:
 
         if sorot:
             # Petak di luar jalur diredupkan sebentar agar rute terbaca jelas.
+            # (v1.7: lapisan redup dibuat sekali, bukan 60 kali per frame)
+            redup = self.__lapis_warna(self.get_petak(1).rect.size, (18, 30, 60, 55))
             for petak in self.__petak:
                 if petak.nomor not in sorot:
-                    redup = gfx.Kanvas(petak.rect.size, pygame.SRCALPHA)
-                    redup.fill((18, 30, 60, 55))
                     surface.blit(redup, petak.rect)
 
         if sorot:
@@ -148,7 +152,8 @@ class Papan:
         if petak_aktif:
             self.__cincin_bohlam(surface, petak_aktif, waktu)
 
-    def __gambar_bohlam_bingkai(self, surface, bingkai, waktu):
+    @staticmethod
+    def __titik_bohlam_bingkai(bingkai):
         jarak = 36
         titik = []
         for x in range(bingkai.x + 18, bingkai.right - 10, jarak):
@@ -159,18 +164,31 @@ class Papan:
             titik.append((x, bingkai.bottom - 9))
         for y in range(bingkai.bottom - 18 - jarak // 2, bingkai.y + 10, -jarak):
             titik.append((bingkai.x + 9, y))
-        for i, p in enumerate(titik):
+        return titik
+
+    def __gambar_bohlam_bingkai(self, surface, bingkai, waktu):
+        for i, p in enumerate(self.__titik_bohlam_bingkai(bingkai)):
             # Bohlam bingkai: kebanyakan padam, sesekali berkedip pelan.
             # Panas dijatah untuk petak pemain aktif dan jalur bidak.
             n = 0.55 * max(0.0, math.sin(waktu * 1.3 - i * 0.45)) ** 6
-            bohlam(surface, p, n, 6)
+            if tingkat_bohlam(n):  # yang padam sudah ada di lapisan diam
+                bohlam(surface, p, n, 6)
+
+    def __lapis_warna(self, ukuran, warna):
+        """Lapisan tembus pandang satu warna, disimpan per (ukuran, warna, skala)."""
+        cache = self.__dict__.setdefault("_lapis_warna", {})
+        kunci = (tuple(ukuran), tuple(warna), gfx.skala())
+        lapis = cache.get(kunci)
+        if lapis is None:
+            lapis = gfx.Kanvas(ukuran, pygame.SRCALPHA)
+            lapis.fill(warna)
+            cache[kunci] = lapis
+        return lapis
 
     def __sorot_petak(self, surface, nomor, kuat):
         """Jalur bidak: garis oranye hangat dan empat bohlam menyala di sudut."""
         rect = self.get_petak(nomor).rect.inflate(-4, -4)
-        lapisan = gfx.Kanvas(rect.size, pygame.SRCALPHA)
-        lapisan.fill((*BOHLAM_NYALA, int(90 * kuat)))
-        surface.blit(lapisan, rect)
+        surface.blit(self.__lapis_warna(rect.size, (*BOHLAM_NYALA, int(90 * round(kuat * 10) / 10))), rect)
         gfx.rect(surface, campur(KREM, OREN_JALUR, 0.4 + 0.6 * kuat), rect, 4, border_radius=4)
         dalam = rect.inflate(-12, -12)
         for p in (dalam.topleft, dalam.topright, dalam.bottomleft, dalam.bottomright):

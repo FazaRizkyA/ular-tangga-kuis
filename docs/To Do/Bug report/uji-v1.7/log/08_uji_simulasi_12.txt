@@ -1,0 +1,21 @@
+﻿python.exe : C:\Users\ASUS\UlarTanggaKuis\source_code\main.py:227: Warning: no fast renderer available
+At line:2 char:46
++ ...  [string[]]$arg) { $o = & .\venv\Scripts\python.exe @arg 2>&1 | Where ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\ASUS\U...derer available:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  layar = pygame.display.set_mode((LEBAR, TINGGI), pygame.RESIZABLE | pygame.SCALED)
+SELESAI mode=pass kesulitan=Mudah  pemain=2 kategori=Matematika        pemenang=Siswa 1  frame=9937 log=77
+SELESAI mode=bot kesulitan=Sedang pemain=2 kategori=Matematika        pemenang=Siswa 1  frame=9030 log=61
+SELESAI mode=pass kesulitan=Sulit  pemain=2 kategori=Matematika        pemenang=Siswa 2  frame=19296 log=218
+SELESAI mode=bot kesulitan=Mudah  pemain=2 kategori=Penjas Orkes      pemenang=Siswa 1  frame=5966 log=45
+SELESAI mode=pass kesulitan=Sedang pemain=2 kategori=Penjas Orkes      pemenang=Siswa 1  frame=4135 log=35
+SELESAI mode=bot kesulitan=Sulit  pemain=2 kategori=Penjas Orkes      pemenang=Bot 1    frame=7893 log=54
+SELESAI mode=pass kesulitan=Mudah  pemain=2 kategori=Sejarah Indonesia pemenang=Siswa 2  frame=5167 log=40
+SELESAI mode=bot kesulitan=Sedang pemain=2 kategori=Sejarah Indonesia pemenang=Siswa 1  frame=11509 log=81
+SELESAI mode=pass kesulitan=Sulit  pemain=2 kategori=Sejarah Indonesia pemenang=Siswa 1  frame=15894 log=152
+SELESAI mode=bot kesulitan=Mudah  pemain=2 kategori=Campuran          pemenang=Siswa 1  frame=6976 log=53
+SELESAI mode=pass kesulitan=Sedang pemain=2 kategori=Campuran          pemenang=Siswa 1  frame=5439 log=45
+SELESAI mode=bot kesulitan=Sulit  pemain=2 kategori=Campuran          pemenang=Bot 1    frame=21125 log=138
+SEMUA SIMULASI SELESAI TANPA CRASH

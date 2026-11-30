@@ -87,7 +87,7 @@ class PetakTangga(Petak):
         # POLYMORPHISM: override efek() - naik tangga dan +5 poin.
         pemain.pindah_ke(self._tujuan)
         pemain.tambah_skor(BONUS_TANGGA)
-        return f"naik tangga {self._nomor}→{self._tujuan} (+{BONUS_TANGGA})"
+        return f"naik tangga {self._nomor} ke {self._tujuan} (+{BONUS_TANGGA})"
 
     def gambar(self, surface, huruf):
         # POLYMORPHISM: override gambar() - cat dasar diberi rona hijau.
@@ -117,7 +117,7 @@ class PetakUlar(Petak):
     def efek(self, pemain):
         # POLYMORPHISM: override efek() - turun ke ekor ular.
         pemain.pindah_ke(self._tujuan)
-        return f"turun ular {self._nomor}→{self._tujuan}"
+        return f"turun ular {self._nomor} ke {self._tujuan}"
 
     def gambar(self, surface, huruf):
         # POLYMORPHISM: override gambar() - cat dasar diberi rona ungu.

@@ -1,0 +1,45 @@
+﻿python.exe : C:\Users\ASUS\UlarTanggaKuis\source_code\main.py:227: Warning: no fast renderer available
+At line:2 char:46
++ ...  [string[]]$arg) { $o = & .\venv\Scripts\python.exe @arg 2>&1 | Where ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\ASUS\U...derer available:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  layar = pygame.display.set_mode((LEBAR, TINGGI), pygame.RESIZABLE | pygame.SCALED)
+SELESAI mode=pass kesulitan=Mudah  pemain=2 kategori=Matematika        pemenang=Siswa 1  frame=9937 log=77
+SELESAI mode=bot kesulitan=Sedang pemain=2 kategori=Matematika        pemenang=Siswa 1  frame=9030 log=61
+SELESAI mode=pass kesulitan=Sulit  pemain=2 kategori=Matematika        pemenang=Siswa 2  frame=19296 log=218
+SELESAI mode=bot kesulitan=Mudah  pemain=2 kategori=Penjas Orkes      pemenang=Siswa 1  frame=5966 log=45
+SELESAI mode=pass kesulitan=Sedang pemain=2 kategori=Penjas Orkes      pemenang=Siswa 1  frame=4135 log=35
+SELESAI mode=bot kesulitan=Sulit  pemain=2 kategori=Penjas Orkes      pemenang=Bot 1    frame=7893 log=54
+SELESAI mode=pass kesulitan=Mudah  pemain=2 kategori=Sejarah Indonesia pemenang=Siswa 2  frame=5167 log=40
+SELESAI mode=bot kesulitan=Sedang pemain=2 kategori=Sejarah Indonesia pemenang=Siswa 1  frame=11509 log=81
+SELESAI mode=pass kesulitan=Sulit  pemain=2 kategori=Sejarah Indonesia pemenang=Siswa 1  frame=15894 log=152
+SELESAI mode=bot kesulitan=Mudah  pemain=2 kategori=Campuran          pemenang=Siswa 1  frame=6976 log=53
+SELESAI mode=pass kesulitan=Sedang pemain=2 kategori=Campuran          pemenang=Siswa 1  frame=5439 log=45
+SELESAI mode=bot kesulitan=Sulit  pemain=2 kategori=Campuran          pemenang=Bot 1    frame=21125 log=138
+SELESAI mode=pass kesulitan=Mudah  pemain=3 kategori=Matematika        pemenang=Siswa 2  frame=8794 log=133
+SELESAI mode=bot kesulitan=Sedang pemain=3 kategori=Matematika        pemenang=Siswa 1  frame=8539 log=90
+SELESAI mode=pass kesulitan=Sulit  pemain=3 kategori=Matematika        pemenang=Siswa 3  frame=14432 log=185
+SELESAI mode=bot kesulitan=Mudah  pemain=3 kategori=Penjas Orkes      pemenang=Bot 1    frame=7378 log=67
+SELESAI mode=pass kesulitan=Sedang pemain=3 kategori=Penjas Orkes      pemenang=Siswa 1  frame=10979 log=103
+SELESAI mode=bot kesulitan=Sulit  pemain=3 kategori=Penjas Orkes      pemenang=Siswa 1  frame=10408 log=71
+SELESAI mode=pass kesulitan=Mudah  pemain=3 kategori=Sejarah Indonesia pemenang=Siswa 2  frame=8738 log=73
+SELESAI mode=bot kesulitan=Sedang pemain=3 kategori=Sejarah Indonesia pemenang=Siswa 1  frame=13370 log=93
+SELESAI mode=pass kesulitan=Sulit  pemain=3 kategori=Sejarah Indonesia pemenang=Siswa 2  frame=38651 log=456
+SELESAI mode=bot kesulitan=Mudah  pemain=3 kategori=Campuran          pemenang=Siswa 1  frame=7842 log=60
+SELESAI mode=pass kesulitan=Sedang pemain=3 kategori=Campuran          pemenang=Siswa 3  frame=14731 log=119
+SELESAI mode=bot kesulitan=Sulit  pemain=3 kategori=Campuran          pemenang=Bot 1    frame=40963 log=250
+SELESAI mode=pass kesulitan=Mudah  pemain=4 kategori=Matematika        pemenang=Siswa 1  frame=8056 log=67
+SELESAI mode=bot kesulitan=Sedang pemain=4 kategori=Matematika        pemenang=Siswa 1  frame=20339 log=151
+SELESAI mode=pass kesulitan=Sulit  pemain=4 kategori=Matematika        pemenang=Siswa 1  frame=17304 log=176
+SELESAI mode=bot kesulitan=Mudah  pemain=4 kategori=Penjas Orkes      pemenang=Bot 3    frame=12162 log=114
+SELESAI mode=pass kesulitan=Sedang pemain=4 kategori=Penjas Orkes      pemenang=Siswa 3  frame=14659 log=145
+SELESAI mode=bot kesulitan=Sulit  pemain=4 kategori=Penjas Orkes      pemenang=Bot 2    frame=18114 log=141
+SELESAI mode=pass kesulitan=Mudah  pemain=4 kategori=Sejarah Indonesia pemenang=Siswa 1  frame=5319 log=43
+SELESAI mode=bot kesulitan=Sedang pemain=4 kategori=Sejarah Indonesia pemenang=Siswa 1  frame=14225 log=92
+SELESAI mode=pass kesulitan=Sulit  pemain=4 kategori=Sejarah Indonesia pemenang=Siswa 2  frame=17345 log=145
+SELESAI mode=bot kesulitan=Mudah  pemain=4 kategori=Campuran          pemenang=Siswa 1  frame=16953 log=135
+SELESAI mode=pass kesulitan=Sedang pemain=4 kategori=Campuran          pemenang=Siswa 3  frame=14473 log=125
+SELESAI mode=bot kesulitan=Sulit  pemain=4 kategori=Campuran          pemenang=Bot 2    frame=18593 log=109
+SEMUA SIMULASI SELESAI TANPA CRASH

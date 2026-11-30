@@ -24,6 +24,11 @@ class PenataRumus:
         self.__file = file_font
         self.__ukuran = ukuran
         self.__cache_font = {}
+        # v1.7: soal yang sama digambar puluhan kali per detik; tata letak dan
+        # gambarnya cukup dihitung sekali lalu disimpan.
+        self.__cache_bungkus = {}
+        self.__cache_tinggi = {}
+        self.__cache_gambar = {}
 
     # ------------------------------------------------------------ font
     def __font(self, ukuran):
@@ -177,7 +182,15 @@ class PenataRumus:
             x += w
 
     def bungkus(self, teks, lebar):
-        """Memecah teks menjadi baris (daftar simpul) yang muat di lebar."""
+        """Memecah teks menjadi baris (daftar simpul) yang muat di lebar (hasil disimpan)."""
+        kunci = (teks, lebar)
+        if kunci not in self.__cache_bungkus:
+            if len(self.__cache_bungkus) > 2000:
+                self.__cache_bungkus.clear()
+            self.__cache_bungkus[kunci] = self.__bungkus(teks, lebar)
+        return self.__cache_bungkus[kunci]
+
+    def __bungkus(self, teks, lebar):
         simpul = self.urai(teks)
         kata, sekarang = [], []
         for s in simpul:
@@ -212,17 +225,40 @@ class PenataRumus:
         return sum(self.tinggi_baris(b) for b in baris) - self.JARAK_BARIS
 
     def tinggi(self, teks, lebar):
-        return self.__tinggi_blok(self.bungkus(teks, lebar))
+        kunci = (teks, lebar)
+        if kunci not in self.__cache_tinggi:
+            if len(self.__cache_tinggi) > 2000:
+                self.__cache_tinggi.clear()
+            self.__cache_tinggi[kunci] = self.__tinggi_blok(self.bungkus(teks, lebar))
+        return self.__cache_tinggi[kunci]
 
     def gambar(self, surface, teks, x, y, lebar, warna, maks_baris=3, tengah_y=None):
         """Menggambar teks mulai (x, y) atas; bila tengah_y diberi, blok teks
-        diletakkan tegak di tengah titik itu. Mengembalikan tinggi yang dipakai."""
-        baris = self.bungkus(teks, lebar)[:maks_baris]
-        tinggi = self.__tinggi_blok(baris)
+        diletakkan tegak di tengah titik itu. Mengembalikan tinggi yang dipakai.
+
+        Blok teks digambar sekali ke sebuah sprite (per teks, lebar, warna), lalu
+        tiap frame cukup ditempel."""
+        kunci = (teks, lebar, tuple(warna), maks_baris, gfx.skala())
+        simpan = self.__cache_gambar.get(kunci)
+        if simpan is None:
+            if len(self.__cache_gambar) > 400:
+                self.__cache_gambar.clear()
+            baris = self.bungkus(teks, lebar)[:maks_baris]
+            tinggi = self.__tinggi_blok(baris)
+            pad = 8
+            lebar_isi = max([lebar] + [self.ukur(b)[0] for b in baris])
+            spr = gfx.Kanvas((lebar_isi + pad * 2, tinggi + pad * 2), pygame.SRCALPHA)
+            yy = pad
+            for b in baris:
+                _, naik, turun = self.ukur(b)
+                self.__gambar_simpul(spr, b, pad, yy + naik, self.__ukuran, warna)
+                yy += naik + turun + 4
+            simpan = (spr, tinggi, pad)
+            self.__cache_gambar[kunci] = simpan
+        spr, tinggi, pad = simpan
         if tengah_y is not None:
             y = tengah_y - tinggi / 2
-        for b in baris:
-            _, naik, turun = self.ukur(b)
-            self.__gambar_simpul(surface, b, x, y + naik, self.__ukuran, warna)
-            y += naik + turun + 4
+        s = gfx.skala()
+        tujuan = surface.p if isinstance(surface, gfx.Kanvas) else surface
+        tujuan.blit(spr.p, (round(x * s) - round(pad * s), round(y * s) - round(pad * s)))
         return tinggi

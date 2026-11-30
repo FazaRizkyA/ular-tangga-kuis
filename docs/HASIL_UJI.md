@@ -3,18 +3,20 @@
 <img width="1038" height="49" alt="Screenshot 2026-11-29 204021" src="https://github.com/user-attachments/assets/f53d7e64-3335-46b2-b683-19113b49ad21" />
 
 
-# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.6
+# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.7
 
-> **Terbaru (30 November 2026):** uji ulang **versi 1.5**, 28.248 permainan + 400.000 frame UI. Ringkasannya di
+> **Terbaru (30 November 2026):** optimalisasi dan uji menyeluruh **versi 1.7**: 11.000 permainan (di bawah), fuzz UI di 6 ukuran layar, uji memori, dan pemeriksaan 900 soal. Ringkasan di [Optimalisasi & uji versi 1.7](#optimalisasi--uji-versi-17), laporan lengkap di [`docs/To Do/Bug report/uji-v1.7/`](To%20Do/Bug%20report/uji-v1.7/README.md).
+>
+> Sebelumnya: uji ulang **versi 1.5**, 28.248 permainan + 400.000 frame UI. Ringkasannya di
 > [Uji ulang versi 1.5](#uji-ulang-versi-15) dan laporan lengkapnya di [`docs/To Do/Bug report/uji-v1.5/`](To%20Do/Bug%20report/uji-v1.5/README.md).
 >
 > Sebelumnya: pencarian bug versi 1.4 (17.264 permainan + 400.000 frame UI) ada di
 > [Pengujian pencarian bug](#pengujian-pencarian-bug-pc--android) dan [`docs/To Do/Bug report/`](To%20Do/Bug%20report/README.md).
 
 <!-- uji_massal:mulai -->
-Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 164 detik).
+Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 10000` (seed 2026, 455 detik).
 
-**3960 permainan penuh** dimainkan otomatis (360 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 4 kategori soal x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 72 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
+**11000 permainan penuh** dimainkan otomatis (1000 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 4 kategori soal x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 72 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
 
 Setiap giliran dicek oleh wasit independen: alur state, tingkat & mapel soal, soal tidak berulang, skor (+10 benar, +5 tangga), posisi akhir (dadu + pantulan + tangga/ular), urutan giliran, dadu terkunci sebelum jawaban benar, dan pemenang tepat di petak 64.
 
@@ -24,19 +26,19 @@ Setiap giliran dicek oleh wasit independen: alur state, tingkat & mapel soal, so
 
 | | Mudah | Sedang | Sulit |
 | --- | --- | --- | --- |
-| Permainan selesai | 1320 | 1320 | 1320 |
-| Rata-rata putaran sampai ada pemenang | 28.2 | 31.7 | 58.8 |
-| Median putaran | 26 | 27 | 45 |
-| Rata-rata putaran, mode Pass & Play saja (peluang jawab sama, hanya papan yang beda) | 27.0 | 32.9 | 69.5 |
-| Putaran terpanjang | 112 | 162 | 484 |
-| Soal dijawab | 107105 | 119568 | 218676 |
-| Bot menjawab benar (target) | 45.3% (45%) | 65.3% (65%) | 84.8% (85%) |
-| Kena tangga per 100 langkah | 10.5 | 8.5 | 4.5 |
+| Permainan selesai | 3669 | 3670 | 3661 |
+| Rata-rata putaran sampai ada pemenang | 28.2 | 32.1 | 58.6 |
+| Median putaran | 26 | 28 | 45 |
+| Rata-rata putaran, mode Pass & Play saja (peluang jawab sama, hanya papan yang beda) | 26.7 | 33.7 | 67.2 |
+| Putaran terpanjang | 112 | 250 | 484 |
+| Soal dijawab | 296295 | 336303 | 602793 |
+| Bot menjawab benar (target) | 45.2% (45%) | 65.1% (65%) | 85.0% (85%) |
+| Kena tangga per 100 langkah | 10.5 | 8.4 | 4.5 |
 | Kena ular per 100 langkah | 7.2 | 10.5 | 16.0 |
-| Langkah memantul di 64 | 4025 | 3422 | 1788 |
-| Soal dipinjam dari mapel lain | 46990 | 53709 | 103375 |
-| Bank soal tingkat itu diacak ulang | 333 | 369 | 702 |
-| Mode vs Bot: dimenangi bot | 53.3% | 70.2% | 77.3% |
+| Langkah memantul di 64 | 10699 | 9427 | 4965 |
+| Soal dipinjam dari mapel lain | 130719 | 149972 | 284340 |
+| Bank soal tingkat itu diacak ulang | 922 | 1049 | 1935 |
+| Mode vs Bot: dimenangi bot | 53.0% | 71.0% | 75.9% |
 
 Pemain manusia disimulasikan menjawab benar 55%, salah 35%, dan kehabisan waktu 10%.
 
@@ -44,9 +46,9 @@ Pemain manusia disimulasikan menjawab benar 55%, salah 35%, dan kehabisan waktu 
 
 | Angka | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Frekuensi | 16.59% | 16.65% | 16.70% | 16.75% | 16.71% | 16.59% |
+| Frekuensi | 16.62% | 16.63% | 16.72% | 16.71% | 16.73% | 16.60% |
 
-Total 261529 lemparan; peluang teoretis tiap angka 1/6 = 16,67%.
+Total 726754 lemparan; peluang teoretis tiap angka 1/6 = 16,67%.
 <!-- uji_massal:selesai -->
 
 ## Uji lewat tampilan game (App + render)
@@ -61,18 +63,20 @@ dan tanpa pesan error** (total sekitar 460 ribu frame, 13 menit).
 | Alat | Isi | Hasil |
 | --- | --- | --- |
 | `alat/uji_logika.py` | 65 pemeriksaan: aturan main, kesulitan, 900 soal (jumlah, kunci seimbang, tidak kembar, muat di kartu), soal tidak berulang, exception handling, letak tangga | 65/65 lulus |
-| `alat/uji_massal.py` | 3.960 permainan dengan wasit independen (di atas) | 0 pelanggaran |
+| `alat/uji_massal.py 10000` | 11.000 permainan dengan wasit independen (di atas) | 0 pelanggaran |
 | `alat/uji_simulasi.py 36` | 36 permainan lewat tampilan | 36/36 tanpa crash |
-| `alat/uji_antarmuka.py` (v1.5) | 16 pemeriksaan input nama, tombol Back, area sentuh, keyboard, keluar-masuk aplikasi | 16/16 lulus di PC dan emulasi Android |
+| `alat/uji_antarmuka.py` (v1.7) | 25 pemeriksaan input nama, tombol Back, area sentuh, keyboard, keluar-masuk aplikasi, F11, huruf di riwayat | 25/25 lulus di PC dan emulasi Android (3 ukuran) |
+| `alat/uji_memori.py 60` (v1.7) | 60 permainan dalam satu proses | Stabil (PC +1,7 MB dari permainan ke-20 sampai ke-60), cache sprite tetap 29 |
+| `alat/audit_soal.py` (v1.7) | Penulisan, kemiripan, sebaran kunci 900 soal | Bersih; kunci 25/25/25/25 per kelompok |
 | GitHub Actions | APK dipasang dan dibuka di emulator Android 13 | terpasang, menu tampil |
 
 ## Kesimpulan
 
 - Aturan main berjalan benar di semua kombinasi; tidak ada satu pun langkah yang berbeda dari hitungan wasit.
 - Tingkat kesulitan terasa nyata: dengan peluang jawab yang sama, permainan Sulit rata-rata 2,6 kali lebih panjang dari
-  Mudah (69,5 vs 27,0 putaran), karena pemain lebih sering kena ular (16,0 vs 7,2 per 100 langkah) dan lebih jarang naik tangga.
+  Mudah (67,2 vs 26,7 putaran), karena pemain lebih sering kena ular (16,0 vs 7,2 per 100 langkah) dan lebih jarang naik tangga.
 - Kepintaran bot sesuai rancangan (45% / 65% / 85%), dan makin sulit, bot makin sering menang melawan manusia.
-- Dadu adil: tiap angka muncul 16,6-16,8% dari 261.529 lemparan (teori 16,67%).
+- Dadu adil: tiap angka muncul 16,6-16,8% dari 726.754 lemparan (teori 16,67%).
 - Soal tidak pernah berulang walau dipakai ribuan giliran; saat soal satu mapel habis, soal dipinjam dari mapel lain pada
   tingkat yang sama, dan baru diacak ulang setelah 300 soal tingkat itu habis.
 
@@ -182,3 +186,26 @@ Kelima temuan di atas diperbaiki di **v1.6** (30 November 2026) dan diuji ulang:
 (23/23 di PC, 2400×1080, 800×480, 1600×720), kasus tepi tim `kasus_v15.py` naik dari 17/23 menjadi **23/23**, fuzz UI
 3 × 20.000 frame tanpa crash, fuzz logika 3.000 permainan dan uji massal 3.960 permainan tanpa pelanggaran.
 Detail: [`docs/To Do/Bug report/uji-v1.6/README.md`](To%20Do/Bug%20report/uji-v1.6/README.md).
+
+## Optimalisasi & uji versi 1.7
+
+Versi 1.7 (30 November 2026) mempercepat tampilan karena game terasa "slow motion" di HP. Android kini digambar di
+layar logis 1280×720 lalu diperbesar SDL (`SCALED`), target 30 FPS, langkah waktu animasi tidak lagi dipotong, dan
+panel, bohlam, kartu soal, serta rumus disimpan sebagai gambar siap tempel.
+
+| Jalur (diukur `alat/ukur_kinerja.py`) | v1.6 | v1.7 |
+| --- | --- | --- |
+| Android 2400×1080, rata-rata semua layar | 10,75 ms/frame | **2,36 ms** (4,6×) |
+| Android, layar permainan | 14,0 ms/frame | **1,94 ms** (7×) |
+| PC dengan GPU, 1920×1080 | 19,13 ms/frame | **13,76 ms** |
+| PC tanpa GPU | 10,62 ms/frame | **4,74 ms** |
+
+Uji yang dijalankan ulang: uji logika 65/65, uji antarmuka **25/25** di 4 layar, uji massal 11.000 permainan
+0 pelanggaran, fuzz logika 4 × 3.000 permainan 0 pelanggaran, kasus tepi tim 23/23, main lewat sentuhan di 4 layar,
+uji simulasi 12 + 36 permainan, fuzz UI 240.000 frame di 6 ukuran layar tanpa crash, dan uji memori 60 permainan (stabil).
+Ditemukan dan diperbaiki **BUG-8** (F11 / Alt+Enter crash di mode `SCALED`) dan **BUG-9** (panah `→` di riwayat tampil sebagai kotak karena tidak ada di font).
+
+Semua **900 soal** diperiksa: penulisan bersih, tidak ada soal kembar, kunci A–D tepat 25 per kelompok, fakta Penjas
+dan Sejarah dibaca satu per satu tanpa kunci yang salah, kunci Matematika tetap 300/300 (soal tidak berubah sejak v1.4).
+Catatan opsional SOAL-1 (kunci sering pilihan terpanjang di Penjas & Sejarah) masih terbuka.
+Detail: [`docs/To Do/Bug report/uji-v1.7/README.md`](To%20Do/Bug%20report/uji-v1.7/README.md).

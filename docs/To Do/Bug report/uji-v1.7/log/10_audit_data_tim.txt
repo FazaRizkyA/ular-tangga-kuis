@@ -1,0 +1,21 @@
+﻿pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+ID duplikat: []
+Pertanyaan duplikat (tingkat sama): 0
+Pertanyaan sama lintas tingkat: 0
+Mudah Matematika 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Mudah Penjas Orkes 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Mudah Sejarah Indonesia 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Sedang Matematika 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Sedang Penjas Orkes 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Sedang Sejarah Indonesia 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Sulit Matematika 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Sulit Penjas Orkes 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Sulit Sejarah Indonesia 100 {'A': 25, 'B': 25, 'C': 25, 'D': 25}
+Kunci = pilihan terpanjang: 300/900 (33%, acak ~25%)
+   Penjas Orkes: 128/300
+   Sejarah Indonesia: 123/300
+   Matematika: 49/300
+Karakter non-ASCII: ['°', '∘']
+Karakter tak ada di font: []
+total soal terpotong: 0  soal menimpa tombol: 0  jawaban bermasalah: 0

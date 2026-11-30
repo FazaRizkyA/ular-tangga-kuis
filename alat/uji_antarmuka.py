@@ -127,8 +127,12 @@ cek("BUG-4 nama berisi huruf tak didukung ditolak validasi", app.layar_aktif == 
 # AND-3: posisi panel keyboard dalam piksel layar
 klik(k1.rect)
 r = tercatat.get("rect")
-harapan = pygame.Rect(round(k1.rect.x * app.skala + app.geser[0]), round(k1.rect.y * app.skala + app.geser[1]),
-                      round(k1.rect.w * app.skala), round(k1.rect.h * app.skala))
+s_, gx_, gy_ = app.skala, app.geser[0], app.geser[1]
+if app.mode_scaled:  # v1.7: SDL memperbesar layar logis; acuannya ukuran jendela asli
+    lw_, lh_ = pygame.display.get_window_size()
+    s_ = min(lw_ / M.LEBAR, lh_ / M.TINGGI)
+    gx_, gy_ = (lw_ - M.LEBAR * s_) / 2, (lh_ - M.TINGGI * s_) / 2
+harapan = pygame.Rect(round(k1.rect.x * s_ + gx_), round(k1.rect.y * s_ + gy_), round(k1.rect.w * s_), round(k1.rect.h * s_))
 cek("AND-3 set_text_input_rect memakai piksel layar", r == harapan, f"{r} vs {harapan}")
 
 # mulai main dengan nama 12 huruf lebar
@@ -199,6 +203,33 @@ if gm.state == MENJAWAB and not gm.pemain_aktif.is_bot():
         str(gm.jawaban_terakhir))
 else:
     cek("BUG-7 giliran pemain manusia tercapai", False, gm.state)
+
+# BUG-8 (v1.7): F11 / Alt+Enter tidak boleh membuat error, berapa kali pun ditekan
+gm = app.gm
+try:
+    for _ in range(4):
+        tombol(pygame.K_F11)
+        app.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, mod=pygame.KMOD_ALT, unicode="", scancode=0))
+    app.update(0.05)
+    app.render()
+    ok = True
+except Exception as e:  # noqa: BLE001
+    ok = False
+    print(e)
+cek("BUG-8 F11 dan Alt+Enter berkali-kali tidak membuat error", ok and app.gm is gm)
+
+# BUG-9 (v1.7): semua teks riwayat (termasuk naik tangga / turun ular) memakai huruf yang ada di font
+from pemain import Pemain  # noqa: E402
+from petak import PetakTangga, PetakUlar  # noqa: E402
+
+uji_p = Pemain("Uji", (0, 0, 0), 1)
+uji_p.pindah_ke(6)
+contoh = [PetakTangga(6, 0, 0, 10, 21).efek(uji_p)]
+uji_p.pindah_ke(34)
+contoh.append(PetakUlar(34, 0, 0, 10, 16).efek(uji_p))
+teks_log = [str(baris[1]) for baris in gm.log] + contoh
+hilang = sorted({ch for t in teks_log for ch in t if ch != " " and not app.huruf.teks_tebal.punya_huruf(ch)})
+cek("BUG-9 teks riwayat (naik tangga / turun ular) hanya memakai huruf yang ada di font", not hilang, str(hilang))
 
 # BUG-5: peringkat - nama 12 huruf W tidak menabrak kolom PETAK
 p = gm.pemain[0]

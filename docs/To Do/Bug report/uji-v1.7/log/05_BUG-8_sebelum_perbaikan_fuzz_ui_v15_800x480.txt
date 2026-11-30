@@ -1,0 +1,41 @@
+﻿IS_ANDROID True window (1280, 720) skala 1.0 geser (0, 0)
+latar_belakang=3 di_latar_akhir=False frame_kanvas_lepas=469
+frames=474 layar=['cara', 'menu', 'setup'] permainan_selesai=0
+CRASH/ERROR:
+frame 0: kanvas tidak lagi menempel ke permukaan layar aktif setelah aplikasi dibuka lagi
+Traceback (most recent call last):
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\docs\To Do\Bug report\uji-v1.5\skrip\fuzz_ui_v15.py", line 81, in <module>
+    app.handle_event(e)
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\main.py", line 369, in handle_event
+    self.__layar_penuh()
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\main.py", line 269, in __layar_penuh
+    pygame.display.toggle_fullscreen()
+pygame.error: That operation is not supported
+
+Traceback (most recent call last):
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\docs\To Do\Bug report\uji-v1.5\skrip\fuzz_ui_v15.py", line 81, in <module>
+    app.handle_event(e)
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\main.py", line 369, in handle_event
+    self.__layar_penuh()
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\main.py", line 269, in __layar_penuh
+    pygame.display.toggle_fullscreen()
+pygame.error: That operation is not supported
+
+Traceback (most recent call last):
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\docs\To Do\Bug report\uji-v1.5\skrip\fuzz_ui_v15.py", line 81, in <module>
+    app.handle_event(e)
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\main.py", line 369, in handle_event
+    self.__layar_penuh()
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\main.py", line 269, in __layar_penuh
+    pygame.display.toggle_fullscreen()
+pygame.error: That operation is not supported
+
+Traceback (most recent call last):
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\docs\To Do\Bug report\uji-v1.5\skrip\fuzz_ui_v15.py", line 81, in <module>
+    app.handle_event(e)
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\main.py", line 369, in handle_event
+    self.__layar_penuh()
+  File "C:\Users\ASUS\UlarTanggaKuis\source_code\main.py", line 269, in __layar_penuh
+    pygame.display.toggle_fullscreen()
+pygame.error: That operation is not supported
+

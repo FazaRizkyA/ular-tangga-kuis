@@ -1,0 +1,12 @@
+﻿python.exe : C:\Users\ASUS\UlarTanggaKuis\source_code\main.py:227: Warning: no fast renderer available
+At line:4 char:8
++   $o = & .\venv\Scripts\python.exe $S $u $sd 20000 2>&1 | Where-Objec ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\ASUS\U...derer available:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  layar = pygame.display.set_mode((LEBAR, TINGGI), pygame.RESIZABLE | pygame.SCALED)
+IS_ANDROID False window (1280, 720) skala 1.0 geser (0, 0)
+latar_belakang=149 di_latar_akhir=False frame_kanvas_lepas=0
+frames=20000 layar=['cara', 'main', 'menu', 'setup'] permainan_selesai=0
+Tanpa crash.

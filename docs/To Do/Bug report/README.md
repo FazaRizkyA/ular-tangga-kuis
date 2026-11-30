@@ -64,6 +64,18 @@ Temuan uji ulang v1.5 ([detail](uji-v1.5/README.md#temuan-baru)):
 > (`kasus_v15.py`) kini **23/23** di PC dan Android. Laporan: [`uji-v1.6/README.md`](uji-v1.6/README.md).
 > Yang masih terbuka: AND-4 (coba sekali di HP sungguhan) dan SOAL-1 (opsional).
 
+Optimalisasi & uji menyeluruh v1.7 ([detail](uji-v1.7/README.md)):
+
+- [x] **KIN-1** Game terasa "slow motion" di HP Android · *diperbaiki v1.7: layar logis 1280×720 diperbesar SDL (`SCALED`), target 30 FPS, batas `dt` 0,25 detik, panel/bohlam/rumus disimpan sebagai sprite. Layar permainan Android ±7× lebih cepat digambar. Tinggal dicoba di HP sungguhan*
+- [x] **BUG-8** F11 / Alt+Enter crash di mode `SCALED` (`That operation is not supported`) · *ditemukan `fuzz_ui` dan diperbaiki v1.7*
+- [x] **BUG-9** Riwayat menulis `naik tangga 19→35` tetapi font tidak punya huruf `→` (tampil kotak) · *diperbaiki v1.7: `19 ke 35`*
+- [x] **ALAT-2** `fuzz_ui_v15.py` salah melapor "kanvas lepas" di v1.7 karena kanvas Android kini layar itu sendiri · *skrip diperbarui: [`uji-v1.7/skrip/fuzz_ui_v17.py`](uji-v1.7/skrip/fuzz_ui_v17.py)*
+- [x] **ALAT-3** `alat/uji_memori.py` selalu mencatat 0,0 MB · *diperbaiki v1.7 (`K32GetProcessMemoryInfo`)*
+
+> **Status 30 November 2026 (v1.7):** semua uji lulus (11.000 permainan, 12.000 permainan fuzz logika, 25/25 uji
+> antarmuka di 4 layar, fuzz UI 6 ukuran layar, uji memori 60 permainan). Semua 900 soal diperiksa: tidak ada kunci
+> yang salah. Masih terbuka: AND-4 dan KIN-1 (coba di HP sungguhan) serta SOAL-1 (opsional).
+
 ---
 
 ## Status perbaikan v1.5

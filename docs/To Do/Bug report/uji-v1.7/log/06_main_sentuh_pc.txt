@@ -1,0 +1,13 @@
+﻿python.exe : C:\Users\ASUS\UlarTanggaKuis\source_code\main.py:227: Warning: no fast renderer available
+At line:2 char:46
++ ...  [string[]]$arg) { $o = & .\venv\Scripts\python.exe @arg 2>&1 | Where ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\ASUS\U...derer available:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  layar = pygame.display.set_mode((LEBAR, TINGGI), pygame.RESIZABLE | pygame.SCALED)
+ronde 0: pass Mudah 2 pemain Matematika -> Pemain 2 menang, 6727 frame
+ronde 1: bot Sedang 3 pemain Matematika -> Bot 2 menang, 5143 frame
+ronde 2: pass Sulit 4 pemain Matematika -> Pemain 4 menang, 6169 frame
+ronde 3: bot Mudah 2 pemain Penjas Orkes -> Andi3 menang, 3778 frame
+SEMUA RONDE OK

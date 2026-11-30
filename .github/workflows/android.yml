@@ -114,10 +114,12 @@ jobs:
             adb install -r UlarTanggaKuis_v*.apk 2>&1 | tee hasil-instal.txt
             grep -q Success hasil-instal.txt
             adb shell monkey -p id.sch.smkkrian1.ulartanggakuis -c android.intent.category.LAUNCHER 1
-            sleep 45
+            sleep 60
             adb exec-out screencap -p > layar.png
             adb logcat -d > logcat.txt
             grep -iE "python|Traceback|FATAL" logcat.txt | tail -80 || true
+            echo "=== Kinerja (dicetak game v1.7+) ==="
+            grep "\[UTK\]" logcat.txt | tee kinerja.txt || true
             adb shell pidof id.sch.smkkrian1.ulartanggakuis && echo "GAME BERJALAN"
 
       - name: Simpan hasil uji
@@ -129,3 +131,4 @@ jobs:
             layar.png
             logcat.txt
             hasil-instal.txt
+            kinerja.txt
