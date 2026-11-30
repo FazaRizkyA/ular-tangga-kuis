@@ -1,12 +1,12 @@
-# Revisi PPT presentasi (disesuaikan ke v1.5)
+# Revisi PPT presentasi (disesuaikan ke v1.6)
 
 | | |
 | --- | --- |
 | **Dibuat** | Senin, 30 November 2026 |
 | **File yang direvisi** | Canva "Blue and White Modern Minimalist Presentation" (11 slide, isinya masih v1.3) |
-| **Acuan** | Game **v1.5**, PRD terbaru, [`docs/HASIL_UJI.md`](../../HASIL_UJI.md), [laporan bug](../Bug%20report/README.md) |
+| **Acuan** | Game **v1.6**, PRD terbaru, [`docs/HASIL_UJI.md`](../../HASIL_UJI.md), [laporan bug](../Bug%20report/README.md) |
 | **Jumlah** | **10 revisi di 8 slide + 2 slide baru** |
-| **Versi PDF** | [Revisi_PPT_v1.5.pdf](Revisi_PPT_v1.5.pdf) (siap dicetak / dibagikan) |
+| **Versi PDF** | [Revisi_PPT_v1.6.pdf](Revisi_PPT_v1.6.pdf) (siap dicetak / dibagikan) |
 
 Teks di kolom **Ganti menjadi** sudah final, tinggal disalin ke Canva. Gambar pengganti ada di folder
 [`docs/gambar/`](../../gambar/). Unduh dengan klik gambarnya di GitHub, lalu tombol **Download raw file**.
@@ -34,14 +34,14 @@ Teks di kolom **Ganti menjadi** sudah final, tinggal disalin ke Canva. Gambar pe
 
 | Sekarang | Ganti menjadi |
 | --- | --- |
-| `v1.3` (pojok kanan bawah) | `v1.5` |
+| `v1.3` (pojok kanan bawah) | `v1.6` |
 
 ### 2. Slide 2 (Konsep & Tampilan Menu Utama)
 
 Gambar menu masih bertuliskan "versi 1.2". Ganti dengan **[`docs/gambar/menu.png`](../../gambar/menu.png)**
-(sudah "versi 1.5"). Teks di slide ini sudah benar.
+(sudah "versi 1.6"). Teks di slide ini sudah benar.
 
-![menu v1.5](../../gambar/menu.png)
+![menu v1.6](../../gambar/menu.png)
 
 ### 3. Slide 3 (Kelebihan) · teks
 
@@ -99,20 +99,20 @@ Atribut private di Python memakai **dua** garis bawah. Satu garis bawah artinya 
 
 | Sekarang | Ganti menjadi |
 | --- | --- |
-| Setup_UlarT anggaKuis_v1.3.exe (dikemas dengan **Pylnstaller** & Inno Setup) | Setup_UlarTanggaKuis_v1.5.exe (dikemas dengan **PyInstaller** & Inno Setup) |
-| UlarTanggaKuis_v1.3.apk | UlarTanggaKuis_v1.5.apk |
+| Setup_UlarT anggaKuis_v1.3.exe (dikemas dengan **Pylnstaller** & Inno Setup) | Setup_UlarTanggaKuis_v1.6.exe (dikemas dengan **PyInstaller** & Inno Setup) |
+| UlarTanggaKuis_v1.3.apk | UlarTanggaKuis_v1.6.apk |
 
 ### 9. Slide 9 (Cara Penggunaan & Pengujian) · pengujian
 
 | Sekarang | Ganti menjadi |
 | --- | --- |
-| **Teruji Stabil:** Sudah lolos 44 pengujian otomatis dan 12 simulasi penuh sehingga aman dan siap digunakan. | **Teruji Stabil:** Lolos 65 uji logika, 16 uji antarmuka, dan 3.960 permainan simulasi tanpa satu pun kesalahan aturan. APK diuji otomatis di emulator Android. |
+| **Teruji Stabil:** Sudah lolos 44 pengujian otomatis dan 12 simulasi penuh sehingga aman dan siap digunakan. | **Teruji Stabil:** Lolos 65 uji logika, 23 uji antarmuka, dan 3.960 permainan simulasi tanpa satu pun kesalahan aturan. APK diuji otomatis di emulator Android. |
 
 ### 10. Slide 10 (Kesimpulan)
 
 | Sekarang | Ganti menjadi |
 | --- | --- |
-| Aplikasi Ular Tangga Kuis **v1.3** berhasil dibangun ... | Aplikasi Ular Tangga Kuis **v1.5** berhasil dibangun ... |
+| Aplikasi Ular Tangga Kuis **v1.3** berhasil dibangun ... | Aplikasi Ular Tangga Kuis **v1.6** berhasil dibangun ... |
 
 Slide 5, 8, dan 11 sudah benar.
 
@@ -163,16 +163,17 @@ Gambar pendukung (opsional): [`docs/gambar/rumus_pecahan.png`](../../gambar/rumu
 | --- | --- |
 | Uji logika | 65/65 lulus |
 | Simulasi 3.960 permainan dengan wasit independen | 0 kesalahan |
-| Uji antarmuka (PC & Android) | 16/16 lulus |
+| Uji antarmuka (PC & Android) | 23/23 lulus |
 | Pencarian bug tim: 17.264 permainan + 400.000 frame | 0 crash |
 
-**Kanan: Bug yang ditemukan & diperbaiki di v1.5**
+**Kanan: Bug yang ditemukan & diperbaiki (v1.5 – v1.6)**
 ```
 • Nama "Bot 1" → error kini di kolom yang bisa diketik
 • Nama panjang → tidak keluar kolom lagi
-• Emoji di nama → otomatis dibuang
+• Emoji & huruf yang tidak ada di font → otomatis dibuang
 • Tombol Back Android di menu → muncul dialog keluar
 • Tombol di HP → area sentuh diperbesar
+• Game aman saat HP diminimalkan lalu dibuka lagi
 ```
 
 **Kalimat bawah (bukti tingkat kesulitan):**
