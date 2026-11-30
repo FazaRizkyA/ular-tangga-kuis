@@ -1,0 +1,67 @@
+LULUS soal.json dimuat (900 soal dimuat)
+LULUS Mudah: Campuran 300 soal
+LULUS Mudah Matematika: 100 soal, kunci A-D seimbang {'C': 25, 'B': 25, 'A': 25, 'D': 25}
+LULUS Mudah Penjas Orkes: 100 soal, kunci A-D seimbang {'C': 25, 'D': 25, 'B': 25, 'A': 25}
+LULUS Mudah Sejarah Indonesia: 100 soal, kunci A-D seimbang {'B': 25, 'D': 25, 'C': 25, 'A': 25}
+LULUS Sedang: Campuran 300 soal
+LULUS Sedang Matematika: 100 soal, kunci A-D seimbang {'C': 25, 'A': 25, 'D': 25, 'B': 25}
+LULUS Sedang Penjas Orkes: 100 soal, kunci A-D seimbang {'B': 25, 'D': 25, 'C': 25, 'A': 25}
+LULUS Sedang Sejarah Indonesia: 100 soal, kunci A-D seimbang {'B': 25, 'A': 25, 'D': 25, 'C': 25}
+LULUS Sulit: Campuran 300 soal
+LULUS Sulit Matematika: 100 soal, kunci A-D seimbang {'C': 25, 'B': 25, 'A': 25, 'D': 25}
+LULUS Sulit Penjas Orkes: 100 soal, kunci A-D seimbang {'A': 25, 'B': 25, 'D': 25, 'C': 25}
+LULUS Sulit Sejarah Indonesia: 100 soal, kunci A-D seimbang {'A': 25, 'C': 25, 'B': 25, 'D': 25}
+LULUS id soal unik
+LULUS teks soal tidak ada yang kembar
+LULUS 4 pilihan tiap soal berbeda
+LULUS Mudah: materi Matematika 4 x 25 {'Bunga tunggal & majemuk': 25, 'Fungsi komposisi': 25, 'Fungsi invers': 25, 'Mean, median, modus': 25}
+LULUS Sedang: materi Matematika 4 x 25 {'Bunga tunggal & majemuk': 25, 'Fungsi komposisi': 25, 'Fungsi invers': 25, 'Mean, median, modus': 25}
+LULUS Sulit: materi Matematika 4 x 25 {'Bunga tunggal & majemuk': 25, 'Fungsi komposisi': 25, 'Fungsi invers': 25, 'Mean, median, modus': 25}
+LULUS materi Penjas lengkap {'Renang': 98, 'Sepak bola': 100, 'Bulu tangkis': 102}
+GAGAL semua soal & jawaban (termasuk rumus) muat di kartu [(779, 'Memberi waktu kembali ke posisi tengah')]
+LULUS rumus Matematika memakai pecahan/pangkat tulis (tanpa '/' atau pangkat '^angka' polos)
+LULUS penata rumus mengenali pecahan, pangkat, akar, komposisi
+LULUS gambar dadu Blender (6 angka) termuat
+LULUS file dadu Blender hilang: tidak crash, memakai dadu buatan kode
+LULUS T10 file hilang -> 'File soal tidak ditemukan'
+LULUS T11 file rusak -> 'Format soal.json rusak'
+LULUS soal tidak valid dilewati, sisanya dipakai
+LULUS 100 soal Matematika Sulit keluar tanpa berulang, semuanya tingkat Sulit
+LULUS T12 soal ke-101 dipinjam dari mapel lain di tingkat yang sama
+LULUS 300 soal Sulit keluar semua tanpa satu pun berulang
+LULUS soal tingkat lain belum tersentuh
+LULUS baru setelah 300 soal Sulit habis, soal Sulit diacak ulang
+LULUS game Mudah: soal yang keluar bertingkat Mudah
+LULUS game Sedang: soal yang keluar bertingkat Sedang
+LULUS game Sulit: soal yang keluar bertingkat Sulit
+LULUS dalam satu game soal tidak berulang
+LULUS Main Lagi memakai soal yang berbeda dari game sebelumnya
+LULUS ular makin banyak: [3, 5, 8]
+LULUS tangga makin sedikit: [6, 5, 4]
+LULUS bot makin pintar: [0.45, 0.65, 0.85]
+LULUS Mudah: letak ular & tangga sah (tidak saling tumpuk)
+LULUS Mudah: tangga tidak berdekatan/segaris 
+LULUS Sedang: letak ular & tangga sah (tidak saling tumpuk)
+LULUS Sedang: tangga tidak berdekatan/segaris 
+LULUS Sulit: letak ular & tangga sah (tidak saling tumpuk)
+LULUS Sulit: tangga tidak berdekatan/segaris 
+LULUS bot Sulit lebih sering benar (0.85) dari bot Mudah (0.46)
+LULUS T5 jawab benar +10 skor
+LULUS T5 tombol dadu terbuka (MENUNGGU_DADU)
+LULUS T14 kocok kedua diabaikan
+LULUS T4 jawab salah tanpa skor
+LULUS T4 giliran pindah
+LULUS waktu habis dianggap salah
+LULUS T6 Mudah: semua tangga naik +5 dan semua ular turun
+LULUS T6 Sedang: semua tangga naik +5 dan semua ular turun
+LULUS T6 Sulit: semua tangga naik +5 dan semua ular turun
+LULUS T7 60 + 5 memantul (61-64-63) lalu ular 63 ke 45
+LULUS T8 mendarat tepat di 64 -> SELESAI
+LULUS T9 Main Lagi: posisi 1, skor 0, pemain sama
+LULUS T2 giliran 4 pemain berputar sesuai urutan
+LULUS setter skor menolak negatif
+LULUS pindah_ke menolak petak 65
+LULUS Bot akurasi 100% selalu benar
+LULUS Pemain manusia tidak memilih sendiri
+
+1 UJI GAGAL

@@ -1,0 +1,5 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.13.18)
+IS_ANDROID True window (1080, 2400) skala 0.844 geser (0, 896)
+latar_belakang=146 di_latar_akhir=False frame_kanvas_lepas=0
+frames=20000 layar=['cara', 'main', 'menu', 'setup'] permainan_selesai=0
+Tanpa crash.

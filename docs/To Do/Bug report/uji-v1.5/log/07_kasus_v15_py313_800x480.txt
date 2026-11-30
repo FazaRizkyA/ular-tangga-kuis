@@ -1,0 +1,26 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.13.18)
+LULUS AND-1 Back di menu membuka dialog, Back lagi menutupnya
+LULUS AND-1 Back lalu YA, KELUAR menutup aplikasi
+LULUS QUIT (tutup jendela) saat dialog menu terbuka menutup aplikasi
+LULUS BUG-1 VS BOT 3 pemain, P1='bot 2': error di P1, bukan di bot  [['Nama sudah dipakai', '', '']]
+LULUS BUG-1 Pass&Play: nama kembar ditandai di kolom ke-2 dan ke-3, P1 bersih  [['', '', 'Nama sudah dipakai', 'Nama sudah dipakai']]
+LULUS BUG-3 tempel 50 huruf -> 20  [20]
+LULUS BUG-3 tempel berisi Enter/Tab/NUL dibersihkan  ['AdiXY']
+LULUS BUG-4 emoji di luar BMP: '😀' -> ''  [hasil '']
+LULUS BUG-4 emoji + warna kulit: '👍🏽' -> ''  [hasil '']
+GAGAL BUG-4 hati ❤️ (U+2764+FE0F, di BMP): 'Andi❤️' -> 'Andi'  [hasil 'Andi❤️']
+GAGAL BUG-4 simbol BMP ☺ ✌ ⭐: '☺✌⭐' -> ''  [hasil '☺✌⭐']
+GAGAL BUG-4 huruf Kiril: 'Сергей' -> ''  [hasil 'Сергей']
+GAGAL BUG-4 huruf Han: '李华' -> ''  [hasil '李华']
+LULUS BUG-4 spasi tak terlihat U+200B: 'Andi\u200b' -> 'Andi'  [hasil 'Andi']
+LULUS BUG-4 huruf beraksen: 'José' -> 'José'  [hasil 'José']
+LULUS BUG-4 aksen gabung: 'José' -> 'José'  [hasil 'José']
+LULUS BUG-4 nama hanya emoji -> kosong -> ditolak 'tidak boleh kosong'  [Nama tidak boleh kosong]
+LULUS masuk ke game
+GAGAL AND-2 ketukan di tepi atas kartu pemain 2 TIDAK mengubah suara  [area SUARA diperbesar <rect(1082, 19, 174, 44)> menindih kartu pemain 2 <rect(980, 58, 264, 48)>]
+GAGAL ketuk sisi kanan tombol B saat kartu baru meluncur (geser 39px) memilih B  [tercatat None]
+LULUS AND-4 animasi bidak berhenti saat aplikasi di latar  [pygame 2.6.1: di_latar=True]
+LULUS AND-4 setelah dibuka lagi animasi selesai & giliran lanjut
+LULUS potong_teks teks kosong / lebar negatif tidak error
+
+17/23 lulus, 6 gagal

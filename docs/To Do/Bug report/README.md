@@ -35,19 +35,30 @@ tampilan/input, dan versi Android. Isi folder ini:
 
 > **Status 30 November 2026 (v1.5):** 9 dari 10 butir sudah diperbaiki dan diuji ulang. Detailnya ada di
 > [Status perbaikan v1.5](#status-perbaikan-v15). Sisa: uji AND-4 di HP sungguhan dan SOAL-1 (opsional).
+>
+> **Uji ulang v1.5 (30 November 2026, 11.23–11.37 WIB, 28.248 permainan + 400.000 frame UI):** 0 crash, 0 kesalahan
+> logika, tetapi ditemukan **5 butir baru** (di bawah). Laporan lengkap: [`uji-v1.5/README.md`](uji-v1.5/README.md).
 
 Urut dari yang paling berdampak bagi pemain.
 
 - [x] **BUG-1** Nama pemain 1 = `Bot 1` di mode VS BOT: error muncul di kolom bot yang tidak bisa diedit · *diperbaiki v1.5*
 - [x] **BUG-2** Nama dengan huruf lebar meluber keluar kolom dan menimpa pesan error · *diperbaiki v1.5*
 - [x] **BUG-3** Teks tempelan / keyboard prediktif melewati batas ketik 20 karakter · *diperbaiki v1.5*
-- [x] **BUG-4** Emoji diterima sebagai nama tetapi tampil sebagai kotak kosong (□□) · *diperbaiki v1.5*
+- [x] **BUG-4** Emoji diterima sebagai nama tetapi tampil sebagai kotak kosong (□□) · *diperbaiki sebagian v1.5, lihat BUG-4b*
 - [x] **BUG-5** Nama 12 huruf lebar hampir menabrak kolom PETAK di tabel peringkat · *diperbaiki v1.5*
 - [x] **AND-1** Tombol Back di Menu Utama tidak melakukan apa-apa · *diperbaiki v1.5*
 - [x] **AND-2** Target sentuh terlalu kecil (tombol SUARA, tombol jawaban) dibanding pedoman Android 48 dp · *diperbaiki sebagian v1.5*
 - [x] **AND-3** Posisi panel keyboard (`set_text_input_rect`) memakai koordinat logis, bukan piksel layar · *diperbaiki v1.5*
-- [ ] **AND-4** Uji di HP sungguhan: tampilan setelah aplikasi diminimalkan lalu dibuka lagi · *penanganan ditambahkan v1.5, tinggal dicoba di HP*
+- [ ] **AND-4** Uji di HP sungguhan: tampilan setelah aplikasi diminimalkan lalu dibuka lagi · *penanganan ditambahkan v1.5, tinggal dicoba di HP* · *penanganan belum aktif di APK, lihat AND-4b*
 - [ ] **SOAL-1** (opsional) Kunci Penjas & Sejarah sering berupa pilihan terpanjang · *belum dikerjakan*
+
+Temuan uji ulang v1.5 ([detail](uji-v1.5/README.md#temuan-baru)):
+
+- [ ] **AND-4b** Penanganan keluar-masuk aplikasi tidak aktif di APK: pygame 2.1.0 belum punya `pygame.APP_WILLENTERBACKGROUND`, jadi `getattr(..., -1)` tidak pernah cocok · *pakai cadangan `0x103` / `0x106`*
+- [ ] **BUG-4b** Penyaring huruf meloloskan `❤️ ☺ ✌ ⭐`, huruf Kiril, dan huruf Han (tampil □), karena `Font.metrics()` mengembalikan ukuran glyph pengganti, bukan `None`
+- [ ] **ALAT-1** `alat/uji_antarmuka.py` crash di pygame 2.1.0 (`AttributeError: APP_WILLENTERBACKGROUND`)
+- [ ] **BUG-6** Area sentuh SUARA yang diperbesar menindih tepi atas kartu pemain 2 / 4
+- [ ] **BUG-7** Ketukan jawaban meleset sekitar 0,35 detik saat kartu soal meluncur masuk (area klik tidak ikut bergeser) · *sudah ada sejak 1.4*
 
 ---
 

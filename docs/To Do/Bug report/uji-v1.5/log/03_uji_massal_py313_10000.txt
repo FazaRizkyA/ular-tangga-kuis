@@ -1,0 +1,41 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.13.18)
+# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.5
+
+Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 10000` (seed 2026, 202 detik).
+
+**11000 permainan penuh** dimainkan otomatis (1000 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 4 kategori soal x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 72 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
+
+Setiap giliran dicek oleh wasit independen: alur state, tingkat & mapel soal, soal tidak berulang, skor (+10 benar, +5 tangga), posisi akhir (dadu + pantulan + tangga/ular), urutan giliran, dadu terkunci sebelum jawaban benar, dan pemenang tepat di petak 64.
+
+## Hasil: LULUS, 0 pelanggaran
+
+## Statistik per kesulitan
+
+| | Mudah | Sedang | Sulit |
+| --- | --- | --- | --- |
+| Permainan selesai | 3669 | 3670 | 3661 |
+| Rata-rata putaran sampai ada pemenang | 28.2 | 32.1 | 58.6 |
+| Median putaran | 26 | 28 | 45 |
+| Rata-rata putaran, mode Pass & Play saja (peluang jawab sama, hanya papan yang beda) | 26.7 | 33.7 | 67.2 |
+| Putaran terpanjang | 112 | 250 | 484 |
+| Soal dijawab | 296295 | 336303 | 602793 |
+| Bot menjawab benar (target) | 45.2% (45%) | 65.1% (65%) | 85.0% (85%) |
+| Kena tangga per 100 langkah | 10.5 | 8.4 | 4.5 |
+| Kena ular per 100 langkah | 7.2 | 10.5 | 16.0 |
+| Langkah memantul di 64 | 10699 | 9427 | 4965 |
+| Soal dipinjam dari mapel lain | 130719 | 149972 | 284340 |
+| Bank soal tingkat itu diacak ulang | 922 | 1049 | 1935 |
+| Mode vs Bot: dimenangi bot | 53.0% | 71.0% | 75.9% |
+
+Pemain manusia disimulasikan menjawab benar 55%, salah 35%, dan kehabisan waktu 10%.
+
+## Sebaran dadu (keadilan)
+
+| Angka | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Frekuensi | 16.62% | 16.63% | 16.72% | 16.71% | 16.73% | 16.60% |
+
+Total 726754 lemparan; peluang teoretis tiap angka 1/6 = 16,67%.
+
+
+SEMUA PERMAINAN LULUS

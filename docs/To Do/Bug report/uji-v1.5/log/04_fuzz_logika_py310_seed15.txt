@@ -1,0 +1,3 @@
+pygame 2.1.0 (SDL 2.0.16, Python 3.10.20)
+3000 permainan fuzz (urutan aksi acak).
+Tidak ada pelanggaran.

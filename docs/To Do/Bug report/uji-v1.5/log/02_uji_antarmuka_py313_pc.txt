@@ -1,0 +1,18 @@
+LULUS AND-1 Back di Menu memunculkan dialog tutup aplikasi
+LULUS AND-1 BATAL menutup dialog, aplikasi tetap berjalan
+LULUS BUG-1 nama kembar dengan bot: error di kolom pemain 1 (bisa diketik)
+LULUS BUG-3 tempel 50 huruf dipotong ke batas ketik 20
+LULUS BUG-2 nama 20 huruf W muat di kolom (fokus)
+LULUS BUG-2 nama 20 huruf W muat di kolom (tidak fokus)
+LULUS BUG-4 emoji dibuang saat diketik
+LULUS BUG-4 huruf beraksen tetap diterima
+LULUS BUG-4 nama berisi huruf tak didukung ditolak validasi
+LULUS AND-3 set_text_input_rect memakai piksel layar
+LULUS nama 12 huruf W diterima, permainan dimulai
+LULUS AND-2 ketukan 8 px di bawah tombol SUARA tetap kena
+LULUS AND-2 ketukan di celah bawah tombol A tetap memilih A
+LULUS AND-4 waktu soal berhenti saat aplikasi di latar belakang
+LULUS AND-4 setelah dibuka lagi, game lanjut digambar tanpa error
+LULUS BUG-5 nama di tabel peringkat tidak melewati kolom PETAK
+
+SEMUA LULUS (PC)

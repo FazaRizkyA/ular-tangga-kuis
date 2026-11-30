@@ -5,8 +5,11 @@
 
 # Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.5
 
-> **Baru:** hasil pengujian pencarian bug (PC & Android, 17.264 permainan + 400.000 frame UI) ada di
-> [bagian paling bawah](#pengujian-pencarian-bug-pc--android) dan laporan lengkapnya di [`docs/To Do/Bug report/`](To%20Do/Bug%20report/README.md).
+> **Terbaru (30 November 2026):** uji ulang **versi 1.5**, 28.248 permainan + 400.000 frame UI. Ringkasannya di
+> [Uji ulang versi 1.5](#uji-ulang-versi-15) dan laporan lengkapnya di [`docs/To Do/Bug report/uji-v1.5/`](To%20Do/Bug%20report/uji-v1.5/README.md).
+>
+> Sebelumnya: pencarian bug versi 1.4 (17.264 permainan + 400.000 frame UI) ada di
+> [Pengujian pencarian bug](#pengujian-pencarian-bug-pc--android) dan [`docs/To Do/Bug report/`](To%20Do/Bug%20report/README.md).
 
 <!-- uji_massal:mulai -->
 Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 3600` (seed 2026, 200 detik).
@@ -128,3 +131,47 @@ Detail, langkah reproduksi, gambar bukti, dan saran perbaikan ada di [`docs/To D
 
 > Catatan: sejak v1.5, `alat/uji_massal.py` hanya mengganti bagian di antara penanda `uji_massal:mulai` dan
 > `uji_massal:selesai`, sehingga bagian pencarian bug ini tidak lagi tertimpa saat skrip dijalankan ulang.
+
+---
+
+## Uji ulang versi 1.5
+
+| | |
+| --- | --- |
+| **Hari, tanggal** | Senin, 30 November 2026 |
+| **Jam** | 11.23 – 11.37 WIB (04.23 – 04.37 UTC), simulasi berjalan sekitar 14 menit |
+| **Versi game** | 1.5 (commit `7233fa1`) |
+| **Lingkungan** | A: Python 3.13 + pygame 2.6.1 (SDL_ttf 2.20.1, sama dengan APK) · B: Python 3.10 + **pygame 2.1.0** (versi pygame di APK) |
+| **Android** | Diemulasikan di 2400×1080, 1600×720, 1280×800, 800×480, 1080×2400, termasuk 2.891 kali keluar-masuk aplikasi |
+| **Laporan lengkap** | [`docs/To Do/Bug report/uji-v1.5/README.md`](To%20Do/Bug%20report/uji-v1.5/README.md) (55 log, skrip, gambar) |
+
+### Total simulasi
+
+| Simulasi | Jumlah | Hasil |
+| --- | --- | --- |
+| Uji massal bawaan (`alat/uji_massal.py`), wasit independen | A: **11.000** + B: **2.200** permainan | 0 pelanggaran |
+| Fuzz logika: aksi acak ke `GameManager`, 5 seed | **15.000 permainan** | 0 pelanggaran |
+| Pemain simulasi mengetuk layar sampai menang (6 kombinasi lingkungan/layar) | **48 permainan** | 48/48 selesai |
+| Fuzz antarmuka v1.5: klik, sentuh, teks aneh, Back, keluar-masuk aplikasi | 20 × 20.000 = **400.000 frame** | Tanpa crash |
+| Uji logika bawaan (`alat/uji_logika.py`) | 66 × 2 lingkungan | A: 66/66 · B: 65/66 (beda ukuran huruf SDL_ttf lama, bukan bug di APK) |
+| Uji antarmuka bawaan v1.5 (`alat/uji_antarmuka.py`) | 16 × 4 layar × 2 lingkungan | A: 16/16 · B: crash (ALAT-1) |
+| Kasus tepi perbaikan v1.5 | 23 kasus × 3 layar × 2 lingkungan | A: 17/23 · B: 16/23 |
+| Audit `soal.json` + verifikasi kunci Matematika | 900 + 300 soal | Bersih · 300/300 benar |
+| **Total** | **28.248 permainan penuh + 400.000 frame UI** | **0 crash di game, 0 kesalahan logika** |
+
+### Hasil
+
+- **Game tidak pernah crash** dan **logika permainan tetap benar 100%** di 28.248 permainan, di PC dan emulasi Android.
+- Dari 11.000 permainan: bot benar 45,2% / 65,1% / 85,0% (target 45/65/85), dan dadu adil 16,60–16,73% per angka dari 726.754 lemparan.
+- Perbaikan v1.5 yang **terbukti berhasil**: BUG-1, BUG-2, BUG-3, BUG-5, AND-1, AND-3.
+- **5 temuan baru**, tidak ada yang membuat game crash:
+
+| Kode | Temuan | Dampak |
+| --- | --- | --- |
+| AND-4b | Penanganan keluar-masuk aplikasi **tidak aktif di APK**: pygame 2.1.0 belum punya `pygame.APP_WILLENTERBACKGROUND`, sehingga waktu soal tetap berjalan (30 → 25 detik) | Sedang |
+| BUG-4b | Penyaring nama meloloskan `❤️ ☺ ✌ ⭐`, huruf Kiril, dan huruf Han, yang tampil sebagai □ | Rendah–sedang |
+| ALAT-1 | `alat/uji_antarmuka.py` crash di pygame 2.1.0 | Rendah (alat uji) |
+| BUG-6 | Area sentuh SUARA yang diperbesar menindih tepi atas kartu pemain 2 / 4 | Rendah |
+| BUG-7 | Ketukan jawaban meleset sekitar 0,35 detik saat kartu soal meluncur masuk (sejak 1.4) | Rendah |
+
+Detail, bukti, dan saran perbaikan ada di [`docs/To Do/Bug report/uji-v1.5/README.md`](To%20Do/Bug%20report/uji-v1.5/README.md#temuan-baru).
