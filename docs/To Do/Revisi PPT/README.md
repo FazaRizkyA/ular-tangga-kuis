@@ -8,24 +8,28 @@
 | **Jumlah** | **10 revisi di 8 slide + 2 slide baru** (+ 1 slide opsional) |
 | **Versi PDF** | [Revisi_PPT_v1.7.pdf](Revisi_PPT_v1.7.pdf) (siap dicetak / dibagikan) |
 
+> **Status 1 Desember 2026:** semua revisi wajib dan 2 slide baru sudah diterapkan langsung di Canva (PPT kini 13 slide).
+> Slide baru A ada di posisi 8, slide baru B di posisi 11. Font slide baru masih font bawaan Canva; samakan bila perlu.
+> Slide opsional C belum dibuat.
+
 Teks di kolom **Ganti menjadi** sudah final, tinggal disalin ke Canva. Gambar pengganti ada di folder
 [`docs/gambar/`](../../gambar/). Unduh dengan klik gambarnya di GitHub, lalu tombol **Download raw file**.
 
 ## Daftar tugas
 
-- [ ] Slide 1 · versi
-- [ ] Slide 2 · gambar menu
-- [ ] Slide 3 · jumlah soal
-- [ ] Slide 3 · gambar papan & setup
-- [ ] Slide 4 · materi tiap mapel
-- [ ] Slide 6 · nama atribut private
-- [ ] Slide 7 · salah ketik
-- [ ] Slide 9 · nama file & PyInstaller
-- [ ] Slide 9 · jumlah pengujian
-- [ ] Slide 10 · versi
-- [ ] Slide baru A · Bank Soal & Exception Handling (setelah slide 7)
-- [ ] Slide baru B · Pengujian & Perbaikan Bug (setelah slide 9)
-- [ ] (Opsional) Slide baru C · Optimalisasi v1.7 (setelah slide baru B)
+- [x] Slide 1 · versi
+- [x] Slide 2 · gambar menu
+- [x] Slide 3 · jumlah soal
+- [x] Slide 3 · gambar papan & setup
+- [x] Slide 4 · materi tiap mapel
+- [x] Slide 6 · nama atribut private
+- [x] Slide 7 · salah ketik
+- [x] Slide 9 · nama file & PyInstaller
+- [x] Slide 9 · jumlah pengujian
+- [x] Slide 10 · versi
+- [x] Slide baru A · Bank Soal & Exception Handling (setelah slide 7)
+- [x] Slide baru B · Pengujian & Perbaikan Bug (setelah slide 9)
+- [ ] (Opsional, belum) Slide baru C · Optimalisasi v1.7 (setelah slide baru B)
 
 ---
 
