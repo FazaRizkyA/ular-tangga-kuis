@@ -9,6 +9,7 @@ Versi game terbaru: **1.7** · [Unduh di Releases](https://github.com/FazaRizkyA
 | Daftar bug & status perbaikan | [`To Do/Bug report/`](To%20Do/Bug%20report/README.md) |
 | Laporan terbaru: optimalisasi & uji menyeluruh v1.7 | [`To Do/Bug report/uji-v1.7/`](To%20Do/Bug%20report/uji-v1.7/README.md) |
 | Daftar revisi PPT presentasi (+ PDF) | [`To Do/Revisi PPT/`](To%20Do/Revisi%20PPT/README.md) |
+| Panduan belajar per job desk (PDF, 30 halaman) | [`Panduan/Panduan_Job_Desk_UlarTanggaKuis_v1.7.pdf`](Panduan/Panduan_Job_Desk_UlarTanggaKuis_v1.7.pdf) |
 | Tangkapan layar game (untuk PPT / laporan) | [`gambar/`](gambar/) |
 
 ## Isi folder
