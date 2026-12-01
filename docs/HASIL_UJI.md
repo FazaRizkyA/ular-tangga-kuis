@@ -13,6 +13,22 @@
 > Sebelumnya: pencarian bug versi 1.4 (17.264 permainan + 400.000 frame UI) ada di
 > [Pengujian pencarian bug](#pengujian-pencarian-bug-pc--android) dan [`docs/To Do/Bug report/`](To%20Do/Bug%20report/README.md).
 
+## Rekap total pengujian (v1.4 – v1.7)
+
+| Versi | Permainan penuh | Frame uji antarmuka (ketukan/tombol acak) |
+| --- | ---: | ---: |
+| v1.4 · uji awal: 3.960 permainan massal + 36 lewat tampilan | 3.996 | – |
+| v1.4 · pencarian bug oleh tim ([laporan](To%20Do/Bug%20report/README.md)) | 17.264 | 400.000 |
+| v1.5 · uji ulang tim ([laporan](To%20Do/Bug%20report/uji-v1.5/README.md)) | 28.248 | 400.000 |
+| v1.6 · 3.960 massal + 3.000 fuzz logika + 4 lewat sentuhan ([laporan](To%20Do/Bug%20report/uji-v1.6/README.md)) | 6.964 | 60.000 |
+| v1.7 · 11.000 massal + 12.000 fuzz logika + 48 lewat tampilan + 120 uji memori + 16 lewat sentuhan ([laporan](To%20Do/Bug%20report/uji-v1.7/README.md)) | 23.184 | 240.000 |
+| **Total** | **79.656** | **1.100.000** |
+
+Hasil keseluruhan: **0 crash, 0 kesalahan aturan permainan**. Uji massal v1.7 saja menjawab 1.235.391 soal dan melempar
+dadu 726.754 kali. Bug yang ditemukan di sepanjang pengujian (BUG-1 sampai BUG-9, AND-1 sampai AND-4b) sudah diperbaiki;
+yang masih terbuka hanya uji di HP sungguhan (AND-4, KIN-1) dan SOAL-1 (opsional).
+## Uji massal terbaru
+
 <!-- uji_massal:mulai -->
 Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 10000` (seed 2026, 455 detik).
 

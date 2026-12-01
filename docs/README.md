@@ -5,7 +5,7 @@ Versi game terbaru: **1.7** · [Unduh di Releases](https://github.com/FazaRizkyA
 | Ingin melihat... | Buka |
 | --- | --- |
 | Video demo v1.7 (72 detik, dengan suara) | [`video/demo_v1.7.mp4`](video/demo_v1.7.mp4) |
-| Ringkasan semua hasil pengujian | [`HASIL_UJI.md`](HASIL_UJI.md) |
+| Ringkasan semua hasil pengujian (total 79.656 permainan + 1,1 juta frame) | [`HASIL_UJI.md`](HASIL_UJI.md#rekap-total-pengujian-v14--v17) |
 | Daftar bug & status perbaikan | [`To Do/Bug report/`](To%20Do/Bug%20report/README.md) |
 | Laporan terbaru: optimalisasi & uji menyeluruh v1.7 | [`To Do/Bug report/uji-v1.7/`](To%20Do/Bug%20report/uji-v1.7/README.md) |
 | Daftar revisi PPT presentasi (+ PDF) | [`To Do/Revisi PPT/`](To%20Do/Revisi%20PPT/README.md) |

@@ -22,7 +22,7 @@ Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 | **Bank soal** | 900 soal: 3 kesulitan x 3 mapel x 100 (Matematika, Penjas Orkes, Sejarah Indonesia) |
 | **Mode** | Pass & Play 2-4 pemain atau vs Bot; kesulitan Mudah / Sedang / Sulit |
 | **OOP** | Encapsulation, Inheritance, Polymorphism, ditandai komentar di kode |
-| **Pengujian** | 65 uji logika lulus · 11.000 permainan simulasi, **0 pelanggaran** · 25 uji antarmuka (PC & Android) · 240.000 frame ketukan acak di 6 ukuran layar tanpa crash · 900 soal diperiksa · [optimalisasi v1.7: layar Android ±7× lebih cepat](docs/To%20Do/Bug%20report/uji-v1.7/README.md) · APK diuji di emulator Android 13 · [laporan bug: 14 dari 16 temuan diperbaiki](docs/To%20Do/Bug%20report/README.md) |
+| **Pengujian** | **Total 79.656 permainan simulasi + 1,1 juta frame uji antarmuka sejak v1.4, 0 crash** ([rekap](docs/HASIL_UJI.md#rekap-total-pengujian-v14--v17)) · 65 uji logika lulus · 11.000 permainan simulasi v1.7, **0 pelanggaran** · 25 uji antarmuka (PC & Android) · 240.000 frame ketukan acak di 6 ukuran layar tanpa crash · 900 soal diperiksa · [optimalisasi v1.7: layar Android ±7× lebih cepat](docs/To%20Do/Bug%20report/uji-v1.7/README.md) · APK diuji di emulator Android 13 · [laporan bug: 14 dari 16 temuan diperbaiki](docs/To%20Do/Bug%20report/README.md) |
 
 ### Pintasan
 
