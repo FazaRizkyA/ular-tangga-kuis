@@ -11,7 +11,7 @@
 </p>
 
 Game papan edukasi ular tangga berbasis kuis untuk **Windows dan Android**, 100% offline, dibuat dengan Python 3.12 + Pygame.
-Versi terbaru: **1.7**.
+Versi terbaru: **1.8**.
 Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 
 ### Sekilas
@@ -19,10 +19,10 @@ Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 | | |
 | --- | --- |
 | **Platform** | Windows 10/11 (installer .exe) dan Android 7.0+ (APK), 100% offline |
-| **Bank soal** | 900 soal: 3 kesulitan x 3 mapel x 100 (Matematika, Penjas Orkes, Sejarah Indonesia) |
+| **Bank soal** | 900 soal: 3 kesulitan x 3 mapel x 100. Matematika & Penjas Orkes untuk soal giliran, Sejarah Indonesia untuk **soal ular** |
 | **Mode** | Pass & Play 2-4 pemain atau vs Bot; kesulitan Mudah / Sedang / Sulit |
 | **OOP** | Encapsulation, Inheritance, Polymorphism, ditandai komentar di kode |
-| **Pengujian** | **Total 79.656 permainan simulasi + 1,1 juta frame uji antarmuka sejak v1.4, 0 crash** ([rekap](docs/HASIL_UJI.md#rekap-total-pengujian-v14--v17)) · 65 uji logika lulus · 11.000 permainan simulasi v1.7, **0 pelanggaran** · 25 uji antarmuka (PC & Android) · 240.000 frame ketukan acak di 6 ukuran layar tanpa crash · 900 soal diperiksa · [optimalisasi v1.7: layar Android ±7× lebih cepat](docs/To%20Do/Bug%20report/uji-v1.7/README.md) · APK diuji di emulator Android 13 · [laporan bug: 14 dari 16 temuan diperbaiki](docs/To%20Do/Bug%20report/README.md) |
+| **Pengujian** | **Total 102.788 permainan simulasi + 1,16 juta frame uji antarmuka sejak v1.4, 0 crash** ([rekap](docs/HASIL_UJI.md#rekap-total-pengujian-v14--v18)) · 72 uji logika lulus · 11.000 permainan simulasi v1.8 dengan aturan soal ular, **0 pelanggaran** · 25 uji antarmuka (PC & Android) · 240.000 frame ketukan acak di 6 ukuran layar tanpa crash · 900 soal diperiksa · [optimalisasi v1.7: layar Android ±7× lebih cepat](docs/To%20Do/Bug%20report/uji-v1.7/README.md) · APK diuji di emulator Android 13 · [laporan bug: 14 dari 16 temuan diperbaiki](docs/To%20Do/Bug%20report/README.md) |
 
 ### Pintasan
 
@@ -42,9 +42,11 @@ Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 | Peran anggota | [anggota & peran](#anggota--peran) |
 | Struktur folder & riwayat versi | [struktur](#struktur) · [riwayat versi](#riwayat-versi) |
 
-Setiap giliran dimulai dengan satu soal pilihan ganda (waktu 30 detik). Jawaban benar memberi +10 poin
-dan membuka tombol **Kocok Dadu**; jawaban salah membuat giliran dilewati. Tangga: naik +5 poin.
-Ular: turun. Pemain pertama yang mendarat **tepat** di petak 64 menang (kelebihan langkah memantul).
+Setiap giliran dimulai dengan satu soal **Matematika atau Penjas Orkes** (waktu 30 detik). Jawaban benar memberi
++10 poin dan membuka tombol **Kocok Dadu**; jawaban salah membuat giliran dilewati. Tangga: naik +5 poin.
+**Kepala ular: soal Sejarah Indonesia.** Jawaban benar: +10 poin dan bidak **tetap** di kepala ular; salah atau
+waktu habis: bidak **turun** ke ekor ular. Pemain pertama yang mendarat **tepat** di petak 64 menang (kelebihan
+langkah memantul).
 
 Papan 8 x 8 = 64 petak dengan tiga tingkat kesulitan:
 
@@ -57,8 +59,9 @@ Papan 8 x 8 = 64 petak dengan tiga tingkat kesulitan:
 Letak tangga diperiksa otomatis (`alat/cek_tata_letak.py`): antar-tangga berjarak minimal 1,5 petak,
 tidak segaris sehingga tidak tampak seperti satu tangga panjang, dan tidak ditindih ular.
 
-Bank soal berisi **900 soal**: setiap tingkat kesulitan punya soal sendiri, **100 soal per mapel**
-(Matematika, Penjas Orkes, Sejarah Indonesia), jadi kategori **Campuran = 300 soal** per tingkat.
+Bank soal berisi **900 soal**: setiap tingkat kesulitan punya soal sendiri, **100 soal per mapel**.
+Kategori yang bisa dipilih: **Matematika**, **Penjas Orkes**, atau **Campuran** (keduanya, 200 soal per tingkat).
+**Sejarah Indonesia** (100 soal per tingkat) tidak dipilih di menu: soalnya hanya muncul saat bidak berhenti di kepala ular.
 Soal Mudah berisi hal dasar, soal Sulit menuntut hitungan bertahap atau fakta yang lebih rinci.
 
 | Mapel | Materi |
@@ -68,7 +71,8 @@ Soal Mudah berisi hal dasar, soal Sulit menuntut hitungan bertahap atau fakta ya
 | Sejarah Indonesia | praaksara, Hindu-Buddha, Islam, kolonial, pergerakan, Jepang, proklamasi, revolusi, Orde Lama, Orde Baru, Reformasi |
 
 Soal yang sudah keluar tidak akan muncul lagi, termasuk saat **Main Lagi**. Bila soal mapel terpilih habis,
-soal diambil dari mapel lain pada tingkat yang sama; baru setelah ke-300 soal tingkat itu keluar semua, soal diacak ulang.
+soal diambil dari mapel lain pada tingkat yang sama; baru setelah ke-200 soal giliran tingkat itu keluar semua, soal diacak ulang.
+Soal ular (Sejarah) tidak meminjam mapel lain: setelah 100 soal Sejarah tingkat itu keluar, soal Sejarah diacak ulang.
 
 ## Tangkapan layar
 
@@ -76,8 +80,10 @@ soal diambil dari mapel lain pada tingkat yang sama; baru setelah ke-300 soal ti
 | --- | --- |
 | ![Menu utama: papan nama stan pasar malam dengan untaian bohlam](docs/gambar/menu.png) | ![Layar Daftar Pemain: mode, jumlah pemain, kesulitan, nama, kategori soal](docs/gambar/pilih_pemain.png) |
 | **Menu utama** (versi 1.4) | **Daftar pemain**: mode, 2-4 pemain, kesulitan, kategori; 100 soal per mapel tiap kesulitan |
-| ![Permainan tingkat Sulit dengan 8 ular, papan skor, soal Sejarah Indonesia](docs/gambar/permainan_sulit.png) | ![Papan tingkat Mudah: 6 tangga dan 3 ular](docs/gambar/papan_mudah.png) |
+| ![Permainan tingkat Sulit dengan 8 ular, papan skor, soal Penjas Orkes](docs/gambar/permainan_sulit.png) | ![Papan tingkat Mudah: 6 tangga dan 3 ular](docs/gambar/papan_mudah.png) |
 | **Tingkat Sulit**: 8 ular, 4 tangga | **Tingkat Mudah**: 6 tangga, 3 ular |
+| ![Soal ular: bidak di kepala ular 34 menjawab soal Sejarah Indonesia](docs/gambar/soal_ular.png) | ![Jawaban soal ular salah: bidak meluncur turun ke ekor ular](docs/gambar/turun_ular.png) |
+| **Soal ular** (v1.8): berhenti di kepala ular, jawab soal Sejarah | **Salah**: kunci ditampilkan, bidak turun ke ekor ular |
 | ![Soal fungsi invers dengan pilihan jawaban berupa pecahan bersusun](docs/gambar/rumus_pecahan.png) | ![Soal fungsi invers dengan pangkat -1 ditulis di atas](docs/gambar/rumus_invers.png) |
 | **Rumus ditulis bersusun**: pecahan bergaris di pilihan jawaban | **Fungsi invers**: f<sup>-1</sup>(x) ditulis seperti di buku |
 | ![Dadu 3D berguling di atas papan, soal invers baru dijawab benar](docs/gambar/dadu_3d.png) | ![Jawaban salah: kunci ditandai hijau, giliran pindah](docs/gambar/jawaban_salah.png) |
@@ -135,6 +141,7 @@ menu dan installer mengikuti otomatis.
 
 | Versi | Perubahan |
 | --- | --- |
+| 1.8 | **Revisi aturan ular:** saat bidak berhenti di kepala ular muncul soal Sejarah Indonesia. Benar: +10 poin dan tetap di kepala ular; salah atau waktu habis: turun ke ekor ular. Sejarah Indonesia dihapus dari pilihan kategori (kini Matematika, Penjas Orkes, Campuran = Matematika + Penjas). Polymorphism baru `petak.soal_tantangan()`; uji logika 72 pemeriksaan; wasit uji massal dan fuzz logika ikut aturan baru |
 | 1.7 | Optimalisasi besar untuk Android dan PC: game tidak lagi "slow motion" di HP. Android digambar di 1280×720 lalu diperbesar SDL (`SCALED`) dengan target 30 FPS; animasi selalu mengikuti waktu nyata; panel, bohlam, kartu soal, dan rumus disimpan sebagai gambar siap tempel. Layar permainan Android ±7× lebih cepat digambar, PC tanpa GPU 2,2×. Perbaikan F11/Alt+Enter di mode SCALED (BUG-8) dan panah riwayat yang tampil sebagai kotak (BUG-9, kini "19 ke 35"). Diuji 11.000 permainan, fuzz UI 6 ukuran layar, uji memori 60 permainan, dan pemeriksaan 900 soal. Alat baru `ukur_kinerja.py`, `uji_memori.py`, `audit_soal.py` |
 | 1.6 | Perbaikan dari uji ulang tim v1.5: penanganan keluar-masuk aplikasi kini aktif di APK (pygame 2.1.0), emoji BMP (❤️ ☺) serta huruf Kiril/Han/Arab ikut dibuang dari nama, area sentuh SUARA tidak menindih kartu pemain, ketukan jawaban tepat walau kartu soal sedang meluncur; uji antarmuka jadi 23 pemeriksaan |
 | 1.5 | Perbaikan dari laporan bug tim: nama kembar dengan bot ditandai di kolom yang bisa diketik, nama panjang tidak keluar kolom, tempelan teks dibatasi 20 huruf, emoji dibuang dari nama, nama dipotong '…' di peringkat; Android: tombol Back di Menu memunculkan dialog tutup aplikasi, area sentuh tombol SUARA & jawaban diperbesar, posisi keyboard sesuai layar, game aman saat diminimalkan lalu dibuka lagi. Uji baru `alat/uji_antarmuka.py` |
@@ -213,7 +220,7 @@ ular-tangga-kuis/
 | `dadu3d.py` | Class `DaduRender`: animasi dadu 3D hasil render Blender dari `aset_sumber/dadu.glb`; class `Dadu3D`: dadu kubus buatan kode sebagai cadangan |
 | `aset_sumber/` | Model `dadu.glb` (tidak ikut installer). Render ulang: `D:\Blender\...\blender.exe -b -P alat\render_dadu_blender.py`, lalu `python alat\buat_sheet_dadu.py` |
 | `config.py` | Konstanta, palet warna, `resource_path()` |
-| `soal.json` | 900 soal: untuk tiap kesulitan (Mudah, Sedang, Sulit) 100 Matematika (bunga tunggal & majemuk, fungsi komposisi, fungsi invers, mean/median/modus), 100 Penjas Orkes (renang, sepak bola, bulu tangkis), 100 Sejarah Indonesia |
+| `soal.json` | 900 soal: untuk tiap kesulitan (Mudah, Sedang, Sulit) 100 Matematika (bunga tunggal & majemuk, fungsi komposisi, fungsi invers, mean/median/modus), 100 Penjas Orkes (renang, sepak bola, bulu tangkis), 100 Sejarah Indonesia (khusus soal ular) |
 | `icon.ico`, `assets/` | Ikon, font (.ttf), efek suara (.wav) |
 | `alat/` | Alat pengembang: uji logika, pembuat aset, penangkap layar (tidak ikut installer) |
 
@@ -225,8 +232,8 @@ Cari komentar penanda `# ENCAPSULATION`, `# INHERITANCE`, `# POLYMORPHISM` di ko
   `pindah_ke()` menolak petak di luar 1-64), juga `Soal`, `BankSoal`, `Dadu`, `Papan`, `GameManager`.
 - **Inheritance**: `Petak` → `PetakTangga`, `PetakUlar`, `PetakFinish`; `Pemain` → `Bot`
   (semua memanggil `super().__init__()`).
-- **Polymorphism**: `GameManager.kocok_dadu()` cukup memanggil `petak.efek(pemain)`; tiap jenis
-  petak punya efek sendiri. `Papan.gambar()` memanggil `petak.gambar()` dan `petak.gambar_label()`.
+- **Polymorphism**: `GameManager.kocok_dadu()` cukup memanggil `petak.soal_tantangan()` dan `petak.efek(pemain)`;
+  tiap jenis petak punya perilaku sendiri (kepala ular memberi soal Sejarah, efek turunnya baru dijalankan bila salah). `Papan.gambar()` memanggil `petak.gambar()` dan `petak.gambar_label()`.
   `pemain.pilih_jawaban(soal)`: manusia mengembalikan `None` (menunggu klik), `Bot` memilih sendiri.
 
 ## Exception handling
@@ -240,12 +247,12 @@ saat bermain ditangkap di loop utama dan aplikasi kembali ke Menu Utama dengan p
 ## Pengujian
 
 `venv\Scripts\python alat\uji_logika.py` menguji otomatis kasus T2, T4-T12, T14 dari PRD, aturan kesulitan, soal tidak berulang,
-jumlah soal per kesulitan dan mapel, letak tangga, dan apakah semua soal muat di layar (65 pemeriksaan).
+jumlah soal per kesulitan dan mapel, letak tangga, soal ular di setiap kepala ular, dan apakah semua soal muat di layar (72 pemeriksaan).
 `alat\uji_massal.py 10000` memainkan 11.000 permainan penuh dan memeriksa setiap giliran dengan wasit independen
 (0 pelanggaran), `alat\uji_antarmuka.py` memeriksa 25 kasus input dan sentuh di PC maupun emulasi Android,
 lalu `alat\uji_simulasi.py 36` memainkan 36 permainan lewat tampilan game tanpa crash.
 `alat\ukur_kinerja.py` mengukur waktu gambar per frame, `alat\uji_memori.py` memastikan memori tidak terus naik,
-dan `alat\audit_soal.py` memeriksa 900 soal. Laporan v1.7: [docs/To Do/Bug report/uji-v1.7](docs/To%20Do/Bug%20report/uji-v1.7/README.md).
+dan `alat\audit_soal.py` memeriksa 900 soal. Laporan v1.8: [docs/To Do/Bug report/uji-v1.8](docs/To%20Do/Bug%20report/uji-v1.8/README.md).
 Hasil lengkap dan statistiknya ada di **[docs/HASIL_UJI.md](docs/HASIL_UJI.md)**. T1, T3, T13 diuji manual lewat aplikasi dan installer.
 
 ## Sumber aset
@@ -258,8 +265,8 @@ Semua file ada di halaman **[Releases](https://github.com/FazaRizkyA/ular-tangga
 
 | Perangkat | File | Cara pasang |
 | --- | --- | --- |
-| Windows 10/11 | `Setup_UlarTanggaKuis_v1.7.exe` | Jalankan, ikuti petunjuk. Tidak butuh internet atau hak admin. |
-| HP/tablet Android 7.0+ | `UlarTanggaKuis_v1.7.apk` | Lihat langkah di bawah. |
+| Windows 10/11 | `Setup_UlarTanggaKuis_v1.8.exe` | Jalankan, ikuti petunjuk. Tidak butuh internet atau hak admin. |
+| HP/tablet Android 7.0+ | `UlarTanggaKuis_v1.8.apk` | Lihat langkah di bawah. |
 
 **Memasang di HP Android:**
 

@@ -1,0 +1,9 @@
+﻿setelah  10 permainan: memori  250.8 MB, sprite di cache 29
+setelah  20 permainan: memori  251.6 MB, sprite di cache 29
+setelah  30 permainan: memori  255.7 MB, sprite di cache 29
+setelah  40 permainan: memori  255.2 MB, sprite di cache 29
+setelah  50 permainan: memori  221.9 MB, sprite di cache 29
+setelah  60 permainan: memori  226.6 MB, sprite di cache 29
+Kenaikan memori dari permainan ke-20 sampai akhir: -25.0 MB
+LULUS: memori stabil
+SELESAI 60 permainan tanpa crash

@@ -18,7 +18,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
 import pygame  # noqa: E402
 
-from config import KESULITAN, SKOR_BENAR, BONUS_TANGGA, JUMLAH_PETAK, KATEGORI  # noqa: E402
+from config import KESULITAN, SKOR_BENAR, BONUS_TANGGA, JUMLAH_PETAK, KATEGORI, KATEGORI_ULAR  # noqa: E402
 from pemain import Pemain, Bot  # noqa: E402
 from soal import BankSoal  # noqa: E402
 from dadu import Dadu  # noqa: E402
@@ -71,11 +71,12 @@ def salah_dari(gm):
 # ================================================================ bank soal
 bank = BankSoal()
 ok, pesan = bank.muat("soal.json")
-cek(f"soal.json dimuat ({pesan})", ok and bank.jumlah() == 900 and bank.jumlah_dilewati == 0)
+cek(f"soal.json dimuat ({pesan}): 600 soal giliran + 300 soal ular",
+    ok and pesan.startswith("900") and bank.jumlah() == 600 and bank.jumlah(KATEGORI_ULAR) == 300 and bank.jumlah_dilewati == 0)
 data = json.load(open("soal.json", encoding="utf-8"))
 for tingkat in KESULITAN:
-    cek(f"{tingkat}: Campuran 300 soal", bank.jumlah("Campuran", tingkat) == 300)
-    for kat in KATEGORI:
+    cek(f"{tingkat}: Campuran 200 soal (Matematika + Penjas, tanpa Sejarah)", bank.jumlah("Campuran", tingkat) == 200)
+    for kat in [*KATEGORI, KATEGORI_ULAR]:
         isi = [s for s in data if s["kategori"] == kat and s["tingkat"] == tingkat]
         kunci = Counter(s["kunci"] for s in isi)
         cek(f"{tingkat} {kat}: 100 soal, kunci A-D seimbang {dict(kunci)}",
@@ -152,12 +153,25 @@ s101 = b.ambil_acak("Matematika", "Sulit")
 cek("T12 soal ke-101 dipinjam dari mapel lain di tingkat yang sama",
     b.dipinjam and s101.kategori != "Matematika" and s101.tingkat == "Sulit")
 semua = {s.id for s in dilihat} | {s101.id}
-for _ in range(199):
+for _ in range(99):
     semua.add(b.ambil_acak("Matematika", "Sulit").id)
-cek("300 soal Sulit keluar semua tanpa satu pun berulang", len(semua) == 300)
-cek("soal tingkat lain belum tersentuh", b.sisa("Campuran", "Mudah") == 300 and b.sisa("Campuran", "Sedang") == 300)
+cek("200 soal giliran Sulit keluar semua tanpa berulang, tidak ada soal Sejarah",
+    len(semua) == 200 and b.sisa(KATEGORI_ULAR, "Sulit") == 100)
+cek("soal tingkat lain belum tersentuh", b.sisa("Campuran", "Mudah") == 200 and b.sisa("Campuran", "Sedang") == 200)
 b.ambil_acak("Matematika", "Sulit")
-cek("baru setelah 300 soal Sulit habis, soal Sulit diacak ulang", b.baru_diacak and b.sisa("Campuran", "Mudah") == 300)
+cek("baru setelah 200 soal giliran Sulit habis, soal diacak ulang", b.baru_diacak and b.sisa("Campuran", "Mudah") == 200)
+
+# v1.8: soal ular (Sejarah Indonesia) terpisah dari soal giliran
+b = BankSoal()
+b.muat("soal.json")
+campuran = [b.ambil_acak("Campuran", "Sedang") for _ in range(200)]
+cek("kategori Campuran tidak pernah memberi soal Sejarah", all(s.kategori in KATEGORI for s in campuran))
+ular = [b.ambil_acak(KATEGORI_ULAR, "Sedang") for _ in range(100)]
+cek("100 soal ular Sedang keluar tanpa berulang, semuanya Sejarah Indonesia Sedang",
+    len({s.id for s in ular}) == 100 and all(s.kategori == KATEGORI_ULAR and s.tingkat == "Sedang" for s in ular))
+s_ular = b.ambil_acak(KATEGORI_ULAR, "Sedang")
+cek("soal ular habis: tidak meminjam mapel lain, soal Sejarah diacak ulang",
+    s_ular.kategori == KATEGORI_ULAR and b.baru_diacak and not b.dipinjam)
 
 for tingkat in KESULITAN:
     gm, _, _ = buat_game(kesulitan=tingkat)
@@ -168,7 +182,7 @@ for tingkat in KESULITAN:
         gm.lanjut_setelah_hasil()
     cek(f"game {tingkat}: soal yang keluar bertingkat {tingkat}", tk == {tingkat})
 
-gm, _, bank_g = buat_game(kategori="Sejarah Indonesia")
+gm, _, bank_g = buat_game(kategori="Penjas Orkes")
 id_game1 = set()
 for _ in range(30):
     id_game1.add(gm.soal_aktif.id)
@@ -244,16 +258,31 @@ for nama, aturan in KESULITAN.items():
         dadu.atur = 1
         gm.kocok_dadu()
         semua_ok &= p.posisi == atas and p.skor == SKOR_BENAR + BONUS_TANGGA
+    ular_ok = True
     for kepala, ekor in aturan["ular"].items():
-        gm, dadu, _ = buat_game(kesulitan=nama)
-        p = gm.pemain_aktif
-        p.pindah_ke(kepala - 1)
-        jawab_benar(gm)
-        dadu.atur = 1
-        gm.kocok_dadu()
-        gm.selesai_animasi()
-        semua_ok &= p.posisi == ekor and "turun ular" in gm.log[0][1]
-    cek(f"T6 {nama}: semua tangga naik +{BONUS_TANGGA} dan semua ular turun", semua_ok)
+        for benar in (False, True):
+            gm, dadu, _ = buat_game(kesulitan=nama)
+            p = gm.pemain_aktif
+            p.pindah_ke(kepala - 1)
+            jawab_benar(gm)
+            dadu.atur = 1
+            gm.kocok_dadu()
+            ular_ok &= p.posisi == kepala and gm.state == BERGERAK  # belum turun
+            gm.selesai_animasi()
+            soal = gm.soal_aktif
+            ular_ok &= (gm.state == MENJAWAB and gm.soal_ular and gm.pemain_aktif is p and gm.petak_ular == (kepala, ekor)
+                        and soal.kategori == KATEGORI_ULAR and soal.tingkat == nama)
+            ular_ok &= gm.kocok_dadu() is None  # dadu terkunci selama soal ular
+            gm.jawab(soal.kunci if benar else salah_dari(gm))
+            ular_ok &= p.posisi == kepala and gm.state == HASIL_JAWABAN
+            gm.lanjut_setelah_hasil()
+            if benar:
+                ular_ok &= p.posisi == kepala and p.skor == 2 * SKOR_BENAR and "tetap di petak" in gm.log[0][1]
+            else:
+                ular_ok &= p.posisi == ekor and p.skor == SKOR_BENAR and "turun ular" in gm.log[0][1]
+            ular_ok &= gm.pemain_aktif is not p and gm.state == MENJAWAB and not gm.soal_ular
+    cek(f"T6 {nama}: semua tangga naik +{BONUS_TANGGA}", semua_ok)
+    cek(f"T6 {nama}: di kepala ular muncul soal Sejarah {nama}; benar tetap (+{SKOR_BENAR}), salah turun ke ekor", ular_ok)
 
 # ================================================================ T7 pantul, T8 finis, T9 main lagi
 gm, dadu, _ = buat_game(kesulitan="Sedang")
@@ -262,7 +291,13 @@ p.pindah_ke(60)
 jawab_benar(gm)
 dadu.atur = 5
 gm.kocok_dadu()
-cek("T7 60 + 5 memantul (61-64-63) lalu ular 63 ke 45", gm.info_gerak["jalur"] == [61, 62, 63, 64, 63] and p.posisi == 45)
+jalur_t7 = gm.info_gerak["jalur"]
+gm.selesai_animasi()
+cek("T7 60 + 5 memantul (61-64-63), berhenti di kepala ular 63 lalu muncul soal ular",
+    jalur_t7 == [61, 62, 63, 64, 63] and p.posisi == 63 and gm.soal_ular and gm.petak_ular == (63, 45))
+gm.kurangi_waktu(31)
+gm.lanjut_setelah_hasil()
+cek("soal ular kehabisan waktu dianggap salah: turun 63 ke 45", p.posisi == 45 and "kehabisan waktu di soal ular" in gm.log[0][1])
 
 gm, dadu, _ = buat_game()
 p = gm.pemain_aktif

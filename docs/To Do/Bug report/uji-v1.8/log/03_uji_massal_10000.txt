@@ -1,0 +1,30 @@
+﻿# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.8
+Dijalankan 02-12-2026 dengan `python alat/uji_massal.py 10000` (seed 2026, 318 detik).
+**11000 permainan penuh** dimainkan otomatis (1000 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 3 kategori soal (Matematika, Penjas Orkes, Campuran) x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 54 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
+Setiap giliran dicek oleh wasit independen: alur state, tingkat & mapel soal, soal tidak berulang, skor (+10 benar, +5 tangga), posisi akhir (dadu + pantulan + tangga), soal ular Sejarah di kepala ular (benar tetap, salah turun), urutan giliran, dadu terkunci sebelum jawaban benar, dan pemenang tepat di petak 64.
+## Hasil: LULUS, 0 pelanggaran
+## Statistik per kesulitan
+| | Mudah | Sedang | Sulit |
+| --- | --- | --- | --- |
+| Permainan selesai | 3674 | 3663 | 3663 |
+| Rata-rata putaran sampai ada pemenang | 25.4 | 25.5 | 29.5 |
+| Median putaran | 24 | 23 | 24 |
+| Rata-rata putaran, mode Pass & Play saja (peluang jawab sama, hanya papan yang beda) | 24.1 | 27.6 | 38.1 |
+| Putaran terpanjang | 92 | 92 | 199 |
+| Soal dijawab | 268444 | 268481 | 307568 |
+| Bot menjawab benar (target) | 45.1% (45%) | 65.1% (65%) | 85.1% (85%) |
+| Kena tangga per 100 langkah | 10.3 | 8.4 | 5.8 |
+| Berhenti di kepala ular per 100 langkah | 7.1 | 10.0 | 17.3 |
+| Soal ular dijawab benar (bertahan) | 45.1% | 51.3% | 58.7% |
+| Soal ular diacak ulang | 0 | 27 | 221 |
+| Langkah memantul di 64 | 11407 | 10791 | 9411 |
+| Soal dipinjam dari mapel lain | 74957 | 75825 | 89931 |
+| Bank soal tingkat itu diacak ulang | 1250 | 1250 | 1452 |
+| Mode vs Bot: dimenangi bot | 51.7% | 76.8% | 92.3% |
+Pemain manusia disimulasikan menjawab benar 55%, salah 35%, dan kehabisan waktu 10%.
+## Sebaran dadu (keadilan)
+| Angka | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Frekuensi | 16.64% | 16.62% | 16.77% | 16.55% | 16.74% | 16.69% |
+Total 484063 lemparan; peluang teoretis tiap angka 1/6 = 16,67%.
+SEMUA PERMAINAN LULUS

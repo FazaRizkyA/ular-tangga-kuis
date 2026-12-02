@@ -1,4 +1,4 @@
-﻿"""Alat pengembang: merender setiap layar dan state ke PNG untuk ditinjau.
+"""Alat pengembang: merender setiap layar dan state ke PNG untuk ditinjau.
 Jalankan dari folder source_code:  python alat/tangkap_layar.py <folder_keluaran>
 """
 import os
@@ -41,7 +41,7 @@ app.kolom_nama[2].teks = ""
 app.kolom_nama[3].teks = "andi"
 app._App__validasi_nama()
 app._App__fokus_kolom(app.kolom_nama[1])
-app.kategori = "Sejarah Indonesia"
+app.kategori = "Penjas Orkes"
 app.kesulitan = "Sulit"
 simpan(app, "03_setup_error")
 

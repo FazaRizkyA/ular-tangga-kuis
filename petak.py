@@ -5,7 +5,7 @@ import kanvas as gfx
 
 from config import (
     BONUS_TANGGA, KOLOM, KREM, KUNING_PUCAT, TINTA, TINTA_LEMBUT, HIJAU_CAT, ULAR_BADAN,
-    MERAH_CAT, KREM_GELAP,
+    MERAH_CAT, KREM_GELAP, KATEGORI_ULAR,
 )
 from tampilan import tulis, gelap, segitiga, campur
 
@@ -34,6 +34,11 @@ class Petak:
     def efek(self, pemain):
         """Efek saat diinjak. Petak biasa tidak punya efek, jadi kosong."""
         return ""
+
+    def soal_tantangan(self):
+        """Kategori soal yang harus dijawab saat berhenti di petak ini, atau None.
+        Petak biasa tidak punya tantangan."""
+        return None
 
     def _warna_dasar(self):
         baris = (self._nomor - 1) // KOLOM
@@ -116,8 +121,14 @@ class PetakUlar(Petak):
 
     def efek(self, pemain):
         # POLYMORPHISM: override efek() - turun ke ekor ular.
+        # v1.8: hanya dijalankan bila soal Sejarah di kepala ular dijawab salah.
         pemain.pindah_ke(self._tujuan)
         return f"turun ular {self._nomor} ke {self._tujuan}"
+
+    def soal_tantangan(self):
+        # POLYMORPHISM: override soal_tantangan() - kepala ular memberi soal
+        # Sejarah Indonesia; benar = bertahan, salah = turun.
+        return KATEGORI_ULAR
 
     def gambar(self, surface, huruf):
         # POLYMORPHISM: override gambar() - cat dasar diberi rona ungu.

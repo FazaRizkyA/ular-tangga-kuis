@@ -3,9 +3,11 @@
 <img width="1038" height="49" alt="Screenshot 2026-11-29 204021" src="https://github.com/user-attachments/assets/f53d7e64-3335-46b2-b683-19113b49ad21" />
 
 
-# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.7
+# Hasil Uji Simulasi Massal - Ular Tangga Kuis v1.8
 
-> **Terbaru (30 November 2026):** optimalisasi dan uji menyeluruh **versi 1.7**: 11.000 permainan (di bawah), fuzz UI di 6 ukuran layar, uji memori, dan pemeriksaan 900 soal. Ringkasan di [Optimalisasi & uji versi 1.7](#optimalisasi--uji-versi-17), laporan lengkap di [`docs/To Do/Bug report/uji-v1.7/`](To%20Do/Bug%20report/uji-v1.7/README.md).
+> **Terbaru (2 Desember 2026):** revisi aturan **versi 1.8**: soal Sejarah Indonesia muncul saat bidak berhenti di kepala ular (benar tetap, salah turun). Uji ulang 11.000 permainan (di bawah) dengan wasit aturan baru, fuzz logika 12.000 permainan, dan 72 uji logika. Ringkasan di [Revisi aturan ular versi 1.8](#revisi-aturan-ular-versi-18), laporan lengkap di [`docs/To Do/Bug report/uji-v1.8/`](To%20Do/Bug%20report/uji-v1.8/README.md).
+>
+> Sebelumnya (30 November 2026): optimalisasi dan uji menyeluruh **versi 1.7**: 11.000 permainan (di bawah), fuzz UI di 6 ukuran layar, uji memori, dan pemeriksaan 900 soal. Ringkasan di [Optimalisasi & uji versi 1.7](#optimalisasi--uji-versi-17), laporan lengkap di [`docs/To Do/Bug report/uji-v1.7/`](To%20Do/Bug%20report/uji-v1.7/README.md).
 >
 > Sebelumnya: uji ulang **versi 1.5**, 28.248 permainan + 400.000 frame UI. Ringkasannya di
 > [Uji ulang versi 1.5](#uji-ulang-versi-15) dan laporan lengkapnya di [`docs/To Do/Bug report/uji-v1.5/`](To%20Do/Bug%20report/uji-v1.5/README.md).
@@ -13,7 +15,7 @@
 > Sebelumnya: pencarian bug versi 1.4 (17.264 permainan + 400.000 frame UI) ada di
 > [Pengujian pencarian bug](#pengujian-pencarian-bug-pc--android) dan [`docs/To Do/Bug report/`](To%20Do/Bug%20report/README.md).
 
-## Rekap total pengujian (v1.4 – v1.7)
+## Rekap total pengujian (v1.4 – v1.8)
 
 | Versi | Permainan penuh | Frame uji antarmuka (ketukan/tombol acak) |
 | --- | ---: | ---: |
@@ -22,19 +24,19 @@
 | v1.5 · uji ulang tim ([laporan](To%20Do/Bug%20report/uji-v1.5/README.md)) | 28.248 | 400.000 |
 | v1.6 · 3.960 massal + 3.000 fuzz logika + 4 lewat sentuhan ([laporan](To%20Do/Bug%20report/uji-v1.6/README.md)) | 6.964 | 60.000 |
 | v1.7 · 11.000 massal + 12.000 fuzz logika + 48 lewat tampilan + 120 uji memori + 16 lewat sentuhan ([laporan](To%20Do/Bug%20report/uji-v1.7/README.md)) | 23.184 | 240.000 |
-| **Total** | **79.656** | **1.100.000** |
+| v1.8 · aturan soal ular: 11.000 massal + 12.000 fuzz logika + 48 lewat tampilan + 60 uji memori + 24 lewat sentuhan ([laporan](To%20Do/Bug%20report/uji-v1.8/README.md)) | 23.132 | 60.000 |
+| **Total** | **102.788** | **1.160.000** |
 
-Hasil keseluruhan: **0 crash, 0 kesalahan aturan permainan**. Uji massal v1.7 saja menjawab 1.235.391 soal dan melempar
-dadu 726.754 kali. Bug yang ditemukan di sepanjang pengujian (BUG-1 sampai BUG-9, AND-1 sampai AND-4b) sudah diperbaiki;
+Hasil keseluruhan: **0 crash, 0 kesalahan aturan permainan**. Uji massal v1.8 saja melempar dadu 484.063 kali. Bug yang ditemukan di sepanjang pengujian (BUG-1 sampai BUG-9, AND-1 sampai AND-4b) sudah diperbaiki;
 yang masih terbuka hanya uji di HP sungguhan (AND-4, KIN-1) dan SOAL-1 (opsional).
 ## Uji massal terbaru
 
 <!-- uji_massal:mulai -->
-Dijalankan 30-11-2026 dengan `python alat/uji_massal.py 10000` (seed 2026, 455 detik).
+Dijalankan 02-12-2026 dengan `python alat/uji_massal.py 10000` (seed 2026, 318 detik).
 
-**11000 permainan penuh** dimainkan otomatis (1000 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 4 kategori soal x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 72 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
+**11000 permainan penuh** dimainkan otomatis (1000 di antaranya lewat tombol Main Lagi), mencakup semua kombinasi 3 kesulitan x 3 kategori soal (Matematika, Penjas Orkes, Campuran) x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. Bank soal yang sama dipakai untuk 54 permainan berturut-turut, sehingga soal benar-benar habis, dipinjam dari mapel lain, lalu diacak ulang.
 
-Setiap giliran dicek oleh wasit independen: alur state, tingkat & mapel soal, soal tidak berulang, skor (+10 benar, +5 tangga), posisi akhir (dadu + pantulan + tangga/ular), urutan giliran, dadu terkunci sebelum jawaban benar, dan pemenang tepat di petak 64.
+Setiap giliran dicek oleh wasit independen: alur state, tingkat & mapel soal, soal tidak berulang, skor (+10 benar, +5 tangga), posisi akhir (dadu + pantulan + tangga), soal ular Sejarah di kepala ular (benar tetap, salah turun), urutan giliran, dadu terkunci sebelum jawaban benar, dan pemenang tepat di petak 64.
 
 ## Hasil: LULUS, 0 pelanggaran
 
@@ -42,19 +44,21 @@ Setiap giliran dicek oleh wasit independen: alur state, tingkat & mapel soal, so
 
 | | Mudah | Sedang | Sulit |
 | --- | --- | --- | --- |
-| Permainan selesai | 3669 | 3670 | 3661 |
-| Rata-rata putaran sampai ada pemenang | 28.2 | 32.1 | 58.6 |
-| Median putaran | 26 | 28 | 45 |
-| Rata-rata putaran, mode Pass & Play saja (peluang jawab sama, hanya papan yang beda) | 26.7 | 33.7 | 67.2 |
-| Putaran terpanjang | 112 | 250 | 484 |
-| Soal dijawab | 296295 | 336303 | 602793 |
-| Bot menjawab benar (target) | 45.2% (45%) | 65.1% (65%) | 85.0% (85%) |
-| Kena tangga per 100 langkah | 10.5 | 8.4 | 4.5 |
-| Kena ular per 100 langkah | 7.2 | 10.5 | 16.0 |
-| Langkah memantul di 64 | 10699 | 9427 | 4965 |
-| Soal dipinjam dari mapel lain | 130719 | 149972 | 284340 |
-| Bank soal tingkat itu diacak ulang | 922 | 1049 | 1935 |
-| Mode vs Bot: dimenangi bot | 53.0% | 71.0% | 75.9% |
+| Permainan selesai | 3674 | 3663 | 3663 |
+| Rata-rata putaran sampai ada pemenang | 25.4 | 25.5 | 29.5 |
+| Median putaran | 24 | 23 | 24 |
+| Rata-rata putaran, mode Pass & Play saja (peluang jawab sama, hanya papan yang beda) | 24.1 | 27.6 | 38.1 |
+| Putaran terpanjang | 92 | 92 | 199 |
+| Soal dijawab | 268444 | 268481 | 307568 |
+| Bot menjawab benar (target) | 45.1% (45%) | 65.1% (65%) | 85.1% (85%) |
+| Kena tangga per 100 langkah | 10.3 | 8.4 | 5.8 |
+| Berhenti di kepala ular per 100 langkah | 7.1 | 10.0 | 17.3 |
+| Soal ular dijawab benar (bertahan) | 45.1% | 51.3% | 58.7% |
+| Soal ular diacak ulang | 0 | 27 | 221 |
+| Langkah memantul di 64 | 11407 | 10791 | 9411 |
+| Soal dipinjam dari mapel lain | 74957 | 75825 | 89931 |
+| Bank soal tingkat itu diacak ulang | 1250 | 1250 | 1452 |
+| Mode vs Bot: dimenangi bot | 51.7% | 76.8% | 92.3% |
 
 Pemain manusia disimulasikan menjawab benar 55%, salah 35%, dan kehabisan waktu 10%.
 
@@ -62,9 +66,9 @@ Pemain manusia disimulasikan menjawab benar 55%, salah 35%, dan kehabisan waktu 
 
 | Angka | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Frekuensi | 16.62% | 16.63% | 16.72% | 16.71% | 16.73% | 16.60% |
+| Frekuensi | 16.64% | 16.62% | 16.77% | 16.55% | 16.74% | 16.69% |
 
-Total 726754 lemparan; peluang teoretis tiap angka 1/6 = 16,67%.
+Total 484063 lemparan; peluang teoretis tiap angka 1/6 = 16,67%.
 <!-- uji_massal:selesai -->
 
 ## Uji lewat tampilan game (App + render)
@@ -225,3 +229,25 @@ Semua **900 soal** diperiksa: penulisan bersih, tidak ada soal kembar, kunci A�
 dan Sejarah dibaca satu per satu tanpa kunci yang salah, kunci Matematika tetap 300/300 (soal tidak berubah sejak v1.4).
 Catatan opsional SOAL-1 (kunci sering pilihan terpanjang di Penjas & Sejarah) masih terbuka.
 Detail: [`docs/To Do/Bug report/uji-v1.7/README.md`](To%20Do/Bug%20report/uji-v1.7/README.md).
+
+## Revisi aturan ular versi 1.8
+
+Versi 1.8 (2 Desember 2026) mengubah aturan ular. Sejarah Indonesia tidak lagi menjadi pilihan kategori; pilihannya kini
+Matematika, Penjas Orkes, dan Campuran (Matematika + Penjas). Saat bidak **berhenti di kepala ular**, pemain yang sama
+menjawab satu soal Sejarah Indonesia sesuai tingkat papan. **Benar:** +10 poin dan tetap di kepala ular. **Salah / waktu
+habis:** turun ke ekor ular. Soal ular muncul satu kali setiap mendarat. Di kode, aturan ini memakai polymorphism baru
+`petak.soal_tantangan()` (`Petak` → `None`, `PetakUlar` → `"Sejarah Indonesia"`).
+
+| Uji | Hasil |
+| --- | --- |
+| `alat/uji_logika.py` (72 pemeriksaan, termasuk setiap kepala ular di 3 kesulitan × benar/salah/waktu habis) | 72/72 |
+| `alat/uji_antarmuka.py` di PC, 2400×1080, 800×480, 1600×720 | 25/25 di keempat layar |
+| `alat/uji_massal.py 10000` (wasit aturan soal ular) | 11.000 permainan, 0 pelanggaran |
+| Fuzz logika v1.8, seed 11–14 | 4 × 3.000 permainan, 0 pelanggaran |
+| Fuzz UI di PC, 2400×1080, 800×480 | 3 × 20.000 frame, tanpa crash |
+| Kasus tepi tim, main lewat sentuhan, uji simulasi, uji memori | 23/23, semua ronde selesai, 48 permainan, stabil |
+
+Ditemukan dan diperbaiki **UI-1** (baris status kartu soal ular terpotong). Dua skrip tim (`main_sentuh`, `fuzz_logika`)
+disesuaikan dengan aturan baru (ALAT-4, ALAT-5). Karena pemain bisa bertahan di kepala ular, permainan lebih cepat:
+Pass & Play tingkat Sulit rata-rata 38 putaran (v1.7: 67). Soal ular dijawab benar 45% (Mudah), 51% (Sedang), 59% (Sulit).
+Detail: [`docs/To Do/Bug report/uji-v1.8/README.md`](To%20Do/Bug%20report/uji-v1.8/README.md).

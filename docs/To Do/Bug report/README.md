@@ -76,6 +76,16 @@ Optimalisasi & uji menyeluruh v1.7 ([detail](uji-v1.7/README.md)):
 > antarmuka di 4 layar, fuzz UI 6 ukuran layar, uji memori 60 permainan). Semua 900 soal diperiksa: tidak ada kunci
 > yang salah. Masih terbuka: AND-4 dan KIN-1 (coba di HP sungguhan) serta SOAL-1 (opsional).
 
+Revisi aturan ular v1.8 ([detail](uji-v1.8/README.md)):
+
+- [x] **UI-1** Baris status kartu soal ular terlalu panjang dan terpotong · *diperbaiki v1.8: "SOAL ULAR · Sejarah Indonesia · salah = turun ke 16"*
+- [x] **ALAT-4** `main_sentuh_v15.py` melapor "ketuk KOCOK tidak bereaksi" setelah soal ular benar · *bukan bug (soal ular benar memang tidak membuka dadu); skrip diperbarui: [`uji-v1.8/skrip/main_sentuh_v18.py`](uji-v1.8/skrip/main_sentuh_v18.py)*
+- [x] **ALAT-5** `fuzz_logika.py` memakai wasit aturan lama (ular langsung turun) · *skrip diperbarui: [`uji-v1.8/skrip/fuzz_logika_v18.py`](uji-v1.8/skrip/fuzz_logika_v18.py)*
+
+> **Status 2 Desember 2026 (v1.8):** semua uji lulus dengan aturan soal ular (72/72 uji logika, 11.000 permainan,
+> 12.000 permainan fuzz logika, 25/25 uji antarmuka di 4 layar). Masih terbuka: AND-4 dan KIN-1 (coba di HP
+> sungguhan) serta SOAL-1 (opsional).
+
 ---
 
 ## Status perbaikan v1.5

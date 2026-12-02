@@ -1,0 +1,2 @@
+﻿3000 permainan fuzz (urutan aksi acak).
+Tidak ada pelanggaran.

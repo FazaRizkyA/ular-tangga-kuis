@@ -555,11 +555,11 @@ class App:
         papan_cat(c, papan, KREM, radius=16)
         tulis(c, "CARA BERMAIN", self.huruf.judul, TINTA, (papan.x + 48, papan.y + 30))
         aturan = [
-            f"Setiap giliran dimulai dengan satu soal pilihan ganda. Waktu menjawab {WAKTU_SOAL} detik.",
-            f"Jawaban benar: +{SKOR_BENAR} poin dan tombol Kocok Dadu terbuka.",
-            "Jawaban salah atau waktu habis: kunci ditampilkan, giliran pindah.",
+            f"Setiap giliran dimulai dengan satu soal Matematika atau Penjas Orkes. Waktu menjawab {WAKTU_SOAL} detik.",
+            f"Jawaban benar: +{SKOR_BENAR} poin dan tombol Kocok Dadu terbuka. Salah atau waktu habis: giliran pindah.",
             f"Bidak maju sesuai angka dadu. Harus pas di petak {JUMLAH_PETAK}; kelebihan langkah memantul mundur.",
-            f"Berhenti di kaki tangga: naik dan +{BONUS_TANGGA} poin. Berhenti di kepala ular: turun ke ekornya.",
+            f"Berhenti di kaki tangga: naik dan +{BONUS_TANGGA} poin.",
+            f"Berhenti di kepala ular: jawab soal Sejarah Indonesia. Benar: +{SKOR_BENAR} poin dan tetap di tempat. Salah: turun ke ekor ular.",
             f"Pemain pertama yang mendarat tepat di petak {JUMLAH_PETAK} menang. Pilih kesulitan Mudah, Sedang, atau Sulit: makin sulit, makin banyak ular dan bot makin pintar.",
         ]
         y = papan.y + 104
@@ -586,7 +586,7 @@ class App:
         yy = papan.y + 250
         gambar_ular(c, (kanan + 16, yy + 10), (kanan + 18, yy + 92), tebal=9)
         tulis(c, "Ular", self.huruf.teks_tebal, TINTA, (kanan + 50, yy + 26))
-        tulis(c, "Turun ke ekornya", self.huruf.kecil, TINTA_LEMBUT, (kanan + 50, yy + 52))
+        tulis(c, "Soal Sejarah: salah = turun", self.huruf.kecil, TINTA_LEMBUT, (kanan + 50, yy + 52))
         # bidak
         yy = papan.y + 380
         for i, (_, warna) in enumerate(WARNA_PEMAIN):
@@ -856,7 +856,7 @@ class App:
         gm = self.gm
         if not gm or gm.pemain_aktif.is_bot() or self.anim is not None:
             return False
-        return gm.state == MENUNGGU_DADU or (gm.state == HASIL_JAWABAN and gm.benar_terakhir)
+        return gm.state == MENUNGGU_DADU or (gm.state == HASIL_JAWABAN and gm.benar_terakhir and not gm.soal_ular)
 
     def __coba_kocok(self):
         if not self.__bisa_kocok():
@@ -928,9 +928,15 @@ class App:
                     self.__jawab(pemain.pilih_jawaban(gm.soal_aktif))  # POLYMORPHISM
         elif gm.state == HASIL_JAWABAN:
             self.t_hasil += dt
-            if self.t_hasil >= JEDA_HASIL:
-                gm.lanjut_setelah_hasil()
-                self.t_bot = 0.0
+            if self.t_hasil >= JEDA_HASIL and self.anim is None:
+                if gm.soal_ular and not gm.benar_terakhir:
+                    # soal ular salah: bidak meluncur turun dulu, baru giliran pindah
+                    self.anim = {"fase": "efek", "t": 0.0, "info": gm.info_gerak,
+                                 "indeks": gm.pemain.index(pemain), "langkah": 0, "ular": True}
+                    self.suara.main("turun")
+                else:
+                    gm.lanjut_setelah_hasil()
+                    self.t_bot = 0.0
         elif gm.state == MENUNGGU_DADU and pemain.is_bot() and self.anim is None:
             self.t_bot += dt
             if self.t_bot >= 0.9:
@@ -982,7 +988,11 @@ class App:
                 else:
                     self.__akhiri_animasi()
         elif a["fase"] == "efek":
-            if a["t"] >= 0.8:
+            if a["t"] >= 0.8 and a.get("ular"):
+                self.anim = None
+                self.gm.lanjut_setelah_hasil()  # bidak dipindah ke ekor, giliran pindah
+                self.t_bot = 0.0
+            elif a["t"] >= 0.8:
                 if info["efek_ke"] > info["efek_dari"]:
                     self.__popup(self.gm.pemain[a["indeks"]], f"+{BONUS_TANGGA}")
                 self.__akhiri_animasi()
@@ -991,6 +1001,8 @@ class App:
         self.anim = None
         self.gm.selesai_animasi()
         self.t_bot = 0.0
+        if self.gm.soal_ular and self.gm.state == MENJAWAB:
+            self.suara.main("salah")  # tanda bahaya: berhenti di kepala ular
         if self.gm.state == SELESAI:
             self.suara.main("menang")
             self.t_selesai = 0.0
@@ -1014,7 +1026,7 @@ class App:
             a = self.anim
             info = a["info"]
             jalur = info["jalur"]
-            mulai = jalur[0] - 1
+            mulai = jalur[0] - 1 if jalur else info["efek_dari"]
             if a["fase"] == "dadu":
                 posisi[a["indeks"]] = self.papan.posisi_bidak(mulai, 0, 1)
                 angkat[a["indeks"]] = 0
@@ -1030,7 +1042,7 @@ class App:
                 angkat[a["indeks"]] = math.sin(math.pi * f) * 22
             else:
                 f = ease_out(a["t"] / 0.8)
-                p0 = self.papan.posisi_bidak(jalur[-1], 0, 1)
+                p0 = self.papan.posisi_bidak(info["efek_dari"], 0, 1)
                 p1 = self.papan.posisi_bidak(info["efek_ke"], 0, 1)
                 posisi[a["indeks"]] = (p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f)
                 angkat[a["indeks"]] = math.sin(math.pi * f) * 30
@@ -1175,7 +1187,8 @@ class App:
         # kartu soal (kertas krem, kepala kuning, tulisan DETIK) sudah ada di latar
         kepala = pygame.Rect(R_SOAL.x, R_SOAL.y, R_SOAL.w, 44)
         gambar_bidak(c, (kepala.x + 26, kepala.centery), pemain.warna, pemain.nomor, self.huruf.angka_kecil, r=14)
-        tulis(c, f"GILIRAN {pemain.nama.upper()}", self.huruf.label, TINTA, (kepala.x + 50, kepala.centery + 1), "midleft")
+        judul = f"AWAS ULAR! {pemain.nama.upper()}" if gm.soal_ular else f"GILIRAN {pemain.nama.upper()}"
+        tulis(c, judul, self.huruf.label, MERAH_CAT if gm.soal_ular else TINTA, (kepala.x + 50, kepala.centery + 1), "midleft")
 
         # timer
         sisa = gm.sisa_waktu if gm.state == MENJAWAB else (0 if gm.jawaban_terakhir is None and gm.state == HASIL_JAWABAN else gm.sisa_waktu)
@@ -1196,10 +1209,26 @@ class App:
         x0 = R_SOAL.x + 18 + geser
         # baris status: kategori, atau hasil jawaban
         if gm.state in (MENJAWAB,):
-            status = soal.kategori + (f" · {soal.materi}" if soal.materi else "")
+            if gm.soal_ular:
+                kepala_ular, ekor_ular = gm.petak_ular
+                status = f"SOAL ULAR · {soal.kategori} · salah = turun ke {ekor_ular}"
+                warna_status = MERAH_CAT
+            else:
+                status = soal.kategori + (f" · {soal.materi}" if soal.materi else "")
+                warna_status = TINTA_LEMBUT
             if pemain.is_bot():
                 status += f"  ·  {pemain.nama} sedang berpikir..."
-            tulis(c, status, self.huruf.kecil_tebal, TINTA_LEMBUT, (x0, R_SOAL.y + 54))
+            status = potong_teks(status, self.huruf.kecil_tebal, R_SOAL.w - 36)
+            tulis(c, status, self.huruf.kecil_tebal, warna_status, (x0, R_SOAL.y + 54))
+        elif gm.state == HASIL_JAWABAN and gm.soal_ular:
+            kepala_ular, ekor_ular = gm.petak_ular
+            if gm.benar_terakhir:
+                teks, warna = f"BENAR!  +{SKOR_BENAR} poin. Tetap di petak {kepala_ular}.", HIJAU_TUA
+            elif gm.jawaban_terakhir is None:
+                teks, warna = f"WAKTU HABIS. Kunci: {soal.kunci}. Turun ke petak {ekor_ular}.", MERAH_CAT
+            else:
+                teks, warna = f"SALAH. Kunci: {soal.kunci}. Turun ke petak {ekor_ular}.", MERAH_CAT
+            tulis(c, teks, self.huruf.kecil_tebal, warna, (x0, R_SOAL.y + 54))
         elif gm.state == HASIL_JAWABAN or (gm.benar_terakhir and gm.state in (MENUNGGU_DADU, BERGERAK)):
             if gm.benar_terakhir:
                 teks, warna = f"BENAR!  +{SKOR_BENAR} poin. Silakan kocok dadu.", HIJAU_TUA
@@ -1245,8 +1274,14 @@ class App:
         self.t_kocok.aktif = bisa
         if bisa:
             label = "KOCOK DADU"
+        elif self.anim and self.anim.get("ular"):
+            label = "TURUN KE EKOR ULAR..."
         elif self.anim:
             label = "BIDAK BERJALAN..."
+        elif gm.soal_ular and gm.state == MENJAWAB:
+            label = "JAWAB SOAL ULAR"
+        elif gm.soal_ular and gm.state == HASIL_JAWABAN:
+            label = "GILIRAN PINDAH..."
         elif gm.state == MENUNGGU_DADU or (gm.state == HASIL_JAWABAN and gm.benar_terakhir):
             label = f"{pemain.nama.upper()} MENGOCOK..."
         elif gm.state == HASIL_JAWABAN:

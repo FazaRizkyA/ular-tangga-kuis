@@ -39,6 +39,9 @@ class GameManager:
         self.__benar_terakhir = False
         self.__catatan = ""
         self.__info_gerak = None
+        # v1.8: petak kepala ular tempat bidak berhenti; selama tidak None, soal yang
+        # tampil adalah soal ular (Sejarah Indonesia), bukan soal giliran
+        self.__petak_tantangan = None
 
     # ------------------------------------------------------------ getter
     @property
@@ -87,10 +90,31 @@ class GameManager:
         """Data animasi gerak terakhir: jalur, efek, dan nilai dadu."""
         return self.__info_gerak
 
+    @property
+    def soal_ular(self):
+        """True bila soal yang sedang berjalan adalah soal ular (di kepala ular)."""
+        return self.__petak_tantangan is not None
+
+    @property
+    def petak_ular(self):
+        """(kepala, ekor) ular yang sedang ditantang, atau None."""
+        if self.__petak_tantangan is None:
+            return None
+        return self.__petak_tantangan.nomor, self.__petak_tantangan.tujuan
+
     # ------------------------------------------------------------ alur
     def __catat(self, teks):
         self.__nomor_log += 1
         self.__log.append((self.__nomor_log, teks))
+
+    def __ambil_soal(self, kategori, jenis="soal"):
+        """Mengambil soal sesuai tingkat papan dan mencatat bila bank habis."""
+        soal = self.__bank.ambil_acak(kategori, self.__papan.kesulitan)
+        if self.__bank.baru_diacak:
+            self.__catat(f"Semua {jenis} {self.__papan.kesulitan} sudah keluar, {jenis} diacak ulang.")
+        elif self.__bank.dipinjam:
+            self.__catat(f"Soal {kategori} habis, soal diambil dari kategori lain.")
+        return soal
 
     def mulai_permainan(self, daftar_pemain):
         self.__pemain = list(daftar_pemain)
@@ -104,11 +128,8 @@ class GameManager:
     def mulai_giliran(self):
         """Mengambil soal baru untuk pemain aktif."""
         # soal diambil sesuai tingkat kesulitan papan (Mudah/Sedang/Sulit)
-        self.__soal_aktif = self.__bank.ambil_acak(self.__kategori, self.__papan.kesulitan)
-        if self.__bank.baru_diacak:
-            self.__catat(f"Semua soal {self.__papan.kesulitan} sudah keluar, bank soal diacak ulang.")
-        elif self.__bank.dipinjam:
-            self.__catat(f"Soal {self.__kategori} habis, soal diambil dari kategori lain.")
+        self.__petak_tantangan = None
+        self.__soal_aktif = self.__ambil_soal(self.__kategori)
         self.__sisa_waktu = WAKTU_SOAL
         self.__jawaban_terakhir = None
         self.__benar_terakhir = False
@@ -133,7 +154,9 @@ class GameManager:
         benar = huruf is not None and soal.cek_jawaban(huruf)
         self.__jawaban_terakhir = huruf
         self.__benar_terakhir = benar
-        if benar:
+        if self.__petak_tantangan is not None:
+            self.__jawab_soal_ular(pemain, soal, huruf, benar)
+        elif benar:
             pemain.tambah_skor(SKOR_BENAR)
             self.__catatan = f"{pemain.nama} benar (+{SKOR_BENAR})"
         elif huruf is None:
@@ -143,8 +166,28 @@ class GameManager:
         self.__state = HASIL_JAWABAN
         return benar
 
+    def __jawab_soal_ular(self, pemain, soal, huruf, benar):
+        """Soal ular: benar = bertahan di kepala ular (+skor), salah = akan turun."""
+        kepala, ekor = self.petak_ular
+        if benar:
+            pemain.tambah_skor(SKOR_BENAR)
+            self.__catat(f"{pemain.nama} menjawab soal ular dengan benar (+{SKOR_BENAR}), tetap di petak {kepala}")
+        else:
+            sebab = "kehabisan waktu" if huruf is None else "salah"
+            self.__catat(f"{pemain.nama} {sebab} di soal ular (kunci {soal.kunci}), turun ular {kepala} ke {ekor}")
+        # data untuk animasi turun di tampilan (bidak baru dipindah di lanjut_setelah_hasil)
+        self.__info_gerak = {"dadu": None, "jalur": [], "efek_dari": kepala, "efek_ke": None if benar else ekor}
+
     def lanjut_setelah_hasil(self):
         if self.__state != HASIL_JAWABAN:
+            return
+        if self.__petak_tantangan is not None:
+            # soal ular selesai: salah = turun ke ekor (POLYMORPHISM: efek petak ular),
+            # benar = tetap di kepala ular; setelah itu giliran pindah
+            if not self.__benar_terakhir:
+                self.__petak_tantangan.efek(self.pemain_aktif)
+            self.__petak_tantangan = None
+            self.giliran_berikut()
             return
         if self.__benar_terakhir:
             self.__state = MENUNGGU_DADU
@@ -165,9 +208,14 @@ class GameManager:
 
         posisi_sebelum = pemain.posisi
         petak = self.__papan.get_petak(pemain.posisi)
-        pesan = petak.efek(pemain)  # POLYMORPHISM: efek tergantung jenis petak
-        if pesan:
-            catatan += f", {pesan}"
+        if petak.soal_tantangan():  # POLYMORPHISM: hanya kepala ular yang punya tantangan
+            # v1.8: belum turun; soal ular ditanyakan setelah animasi bidak selesai
+            self.__petak_tantangan = petak
+            catatan += f", berhenti di kepala ular {petak.nomor}"
+        else:
+            pesan = petak.efek(pemain)  # POLYMORPHISM: efek tergantung jenis petak
+            if pesan:
+                catatan += f", {pesan}"
         self.__catatan = catatan
         self.__info_gerak = {
             "dadu": nilai,
@@ -202,8 +250,26 @@ class GameManager:
             self.__pemenang = pemain
             self.__catat(f"{pemain.nama} MENANG!")
             self.__state = SELESAI
+        elif self.__petak_tantangan is not None:
+            self.__mulai_soal_ular()
         else:
             self.giliran_berikut()
+
+    def __mulai_soal_ular(self):
+        """Bidak berhenti di kepala ular: pemain yang sama menjawab soal ular."""
+        soal = self.__ambil_soal(self.__petak_tantangan.soal_tantangan(), "soal ular")
+        if soal is None:
+            # bank tidak punya soal ular: berlaku aturan lama (langsung turun)
+            self.__catat(f"{self.pemain_aktif.nama} {self.__petak_tantangan.efek(self.pemain_aktif)}")
+            self.__petak_tantangan = None
+            self.giliran_berikut()
+            return
+        self.__soal_aktif = soal
+        self.__sisa_waktu = WAKTU_SOAL
+        self.__jawaban_terakhir = None
+        self.__benar_terakhir = False
+        self.__info_gerak = None
+        self.__state = MENJAWAB
 
     def giliran_berikut(self):
         self.__state = GANTI_GILIRAN

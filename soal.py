@@ -2,7 +2,7 @@
 import json
 import random
 
-from config import resource_path, KATEGORI_CAMPURAN, HURUF_JAWABAN, KESULITAN
+from config import resource_path, KATEGORI, KATEGORI_CAMPURAN, KATEGORI_ULAR, HURUF_JAWABAN, KESULITAN
 
 
 class Soal:
@@ -61,8 +61,9 @@ class BankSoal:
     """Memuat soal dari file lokal dan membagikannya tanpa pengulangan.
 
     Tiap soal punya tingkat (Mudah/Sedang/Sulit). Game hanya mengambil soal
-    yang tingkatnya sama dengan kesulitan papan: 100 soal per mapel, jadi
-    300 soal bila kategori Campuran.
+    yang tingkatnya sama dengan kesulitan papan: 100 soal per mapel.
+    v1.8: "Campuran" = Matematika + Penjas Orkes (200 soal per tingkat);
+    Sejarah Indonesia (100 per tingkat) disimpan terpisah untuk soal ular.
     """
 
     KOLOM_WAJIB = ("id", "kategori", "pertanyaan", "pilihan", "kunci")
@@ -129,8 +130,10 @@ class BankSoal:
         return s["kunci"] in HURUF_JAWABAN and bool(str(s["pertanyaan"]).strip())
 
     def __kumpulan(self, kategori, tingkat=None):
-        return [s for s in self.__daftar
-                if (kategori == KATEGORI_CAMPURAN or s.kategori == kategori) and s.cocok_tingkat(tingkat)]
+        if kategori == KATEGORI_CAMPURAN:
+            # Campuran hanya mapel soal giliran; soal ular (Sejarah) tidak ikut
+            return [s for s in self.__daftar if s.kategori in KATEGORI and s.cocok_tingkat(tingkat)]
+        return [s for s in self.__daftar if s.kategori == kategori and s.cocok_tingkat(tingkat)]
 
     def jumlah(self, kategori=KATEGORI_CAMPURAN, tingkat=None):
         return len(self.__kumpulan(kategori, tingkat))
@@ -143,17 +146,20 @@ class BankSoal:
         diambil dari kategori lain pada tingkat yang sama (dipinjam = True).
         Hanya jika seluruh soal tingkat itu sudah keluar, soal tingkat itu
         di-reset (baru_diacak = True).
+        Soal ular (Sejarah Indonesia) tidak meminjam mapel lain: bila habis,
+        soal Sejarah tingkat itu langsung diacak ulang.
         """
         self.__baru_diacak = False
         self.__dipinjam = False
         if not self.__kumpulan(kategori, tingkat):
             return None
+        kelompok = KATEGORI_ULAR if kategori == KATEGORI_ULAR else KATEGORI_CAMPURAN
         sisa = [s for s in self.__kumpulan(kategori, tingkat) if s.id not in self.__terpakai]
-        if not sisa:
+        if not sisa and kelompok == KATEGORI_CAMPURAN:
             sisa = [s for s in self.__kumpulan(KATEGORI_CAMPURAN, tingkat) if s.id not in self.__terpakai]
             self.__dipinjam = bool(sisa)
         if not sisa:
-            self.__terpakai -= {s.id for s in self.__kumpulan(KATEGORI_CAMPURAN, tingkat)}
+            self.__terpakai -= {s.id for s in self.__kumpulan(kelompok, tingkat)}
             sisa = self.__kumpulan(kategori, tingkat)
             self.__baru_diacak = True
         soal = random.choice(sisa)

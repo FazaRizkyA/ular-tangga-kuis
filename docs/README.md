@@ -1,13 +1,13 @@
 # Dokumentasi Ular Tangga Kuis
 
-Versi game terbaru: **1.7** · [Unduh di Releases](https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest)
+Versi game terbaru: **1.8** · [Unduh di Releases](https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest)
 
 | Ingin melihat... | Buka |
 | --- | --- |
-| Video demo v1.7 (72 detik, dengan suara) | [`video/demo_v1.7.mp4`](video/demo_v1.7.mp4) |
-| Ringkasan semua hasil pengujian (total 79.656 permainan + 1,1 juta frame) | [`HASIL_UJI.md`](HASIL_UJI.md#rekap-total-pengujian-v14--v17) |
+| Video demo v1.7 (72 detik, dengan suara; masih aturan ular lama) | [`video/demo_v1.7.mp4`](video/demo_v1.7.mp4) |
+| Ringkasan semua hasil pengujian (total 102.788 permainan + 1,16 juta frame) | [`HASIL_UJI.md`](HASIL_UJI.md#rekap-total-pengujian-v14--v18) |
 | Daftar bug & status perbaikan | [`To Do/Bug report/`](To%20Do/Bug%20report/README.md) |
-| Laporan terbaru: optimalisasi & uji menyeluruh v1.7 | [`To Do/Bug report/uji-v1.7/`](To%20Do/Bug%20report/uji-v1.7/README.md) |
+| Laporan terbaru: revisi aturan soal ular & uji ulang v1.8 | [`To Do/Bug report/uji-v1.8/`](To%20Do/Bug%20report/uji-v1.8/README.md) |
 | Daftar revisi PPT presentasi (+ PDF) | [`To Do/Revisi PPT/`](To%20Do/Revisi%20PPT/README.md) |
 | Panduan belajar per job desk (PDF, 30 halaman) | [`Panduan/Panduan_Job_Desk_UlarTanggaKuis_v1.7.pdf`](Panduan/Panduan_Job_Desk_UlarTanggaKuis_v1.7.pdf) |
 | Tangkapan layar game (untuk PPT / laporan) | [`gambar/`](gambar/) |
@@ -17,7 +17,7 @@ Versi game terbaru: **1.7** · [Unduh di Releases](https://github.com/FazaRizkyA
 ```text
 docs/
 ├── HASIL_UJI.md                 # ringkasan hasil uji semua versi (11.000 permainan simulasi, dll.)
-├── gambar/                      # tangkapan layar game v1.7, 1280×720
+├── gambar/                      # tangkapan layar game v1.8, 1280×720
 ├── video/
 │   ├── demo_v1.7.mp4            # video demo 1920×1080
 │   └── pratinjau_demo.webp      # cuplikan animasi untuk README
@@ -27,6 +27,7 @@ docs/
     │   ├── uji-v1.5/            # uji ulang tim (v1.5)
     │   ├── uji-v1.6/            # perbaikan & uji ulang v1.6
     │   ├── uji-v1.7/            # optimalisasi Android, BUG-8, BUG-9, pemeriksaan 900 soal
+    │   ├── uji-v1.8/            # revisi aturan soal ular (Sejarah di kepala ular)
     │   └── log/ · skrip/ · gambar/   # bukti dan skrip uji tim (v1.4)
     └── Revisi PPT/              # daftar revisi slide + Revisi_PPT_v1.7.pdf
 ```
@@ -43,6 +44,8 @@ docs/
 | [`bidak_berjalan.png`](gambar/bidak_berjalan.png) | Bidak berjalan setelah dadu dikocok |
 | [`dadu_3d.png`](gambar/dadu_3d.png) | Dadu 3D dilempar ke papan |
 | [`jawaban_salah.png`](gambar/jawaban_salah.png) | Jawaban salah, giliran dilewati |
+| [`soal_ular.png`](gambar/soal_ular.png) | Soal Sejarah Indonesia saat bidak berhenti di kepala ular |
+| [`turun_ular.png`](gambar/turun_ular.png) | Soal ular dijawab salah, bidak turun ke ekor ular |
 | [`rumus_pecahan.png`](gambar/rumus_pecahan.png) · [`rumus_invers.png`](gambar/rumus_invers.png) | Soal Matematika dengan rumus bersusun |
 | [`pemenang.png`](gambar/pemenang.png) | Layar pemenang & peringkat |
 

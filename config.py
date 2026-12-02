@@ -22,7 +22,7 @@ IS_ANDROID = hasattr(sys, "getandroidapilevel") or "ANDROID_ARGUMENT" in os.envi
 
 # ---------------------------------------------------------------- layar
 JUDUL = "Ular Tangga Kuis"
-VERSI = "1.7"   # satu-satunya tempat nomor versi; installer & menu mengikuti
+VERSI = "1.8"   # satu-satunya tempat nomor versi; installer & menu mengikuti
 LEBAR, TINGGI = 1280, 720
 FPS = 60
 # HP: 30 FPS sudah halus untuk game papan, dan CPU tidak cepat panas lalu melambat
@@ -71,8 +71,12 @@ JEDA_BOT = 1.5           # detik, bot "berpikir"
 MIN_PEMAIN, MAKS_PEMAIN = 2, 4
 MAKS_NAMA = 12
 
-KATEGORI = ["Matematika", "Penjas Orkes", "Sejarah Indonesia"]
+# Mapel yang bisa dipilih untuk soal giliran. "Campuran" = Matematika + Penjas Orkes.
+KATEGORI = ["Matematika", "Penjas Orkes"]
 KATEGORI_CAMPURAN = "Campuran"
+# v1.8: soal Sejarah Indonesia hanya muncul saat bidak berhenti di kepala ular.
+# Benar: tetap di kepala ular (+SKOR_BENAR). Salah / waktu habis: turun ke ekor ular.
+KATEGORI_ULAR = "Sejarah Indonesia"
 HURUF_JAWABAN = ("A", "B", "C", "D")
 
 # ---------------------------------------------------------------- tata letak

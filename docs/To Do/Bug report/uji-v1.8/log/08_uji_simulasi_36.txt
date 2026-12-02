@@ -1,0 +1,37 @@
+﻿SELESAI mode=pass kesulitan=Mudah  pemain=2 kategori=Matematika        pemenang=Siswa 2  frame=6486 log=52
+SELESAI mode=bot kesulitan=Sedang pemain=2 kategori=Matematika        pemenang=Siswa 1  frame=4464 log=34
+SELESAI mode=pass kesulitan=Sulit  pemain=2 kategori=Matematika        pemenang=Siswa 2  frame=4364 log=38
+SELESAI mode=bot kesulitan=Mudah  pemain=2 kategori=Penjas Orkes      pemenang=Siswa 1  frame=8318 log=67
+SELESAI mode=pass kesulitan=Sedang pemain=2 kategori=Penjas Orkes      pemenang=Siswa 2  frame=5426 log=47
+SELESAI mode=bot kesulitan=Sulit  pemain=2 kategori=Penjas Orkes      pemenang=Bot 1    frame=9399 log=67
+SELESAI mode=pass kesulitan=Mudah  pemain=2 kategori=Campuran          pemenang=Siswa 2  frame=8180 log=70
+SELESAI mode=bot kesulitan=Sedang pemain=2 kategori=Campuran          pemenang=Siswa 1  frame=3740 log=29
+SELESAI mode=pass kesulitan=Sulit  pemain=2 kategori=Campuran          pemenang=Siswa 1  frame=7805 log=68
+SELESAI mode=bot kesulitan=Mudah  pemain=2 kategori=Matematika        pemenang=Siswa 1  frame=4955 log=55
+SELESAI mode=pass kesulitan=Sedang pemain=2 kategori=Matematika        pemenang=Siswa 1  frame=6152 log=47
+SELESAI mode=bot kesulitan=Sulit  pemain=2 kategori=Matematika        pemenang=Bot 1    frame=8284 log=67
+SELESAI mode=pass kesulitan=Mudah  pemain=3 kategori=Penjas Orkes      pemenang=Siswa 2  frame=7473 log=59
+SELESAI mode=bot kesulitan=Sedang pemain=3 kategori=Penjas Orkes      pemenang=Siswa 1  frame=12188 log=95
+SELESAI mode=pass kesulitan=Sulit  pemain=3 kategori=Penjas Orkes      pemenang=Siswa 2  frame=4649 log=42
+SELESAI mode=bot kesulitan=Mudah  pemain=3 kategori=Campuran          pemenang=Siswa 1  frame=11992 log=96
+SELESAI mode=pass kesulitan=Sedang pemain=3 kategori=Campuran          pemenang=Siswa 1  frame=5336 log=48
+SELESAI mode=bot kesulitan=Sulit  pemain=3 kategori=Campuran          pemenang=Bot 1    frame=8459 log=55
+SELESAI mode=pass kesulitan=Mudah  pemain=3 kategori=Matematika        pemenang=Siswa 3  frame=5554 log=63
+SELESAI mode=bot kesulitan=Sedang pemain=3 kategori=Matematika        pemenang=Bot 2    frame=11567 log=83
+SELESAI mode=pass kesulitan=Sulit  pemain=3 kategori=Matematika        pemenang=Siswa 2  frame=6868 log=55
+SELESAI mode=bot kesulitan=Mudah  pemain=3 kategori=Penjas Orkes      pemenang=Bot 2    frame=11661 log=95
+SELESAI mode=pass kesulitan=Sedang pemain=3 kategori=Penjas Orkes      pemenang=Siswa 2  frame=9096 log=92
+SELESAI mode=bot kesulitan=Sulit  pemain=3 kategori=Penjas Orkes      pemenang=Bot 1    frame=11515 log=97
+SELESAI mode=pass kesulitan=Mudah  pemain=4 kategori=Campuran          pemenang=Siswa 1  frame=5797 log=49
+SELESAI mode=bot kesulitan=Sedang pemain=4 kategori=Campuran          pemenang=Siswa 1  frame=5156 log=35
+SELESAI mode=pass kesulitan=Sulit  pemain=4 kategori=Campuran          pemenang=Siswa 1  frame=19196 log=177
+SELESAI mode=bot kesulitan=Mudah  pemain=4 kategori=Matematika        pemenang=Siswa 1  frame=13520 log=112
+SELESAI mode=pass kesulitan=Sedang pemain=4 kategori=Matematika        pemenang=Siswa 2  frame=5783 log=45
+SELESAI mode=bot kesulitan=Sulit  pemain=4 kategori=Matematika        pemenang=Bot 1    frame=11269 log=105
+SELESAI mode=pass kesulitan=Mudah  pemain=4 kategori=Penjas Orkes      pemenang=Siswa 2  frame=6999 log=57
+SELESAI mode=bot kesulitan=Sedang pemain=4 kategori=Penjas Orkes      pemenang=Bot 2    frame=24061 log=212
+SELESAI mode=pass kesulitan=Sulit  pemain=4 kategori=Penjas Orkes      pemenang=Siswa 3  frame=12786 log=109
+SELESAI mode=bot kesulitan=Mudah  pemain=4 kategori=Campuran          pemenang=Siswa 1  frame=12024 log=89
+SELESAI mode=pass kesulitan=Sedang pemain=4 kategori=Campuran          pemenang=Siswa 4  frame=21676 log=188
+SELESAI mode=bot kesulitan=Sulit  pemain=4 kategori=Campuran          pemenang=Bot 1    frame=16436 log=103
+SEMUA SIMULASI SELESAI TANPA CRASH

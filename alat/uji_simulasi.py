@@ -28,7 +28,7 @@ for ronde in range(JUMLAH_RONDE):
     app.mode = mode
     app._App__terapkan_mode()
     app.kesulitan = ["Mudah", "Sedang", "Sulit"][ronde % 3]
-    app.kategori = ["Matematika", "Penjas Orkes", "Sejarah Indonesia", "Campuran"][(ronde // 3) % 4]
+    app.kategori = ["Matematika", "Penjas Orkes", "Campuran"][(ronde // 3) % 3]
     app.jumlah = 2 + (ronde // 12) % 3
     for i, k in enumerate(app.kolom_nama[:app.jumlah]):
         if k.bisa_diubah:

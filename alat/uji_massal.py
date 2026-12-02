@@ -30,7 +30,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame  # noqa: E402
 
 pygame.init()
-from config import KESULITAN, KATEGORI, KATEGORI_CAMPURAN, JUMLAH_PETAK, SKOR_BENAR, BONUS_TANGGA, VERSI  # noqa: E402
+from config import KESULITAN, KATEGORI, KATEGORI_CAMPURAN, KATEGORI_ULAR, JUMLAH_PETAK, SKOR_BENAR, BONUS_TANGGA, VERSI  # noqa: E402
 from game import GameManager, MENJAWAB, HASIL_JAWABAN, MENUNGGU_DADU, BERGERAK, SELESAI  # noqa: E402
 from papan import Papan  # noqa: E402
 from pemain import Pemain, Bot  # noqa: E402
@@ -70,6 +70,51 @@ def posisi_wasit(awal, langkah, tangga, ular):
     return pos, jalur, efek
 
 
+def periksa_soal_ular(gm, p, kepala, ekor, bank, terlihat, label, tingkat):
+    """v1.8: di kepala ular pemain yang sama menjawab soal Sejarah.
+    Benar: tetap di kepala ular, +10. Salah / waktu habis: turun ke ekor."""
+    kunci_ular = (tingkat, "ular")
+    if gm.state != MENJAWAB or not gm.soal_ular or gm.pemain_aktif is not p:
+        langgar(f"{label}: di kepala ular {kepala} tidak muncul soal ular ({gm.state})")
+        return
+    if gm.petak_ular != (kepala, ekor):
+        langgar(f"{label}: petak ular {gm.petak_ular}, wasit {(kepala, ekor)}")
+    soal = gm.soal_aktif
+    if bank.baru_diacak:
+        terlihat[kunci_ular].clear()
+        hitung[tingkat]["soal ular diacak ulang"] += 1
+    if soal.kategori != KATEGORI_ULAR or soal.tingkat != tingkat:
+        langgar(f"{label}: soal ular {soal.id} {soal.kategori}/{soal.tingkat}")
+    if soal.id in terlihat[kunci_ular]:
+        langgar(f"{label}: soal ular {soal.id} berulang sebelum habis")
+    terlihat[kunci_ular].add(soal.id)
+    if gm.kocok_dadu() is not None:
+        langgar(f"{label}: dadu bisa dikocok saat soal ular")
+    skor0 = p.skor
+    if p.is_bot():
+        gm.jawab(p.pilih_jawaban(soal))
+    else:
+        r = random.random()
+        if r < 0.10:
+            gm.kurangi_waktu(31)
+        elif r < 0.55:
+            gm.jawab(soal.kunci)
+        else:
+            gm.jawab(next(h for h in "ABCD" if h != soal.kunci))
+    benar = gm.benar_terakhir
+    hitung[tingkat]["soal ular benar" if benar else "soal ular salah"] += 1
+    if p.posisi != kepala or gm.state != HASIL_JAWABAN:
+        langgar(f"{label}: setelah menjawab soal ular posisi {p.posisi} state {gm.state}")
+    if p.skor != skor0 + (SKOR_BENAR if benar else 0):
+        langgar(f"{label}: skor soal ular {p.skor}")
+    gm.lanjut_setelah_hasil()
+    seharusnya = kepala if benar else ekor
+    if p.posisi != seharusnya:
+        langgar(f"{label}: soal ular {'benar' if benar else 'salah'} posisi {p.posisi}, wasit {seharusnya}")
+    if gm.state != MENJAWAB or gm.soal_ular or gm.pemain_aktif is p and len(gm.pemain) > 1:
+        langgar(f"{label}: setelah soal ular giliran tidak pindah ({gm.state})")
+
+
 def main_satu(gm, papan, bank, terlihat, label, mode):
     """Memainkan satu permainan sampai selesai sambil memeriksa semua aturan."""
     tangga, ular = papan.tangga, papan.ular
@@ -94,6 +139,8 @@ def main_satu(gm, papan, bank, terlihat, label, mode):
             hitung[tingkat]["bank diacak ulang"] += 1
         if soal.tingkat != tingkat:
             langgar(f"{label}: soal {soal.id} tingkat {soal.tingkat}, papan {tingkat}")
+        if soal.kategori not in KATEGORI:
+            langgar(f"{label}: soal giliran {soal.id} bermapel {soal.kategori}")
         if gm.kategori != KATEGORI_CAMPURAN and soal.kategori != gm.kategori:
             if bank.dipinjam:
                 hitung[tingkat]["soal dipinjam dari mapel lain"] += 1
@@ -148,6 +195,8 @@ def main_satu(gm, papan, bank, terlihat, label, mode):
         if gm.kocok_dadu() is not None:
             langgar(f"{label}: dadu bisa dikocok dua kali")
         akhir, jalur, efek = posisi_wasit(pos0, nilai, tangga, ular)
+        if efek == "ular":
+            akhir = jalur[-1]  # v1.8: belum turun, menunggu soal ular
         if gm.state != BERGERAK:
             langgar(f"{label}: setelah kocok state {gm.state}")
         if p.posisi != akhir:
@@ -164,6 +213,12 @@ def main_satu(gm, papan, bank, terlihat, label, mode):
         if max(jalur) == JUMLAH_PETAK and jalur[-1] != JUMLAH_PETAK:
             hitung[tingkat]["memantul"] += 1
         gm.selesai_animasi()
+        if efek == "ular":
+            periksa_soal_ular(gm, p, akhir, ular[akhir], bank, terlihat, label, tingkat)
+            urutan += 1
+            continue
+        if gm.soal_ular:
+            langgar(f"{label}: soal ular muncul padahal tidak di kepala ular ({akhir})")
         if akhir == JUMLAH_PETAK:
             if gm.state != SELESAI or gm.pemenang is not p:
                 langgar(f"{label}: mendarat di 64 tapi tidak menang")
@@ -235,12 +290,12 @@ def tulis_laporan(total, main_lagi, durasi):
         f"(seed {SEED}, {durasi:.0f} detik).",
         "",
         f"**{total} permainan penuh** dimainkan otomatis ({main_lagi} di antaranya lewat tombol Main Lagi), "
-        "mencakup semua kombinasi 3 kesulitan x 4 kategori soal x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. "
-        "Bank soal yang sama dipakai untuk 72 permainan berturut-turut, sehingga soal benar-benar habis, "
+        "mencakup semua kombinasi 3 kesulitan x 3 kategori soal (Matematika, Penjas Orkes, Campuran) x 2 mode (Pass & Play, vs Bot) x 2-4 pemain. "
+        "Bank soal yang sama dipakai untuk 54 permainan berturut-turut, sehingga soal benar-benar habis, "
         "dipinjam dari mapel lain, lalu diacak ulang.",
         "",
         "Setiap giliran dicek oleh wasit independen: alur state, tingkat & mapel soal, soal tidak berulang, "
-        "skor (+10 benar, +5 tangga), posisi akhir (dadu + pantulan + tangga/ular), urutan giliran, dadu terkunci "
+        "skor (+10 benar, +5 tangga), posisi akhir (dadu + pantulan + tangga), soal ular Sejarah di kepala ular (benar tetap, salah turun), urutan giliran, dadu terkunci "
         "sebelum jawaban benar, dan pemenang tepat di petak 64.",
         "",
         f"## Hasil: {'LULUS, 0 pelanggaran' if jumlah_langgar == 0 else f'{jumlah_langgar} PELANGGARAN'}",
@@ -278,7 +333,9 @@ def tulis_laporan(total, main_lagi, durasi):
         f"| Soal dijawab | {sel(lambda k: str(hitung[k]['jawaban benar'] + hitung[k]['jawaban salah']))} |",
         f"| Bot menjawab benar (target) | {sel(lambda k: persen(hitung[k]['bot benar'], hitung[k]['jawaban bot']) + ' (' + str(int(KESULITAN[k]['akurasi_bot'] * 100)) + '%)')} |",
         f"| Kena tangga per 100 langkah | {sel(lambda k: per_langkah(k, 'kena tangga'))} |",
-        f"| Kena ular per 100 langkah | {sel(lambda k: per_langkah(k, 'kena ular'))} |",
+        f"| Berhenti di kepala ular per 100 langkah | {sel(lambda k: per_langkah(k, 'kena ular'))} |",
+        f"| Soal ular dijawab benar (bertahan) | {sel(lambda k: persen(hitung[k]['soal ular benar'], hitung[k]['soal ular benar'] + hitung[k]['soal ular salah']))} |",
+        f"| Soal ular diacak ulang | {sel(lambda k: str(hitung[k]['soal ular diacak ulang']))} |",
         f"| Langkah memantul di 64 | {sel(lambda k: str(hitung[k]['memantul']))} |",
         f"| Soal dipinjam dari mapel lain | {sel(lambda k: str(hitung[k]['soal dipinjam dari mapel lain']))} |",
         f"| Bank soal tingkat itu diacak ulang | {sel(lambda k: str(hitung[k]['bank diacak ulang']))} |",
