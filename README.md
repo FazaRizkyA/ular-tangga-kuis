@@ -1,11 +1,11 @@
 # Ular Tangga Kuis
 
 <p align="center">
-  <a href="docs/video/demo_v1.8.mp4">
-    <img src="docs/video/pratinjau_demo.webp" width="560" alt="Cuplikan video demo Ular Tangga Kuis v1.8">
+  <a href="docs/video/demo_v1.9.mp4">
+    <img src="docs/video/pratinjau_demo.webp" width="560" alt="Cuplikan video demo Ular Tangga Kuis v1.9">
   </a>
   <br>
-  <a href="docs/video/demo_v1.8.mp4"><b>▶ Tonton video demo v1.8 (88 detik, dengan suara)</b></a>
+  <a href="docs/video/demo_v1.9.mp4"><b>▶ Tonton video demo v1.9 (92 detik, dengan suara)</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest"><b>⬇ Unduh untuk Windows &amp; Android</b></a>
 </p>
@@ -202,7 +202,7 @@ ular-tangga-kuis/
 │   └── buat_sheet_dadu.py
 ├── docs/
 │   ├── gambar/              # tangkapan layar untuk README
-│   └── video/               # video demo v1.8 + pratinjau
+│   └── video/               # video demo v1.9 + pratinjau
 ├── .github/workflows/
 │   └── android.yml          # build APK otomatis (GitHub Actions)
 └── .impeccable/             # catatan desain (arah visual & token)
