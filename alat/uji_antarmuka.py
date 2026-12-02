@@ -243,5 +243,57 @@ batas = 500 - 150 - 34 - 112  # lebar kolom nama di tabel peringkat
 tampil = M.potong_teks(p.nama, font, batas)
 cek("BUG-5 nama di tabel peringkat tidak melewati kolom PETAK", font.size(tampil)[0] <= batas)
 
+# v1.9: pop-up versi baru (GitHub diganti data palsu, tanpa internet)
+from pembaruan import CekPembaruan  # noqa: E402
+
+dibuka = []
+M.buka_halaman = lambda *a: dibuka.append(True) or True
+cek("UPD tes tidak menyentuh internet (driver dummy)", app.cek_pembaruan is None)
+
+
+def pasang_cek(tag):
+    app.cek_pembaruan = CekPembaruan(M.VERSI, ambil=lambda _v: '{"tag_name": "%s"}' % tag)
+    app.cek_pembaruan.cek()
+    app.dialog_pembaruan = app.pembaruan_ditutup = False
+
+
+pasang_cek("v99.0")
+app.layar_aktif = "main"
+app.update(0.05)
+cek("UPD versi baru ditemukan saat bermain: pop-up tidak memotong permainan", not app.dialog_pembaruan)
+app.gm = None
+app.layar_aktif = "menu"
+app.update(0.05)
+app.render()
+cek("UPD versi lebih baru di GitHub: pop-up muncul di Menu Utama", app.dialog_pembaruan)
+klik(app.t_mulai.rect)
+cek("UPD ketukan MULAI tepat saat pop-up muncul tidak menekan UNDUH",
+    app.layar_aktif == "menu" and app.dialog_pembaruan and not dibuka)
+app.update(0.7)
+klik(app.t_keluar.rect)
+klik(app.t_cara.rect)
+cek("UPD tombol KELUAR / CARA BERMAIN di belakang pop-up tidak bisa diketuk",
+    app.berjalan and app.layar_aktif == "menu" and app.dialog_pembaruan)
+klik(app.t_nanti.rect)
+app.update(0.05)
+cek("UPD NANTI menutup pop-up dan tidak muncul lagi", not app.dialog_pembaruan and not dibuka)
+pasang_cek("v99.0")
+app.update(0.05)
+app.update(0.7)
+app.render()
+klik(app.t_unduh.rect)
+cek("UPD UNDUH membuka halaman Releases lalu menutup pop-up", dibuka and not app.dialog_pembaruan)
+pasang_cek("v99.0")
+app.update(0.05)
+tombol(pygame.K_AC_BACK)
+cek("UPD Back menutup pop-up (bukan dialog tutup aplikasi)", not app.dialog_pembaruan and not app.konfirmasi and app.berjalan)
+for tag in (f"v{M.VERSI}", "v1.0", "bukan-versi"):
+    pasang_cek(tag)
+    app.update(0.05)
+    app.render()
+    if app.dialog_pembaruan:
+        break
+cek("UPD versi sama / lebih lama / tidak dikenali: pop-up tidak muncul", not app.dialog_pembaruan)
+
 print(f"\n{'SEMUA LULUS' if not gagal else f'{gagal} GAGAL'} ({'Android ' + sys.argv[1] if ANDROID else 'PC'})")
 sys.exit(1 if gagal else 0)

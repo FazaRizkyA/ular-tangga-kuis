@@ -336,6 +336,41 @@ gm, _, _ = buat_game()
 cek("Bot akurasi 100% selalu benar", Bot("B", (0, 0, 0), 2, akurasi=1.0).pilih_jawaban(gm.soal_aktif) == gm.soal_aktif.kunci)
 cek("Pemain manusia tidak memilih sendiri", Pemain("H", (0, 0, 0), 1).pilih_jawaban(gm.soal_aktif) is None)
 
+# --- v1.9: cek versi terbaru di GitHub (tanpa internet: pengambil data diganti) ---
+from pembaruan import CekPembaruan, urai_versi, lebih_baru  # noqa: E402
+
+cek("Cek versi: 'v1.9', '1.9', '1.9.0' dibaca sama", urai_versi("v1.9") == urai_versi("1.9") == urai_versi("1.9.0") == (1, 9))
+cek("Cek versi: teks aneh ('', 'beta', None) tidak dianggap versi",
+    urai_versi("") is None and urai_versi("beta") is None and urai_versi(None) is None)
+cek("Cek versi: 1.10 lebih baru dari 1.9 (bukan dibanding sebagai teks)", lebih_baru("v1.10", "1.9"))
+cek("Cek versi: versi sama atau lebih lama tidak dianggap baru",
+    not lebih_baru("v1.9", "1.9") and not lebih_baru("v1.8", "1.9") and not lebih_baru("v1.9.0", "1.9"))
+
+
+def cek_dengan(jawaban, versi="1.9"):
+    def ambil(_versi):
+        if isinstance(jawaban, Exception):
+            raise jawaban
+        return jawaban
+    c = CekPembaruan(versi, ambil=ambil)
+    c.mulai()
+    c.tunggu(5)
+    return c
+
+
+c = cek_dengan('{"tag_name": "v2.0"}')
+cek("Cek versi: GitHub v2.0 > 1.9, pop-up perlu muncul", c.selesai and c.ada_pembaruan and c.versi_github == "2.0")
+c = cek_dengan('{"tag_name": "v1.9"}')
+cek("Cek versi: GitHub sama (v1.9), pop-up tidak muncul", c.selesai and not c.ada_pembaruan and c.versi_github == "1.9")
+c = cek_dengan('{"tag_name": "v1.8"}')
+cek("Cek versi: GitHub lebih lama (v1.8), pop-up tidak muncul", c.selesai and not c.ada_pembaruan)
+c = cek_dengan(OSError("tidak ada internet"))
+cek("Cek versi: tanpa internet tidak crash dan diam", c.selesai and not c.ada_pembaruan and "OSError" in c.pesan)
+c = cek_dengan(TimeoutError("lambat"))
+cek("Cek versi: GitHub lambat (timeout) tidak crash dan diam", c.selesai and not c.ada_pembaruan)
+hasil = [cek_dengan(j) for j in ("bukan json", "[]", '{"message": "rate limit"}', '{"tag_name": "rilis-baru"}')]
+cek("Cek versi: jawaban rusak / batas akses GitHub tidak crash dan diam", all(h.selesai and not h.ada_pembaruan for h in hasil))
+
 print()
 print("SEMUA LULUS" if gagal == 0 else f"{gagal} UJI GAGAL")
 sys.exit(1 if gagal else 0)

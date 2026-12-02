@@ -31,6 +31,7 @@ from dadu3d import Dadu3D, DaduRender, SUDUT_AKHIR
 from soal import BankSoal
 from dadu import Dadu
 from papan import Papan
+from pembaruan import CekPembaruan, buka_halaman
 from game import (
     GameManager, MENJAWAB, HASIL_JAWABAN, MENUNGGU_DADU, BERGERAK, SELESAI,
 )
@@ -161,6 +162,16 @@ class App:
         self.pesan_error = ""
         self.waktu = 0.0
         self.berjalan = True
+
+        # v1.9: cek versi terbaru di GitHub (latar belakang, diam bila offline / sudah terbaru)
+        self.dialog_pembaruan = False
+        self.umur_pembaruan = 0.0
+        self.pembaruan_ditutup = False
+        self.pembaruan_dilaporkan = False
+        self.cek_pembaruan = None
+        if cek_pembaruan_aktif():
+            self.cek_pembaruan = CekPembaruan(VERSI)
+            self.cek_pembaruan.mulai()
 
         self.__siapkan_menu()
         self.__siapkan_setup()
@@ -389,6 +400,12 @@ class App:
 
     def __tombol_keyboard(self, event):
         kembali = event.key in (pygame.K_ESCAPE, pygame.K_AC_BACK)
+        if self.dialog_pembaruan:
+            if kembali:
+                self.__tutup_pembaruan()
+            elif event.key == pygame.K_RETURN and self.umur_pembaruan >= JEDA_KETUK_PEMBARUAN:
+                self.__tutup_pembaruan(unduh=True)
+            return
         if self.konfirmasi:
             if kembali:
                 self.konfirmasi = False
@@ -431,6 +448,30 @@ class App:
         # waktu soal tidak berjalan saat dialog terbuka atau aplikasi di latar belakang
         if self.layar_aktif == "main" and self.gm and not self.konfirmasi and not self.di_latar:
             self.__update_game(dt)
+        self.__periksa_pembaruan(dt)
+
+    def __periksa_pembaruan(self, dt):
+        """Pop-up versi baru hanya di Menu Utama, tidak pernah memotong permainan."""
+        cp = self.cek_pembaruan
+        if cp is None or not cp.selesai:
+            return
+        if self.dialog_pembaruan:
+            self.umur_pembaruan += dt
+        if not self.pembaruan_dilaporkan:
+            self.pembaruan_dilaporkan = True
+            print(f"[UTK] cek pembaruan: {cp.pesan}", flush=True)
+        if (cp.ada_pembaruan and not self.pembaruan_ditutup and not self.dialog_pembaruan
+                and self.layar_aktif == "menu" and not self.konfirmasi):
+            self.dialog_pembaruan = True
+            self.umur_pembaruan = 0.0
+            self.suara.main("benar")
+
+    def __tutup_pembaruan(self, unduh=False):
+        self.dialog_pembaruan = False
+        self.pembaruan_ditutup = True  # sekali ditutup, tidak muncul lagi sampai aplikasi dibuka ulang
+        if unduh:
+            self.suara.main("klik")
+            buka_halaman()
 
     def render(self):
         layar = {
@@ -443,12 +484,22 @@ class App:
         layar()
         if self.konfirmasi:
             self.__gambar_konfirmasi()
+        elif self.dialog_pembaruan:
+            self.__gambar_pembaruan()
 
     def __mouse(self):
         return self.__ke_kanvas(pygame.mouse.get_pos())
 
     # ============================================================ klik
     def __klik(self, pos):
+        if self.dialog_pembaruan:
+            if self.umur_pembaruan < JEDA_KETUK_PEMBARUAN:
+                return  # pop-up baru muncul: ketukan yang tadinya untuk tombol MULAI diabaikan
+            if self.t_nanti.kena(pos):
+                self.__tutup_pembaruan()
+            elif self.t_unduh.kena(pos):
+                self.__tutup_pembaruan(unduh=True)
+            return
         if self.konfirmasi:
             if self.t_batal.kena(pos):
                 self.konfirmasi = False
@@ -494,6 +545,8 @@ class App:
         self.t_kembali_cara = Tombol((LEBAR // 2 - 120, 596, 240, 56), "KEMBALI", KUNING_CAT, TINTA)
         self.t_batal = Tombol((462, 392, 160, 52), "BATAL", KREM, TINTA)
         self.t_ya_keluar = Tombol((636, 392, 182, 52), "YA, KELUAR", MERAH_CAT, KREM)
+        self.t_nanti = Tombol((452, 414, 170, 54), "NANTI", KREM, TINTA)
+        self.t_unduh = Tombol((636, 414, 192, 54), "UNDUH", KUNING_CAT, TINTA)
 
     def __gambar_papan_nama(self, rect, baris_atas, baris_bawah):
         """Papan nama stan: papan merah besar dan plakat kuning di bawahnya."""
@@ -1394,6 +1447,39 @@ class App:
         mouse = self.__mouse()
         self.t_batal.gambar(c, self.huruf, mouse)
         self.t_ya_keluar.gambar(c, self.huruf, mouse)
+
+    def __gambar_pembaruan(self):
+        c = self.canvas
+        redupkan(c, 160)
+        kotak = pygame.Rect(420, 226, 440, 268)
+        papan_cat(c, kotak, KREM, radius=14)
+        pita = pygame.Rect(kotak.x, kotak.y, kotak.w, 62)
+        papan_cat(c, pita, KUNING_CAT, radius=14)
+        tulis(c, "VERSI BARU TERSEDIA!", self.huruf.label, TINTA, pita.center, "center")
+        cp = self.cek_pembaruan
+        baris = [(f"Versi {cp.versi_github} sudah ada di GitHub.", self.huruf.teks_tebal, TINTA),
+                 (f"Kamu memakai versi {VERSI}.", self.huruf.kecil, TINTA_LEMBUT),
+                 ("Unduh versi terbaru di halaman Releases.", self.huruf.kecil, TINTA_LEMBUT)]
+        y = kotak.y + 98
+        for isi, f, warna in baris:
+            for b in bungkus_teks(isi, f, 380):
+                tulis(c, b, f, warna, (kotak.centerx, y), "center")
+                y += 26
+        mouse = self.__mouse()
+        self.t_nanti.gambar(c, self.huruf, mouse)
+        self.t_unduh.gambar(c, self.huruf, mouse)
+
+
+JEDA_KETUK_PEMBARUAN = 0.6  # detik; tombol UNDUH berada di posisi tombol MULAI
+
+
+def cek_pembaruan_aktif():
+    """Cek versi di GitHub hanya saat aplikasi dipakai sungguhan.
+    Alat uji (driver layar dummy) tidak menyentuh internet, kecuali UTK_CEK_PEMBARUAN=1."""
+    paksa = os.environ.get("UTK_CEK_PEMBARUAN")
+    if paksa is not None:
+        return paksa == "1"
+    return os.environ.get("SDL_VIDEODRIVER") != "dummy"
 
 
 def siapkan_layar():

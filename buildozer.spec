@@ -17,7 +17,8 @@ version.filename = %(source.dir)s/config.py
 
 # Versi dikunci: resep pygame (2.1) di python-for-android cocok dengan Python 3.10.
 # Python 3.11+ memindahkan header longintrepr.h sehingga pygame gagal dikompilasi.
-requirements = python3==3.10.10,hostpython3==3.10.10,pygame
+# v1.9: openssl + certifi untuk https ke GitHub (cek versi), pyjnius untuk membuka browser.
+requirements = python3==3.10.10,hostpython3==3.10.10,pygame,openssl,certifi,pyjnius
 
 icon.filename = %(source.dir)s/assets/icon.png
 presplash.filename = %(source.dir)s/assets/icon.png
@@ -26,8 +27,8 @@ android.presplash_color = #1C4A98
 orientation = landscape
 fullscreen = 1
 
-# Tidak meminta izin apa pun (100% offline, tanpa internet)
-android.permissions =
+# Game tetap 100% bisa dimainkan offline. INTERNET hanya untuk cek versi terbaru di GitHub (v1.9).
+android.permissions = INTERNET
 
 android.api = 33
 android.minapi = 24

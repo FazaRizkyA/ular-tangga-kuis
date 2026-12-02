@@ -86,6 +86,10 @@ Revisi aturan ular v1.8 ([detail](uji-v1.8/README.md)):
 > 12.000 permainan fuzz logika, 25/25 uji antarmuka di 4 layar). Masih terbuka: AND-4 dan KIN-1 (coba di HP
 > sungguhan) serta SOAL-1 (opsional).
 
+Cek versi terbaru otomatis v1.9 ([detail](uji-v1.9/README.md)):
+
+- [x] **UPD-1** Tombol UNDUH di pop-up versi baru menimpa posisi tombol MULAI; ketukan MULAI tepat saat pop-up muncul bisa membuka browser · *diperbaiki v1.9: ketukan 0,6 detik pertama setelah pop-up muncul diabaikan*
+
 ---
 
 ## Status perbaikan v1.5

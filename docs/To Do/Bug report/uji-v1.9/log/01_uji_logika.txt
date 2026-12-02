@@ -1,0 +1,86 @@
+﻿pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+LULUS soal.json dimuat (900 soal dimuat): 600 soal giliran + 300 soal ular
+LULUS Mudah: Campuran 200 soal (Matematika + Penjas, tanpa Sejarah)
+LULUS Mudah Matematika: 100 soal, kunci A-D seimbang {'C': 25, 'B': 25, 'A': 25, 'D': 25}
+LULUS Mudah Penjas Orkes: 100 soal, kunci A-D seimbang {'C': 25, 'D': 25, 'B': 25, 'A': 25}
+LULUS Mudah Sejarah Indonesia: 100 soal, kunci A-D seimbang {'B': 25, 'D': 25, 'C': 25, 'A': 25}
+LULUS Sedang: Campuran 200 soal (Matematika + Penjas, tanpa Sejarah)
+LULUS Sedang Matematika: 100 soal, kunci A-D seimbang {'C': 25, 'A': 25, 'D': 25, 'B': 25}
+LULUS Sedang Penjas Orkes: 100 soal, kunci A-D seimbang {'B': 25, 'D': 25, 'C': 25, 'A': 25}
+LULUS Sedang Sejarah Indonesia: 100 soal, kunci A-D seimbang {'B': 25, 'A': 25, 'D': 25, 'C': 25}
+LULUS Sulit: Campuran 200 soal (Matematika + Penjas, tanpa Sejarah)
+LULUS Sulit Matematika: 100 soal, kunci A-D seimbang {'C': 25, 'B': 25, 'A': 25, 'D': 25}
+LULUS Sulit Penjas Orkes: 100 soal, kunci A-D seimbang {'A': 25, 'B': 25, 'D': 25, 'C': 25}
+LULUS Sulit Sejarah Indonesia: 100 soal, kunci A-D seimbang {'A': 25, 'C': 25, 'B': 25, 'D': 25}
+LULUS id soal unik
+LULUS teks soal tidak ada yang kembar
+LULUS 4 pilihan tiap soal berbeda
+LULUS Mudah: materi Matematika 4 x 25 {'Bunga tunggal & majemuk': 25, 'Fungsi komposisi': 25, 'Fungsi invers': 25, 'Mean, median, modus': 25}
+LULUS Sedang: materi Matematika 4 x 25 {'Bunga tunggal & majemuk': 25, 'Fungsi komposisi': 25, 'Fungsi invers': 25, 'Mean, median, modus': 25}
+LULUS Sulit: materi Matematika 4 x 25 {'Bunga tunggal & majemuk': 25, 'Fungsi komposisi': 25, 'Fungsi invers': 25, 'Mean, median, modus': 25}
+LULUS materi Penjas lengkap {'Renang': 98, 'Sepak bola': 100, 'Bulu tangkis': 102}
+LULUS semua soal & jawaban (termasuk rumus) muat di kartu []
+LULUS rumus Matematika memakai pecahan/pangkat tulis (tanpa '/' atau pangkat '^angka' polos)
+LULUS penata rumus mengenali pecahan, pangkat, akar, komposisi
+LULUS gambar dadu Blender (6 angka) termuat
+LULUS file dadu Blender hilang: tidak crash, memakai dadu buatan kode
+LULUS T10 file hilang -> 'File soal tidak ditemukan'
+LULUS T11 file rusak -> 'Format soal.json rusak'
+LULUS soal tidak valid dilewati, sisanya dipakai
+LULUS 100 soal Matematika Sulit keluar tanpa berulang, semuanya tingkat Sulit
+LULUS T12 soal ke-101 dipinjam dari mapel lain di tingkat yang sama
+LULUS 200 soal giliran Sulit keluar semua tanpa berulang, tidak ada soal Sejarah
+LULUS soal tingkat lain belum tersentuh
+LULUS baru setelah 200 soal giliran Sulit habis, soal diacak ulang
+LULUS kategori Campuran tidak pernah memberi soal Sejarah
+LULUS 100 soal ular Sedang keluar tanpa berulang, semuanya Sejarah Indonesia Sedang
+LULUS soal ular habis: tidak meminjam mapel lain, soal Sejarah diacak ulang
+LULUS game Mudah: soal yang keluar bertingkat Mudah
+LULUS game Sedang: soal yang keluar bertingkat Sedang
+LULUS game Sulit: soal yang keluar bertingkat Sulit
+LULUS dalam satu game soal tidak berulang
+LULUS Main Lagi memakai soal yang berbeda dari game sebelumnya
+LULUS ular makin banyak: [3, 5, 8]
+LULUS tangga makin sedikit: [6, 5, 4]
+LULUS bot makin pintar: [0.45, 0.65, 0.85]
+LULUS Mudah: letak ular & tangga sah (tidak saling tumpuk)
+LULUS Mudah: tangga tidak berdekatan/segaris 
+LULUS Sedang: letak ular & tangga sah (tidak saling tumpuk)
+LULUS Sedang: tangga tidak berdekatan/segaris 
+LULUS Sulit: letak ular & tangga sah (tidak saling tumpuk)
+LULUS Sulit: tangga tidak berdekatan/segaris 
+LULUS bot Sulit lebih sering benar (0.85) dari bot Mudah (0.46)
+LULUS T5 jawab benar +10 skor
+LULUS T5 tombol dadu terbuka (MENUNGGU_DADU)
+LULUS T14 kocok kedua diabaikan
+LULUS T4 jawab salah tanpa skor
+LULUS T4 giliran pindah
+LULUS waktu habis dianggap salah
+LULUS T6 Mudah: semua tangga naik +5
+LULUS T6 Mudah: di kepala ular muncul soal Sejarah Mudah; benar tetap (+10), salah turun ke ekor
+LULUS T6 Sedang: semua tangga naik +5
+LULUS T6 Sedang: di kepala ular muncul soal Sejarah Sedang; benar tetap (+10), salah turun ke ekor
+LULUS T6 Sulit: semua tangga naik +5
+LULUS T6 Sulit: di kepala ular muncul soal Sejarah Sulit; benar tetap (+10), salah turun ke ekor
+LULUS T7 60 + 5 memantul (61-64-63), berhenti di kepala ular 63 lalu muncul soal ular
+LULUS soal ular kehabisan waktu dianggap salah: turun 63 ke 45
+LULUS T8 mendarat tepat di 64 -> SELESAI
+LULUS T9 Main Lagi: posisi 1, skor 0, pemain sama
+LULUS T2 giliran 4 pemain berputar sesuai urutan
+LULUS setter skor menolak negatif
+LULUS pindah_ke menolak petak 65
+LULUS Bot akurasi 100% selalu benar
+LULUS Pemain manusia tidak memilih sendiri
+LULUS Cek versi: 'v1.9', '1.9', '1.9.0' dibaca sama
+LULUS Cek versi: teks aneh ('', 'beta', None) tidak dianggap versi
+LULUS Cek versi: 1.10 lebih baru dari 1.9 (bukan dibanding sebagai teks)
+LULUS Cek versi: versi sama atau lebih lama tidak dianggap baru
+LULUS Cek versi: GitHub v2.0 > 1.9, pop-up perlu muncul
+LULUS Cek versi: GitHub sama (v1.9), pop-up tidak muncul
+LULUS Cek versi: GitHub lebih lama (v1.8), pop-up tidak muncul
+LULUS Cek versi: tanpa internet tidak crash dan diam
+LULUS Cek versi: GitHub lambat (timeout) tidak crash dan diam
+LULUS Cek versi: jawaban rusak / batas akses GitHub tidak crash dan diam
+
+SEMUA LULUS

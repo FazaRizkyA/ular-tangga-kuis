@@ -10,19 +10,20 @@
   <a href="https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest"><b>⬇ Unduh untuk Windows &amp; Android</b></a>
 </p>
 
-Game papan edukasi ular tangga berbasis kuis untuk **Windows dan Android**, 100% offline, dibuat dengan Python 3.12 + Pygame.
-Versi terbaru: **1.8**.
+Game papan edukasi ular tangga berbasis kuis untuk **Windows dan Android**, 100% bisa dimainkan offline, dibuat dengan Python 3.12 + Pygame.
+Versi terbaru: **1.9**.
 Project Sumatif Akhir Semester Ganjil, SMK Krian 1 Sidoarjo 2026/2027 (XI PBTG).
 
 ### Sekilas
 
 | | |
 | --- | --- |
-| **Platform** | Windows 10/11 (installer .exe) dan Android 7.0+ (APK), 100% offline |
+| **Platform** | Windows 10/11 (installer .exe) dan Android 7.0+ (APK), 100% bisa dimainkan offline |
+| **Cek versi** (v1.9) | Bila terhubung internet, game diam-diam mengecek rilis terbaru di GitHub. Pop-up hanya muncul bila ada versi **lebih baru**; bila sama atau offline, tidak ada apa-apa |
 | **Bank soal** | 900 soal: 3 kesulitan x 3 mapel x 100. Matematika & Penjas Orkes untuk soal giliran, Sejarah Indonesia untuk **soal ular** |
 | **Mode** | Pass & Play 2-4 pemain atau vs Bot; kesulitan Mudah / Sedang / Sulit |
 | **OOP** | Encapsulation, Inheritance, Polymorphism, ditandai komentar di kode |
-| **Pengujian** | **Total 102.788 permainan simulasi + 1,16 juta frame uji antarmuka sejak v1.4, 0 crash** ([rekap](docs/HASIL_UJI.md#rekap-total-pengujian-v14--v18)) · 72 uji logika lulus · 11.000 permainan simulasi v1.8 dengan aturan soal ular, **0 pelanggaran** · 25 uji antarmuka (PC & Android) · 240.000 frame ketukan acak di 6 ukuran layar tanpa crash · 900 soal diperiksa · [optimalisasi v1.7: layar Android ±7× lebih cepat](docs/To%20Do/Bug%20report/uji-v1.7/README.md) · APK diuji di emulator Android 13 · [laporan bug: 14 dari 16 temuan diperbaiki](docs/To%20Do/Bug%20report/README.md) |
+| **Pengujian** | **Total 102.788 permainan simulasi + 1,16 juta frame uji antarmuka sejak v1.4, 0 crash** ([rekap](docs/HASIL_UJI.md#rekap-total-pengujian-v14--v18)) · 82 uji logika lulus · 11.000 permainan simulasi v1.8 dengan aturan soal ular, **0 pelanggaran** · 34 uji antarmuka (PC & Android) · 240.000 frame ketukan acak di 6 ukuran layar tanpa crash · 900 soal diperiksa · [optimalisasi v1.7: layar Android ±7× lebih cepat](docs/To%20Do/Bug%20report/uji-v1.7/README.md) · APK diuji di emulator Android 13 · [laporan bug: 14 dari 16 temuan diperbaiki](docs/To%20Do/Bug%20report/README.md) |
 
 ### Pintasan
 
@@ -141,6 +142,7 @@ menu dan installer mengikuti otomatis.
 
 | Versi | Perubahan |
 | --- | --- |
+| 1.9 | **Cek versi terbaru otomatis:** saat aplikasi dibuka dan ada internet, modul baru `pembaruan.py` (class `CekPembaruan`) bertanya ke GitHub versi rilis terbaru di thread latar belakang. Bila versi GitHub lebih baru, Menu Utama menampilkan pop-up "VERSI BARU TERSEDIA!" (NANTI / UNDUH ke halaman Releases); bila sama, lebih lama, offline, atau GitHub tidak menjawab, tidak ada pop-up. Pop-up tidak pernah muncul di tengah permainan, dan ketukan 0,6 detik pertama diabaikan agar ketukan MULAI tidak tertekan UNDUH. Yang dikirim ke GitHub hanya nama aplikasi + nomor versi. APK kini meminta izin INTERNET. Uji logika 82, uji antarmuka 34 pemeriksaan |
 | 1.8 | **Revisi aturan ular:** saat bidak berhenti di kepala ular muncul soal Sejarah Indonesia. Benar: +10 poin dan tetap di kepala ular; salah atau waktu habis: turun ke ekor ular. Sejarah Indonesia dihapus dari pilihan kategori (kini Matematika, Penjas Orkes, Campuran = Matematika + Penjas). Polymorphism baru `petak.soal_tantangan()`; uji logika 72 pemeriksaan; wasit uji massal dan fuzz logika ikut aturan baru |
 | 1.7 | Optimalisasi besar untuk Android dan PC: game tidak lagi "slow motion" di HP. Android digambar di 1280×720 lalu diperbesar SDL (`SCALED`) dengan target 30 FPS; animasi selalu mengikuti waktu nyata; panel, bohlam, kartu soal, dan rumus disimpan sebagai gambar siap tempel. Layar permainan Android ±7× lebih cepat digambar, PC tanpa GPU 2,2×. Perbaikan F11/Alt+Enter di mode SCALED (BUG-8) dan panah riwayat yang tampil sebagai kotak (BUG-9, kini "19 ke 35"). Diuji 11.000 permainan, fuzz UI 6 ukuran layar, uji memori 60 permainan, dan pemeriksaan 900 soal. Alat baru `ukur_kinerja.py`, `uji_memori.py`, `audit_soal.py` |
 | 1.6 | Perbaikan dari uji ulang tim v1.5: penanganan keluar-masuk aplikasi kini aktif di APK (pygame 2.1.0), emoji BMP (❤️ ☺) serta huruf Kiril/Han/Arab ikut dibuang dari nama, area sentuh SUARA tidak menindih kartu pemain, ketukan jawaban tepat walau kartu soal sedang meluncur; uji antarmuka jadi 23 pemeriksaan |
@@ -215,6 +217,7 @@ ular-tangga-kuis/
 | `papan.py` | Class `Papan`: 64 petak, letak tangga & ular sesuai kesulitan, gambar papan |
 | `soal.py` | Class `Soal` dan `BankSoal` (membaca `soal.json`) |
 | `dadu.py` | Class `Dadu` |
+| `pembaruan.py` | Class `CekPembaruan`: cek versi rilis terbaru di GitHub (latar belakang, diam bila offline), `buka_halaman()` membuka halaman unduhan |
 | `tampilan.py` | Komponen gambar: papan cat, bohlam, karcis, tombol, kolom teks |
 | `rumus.py` | Class `PenataRumus`: menggambar rumus seperti tulisan (pecahan bersusun bergaris, pangkat di atas, akar bergaris atas) |
 | `dadu3d.py` | Class `DaduRender`: animasi dadu 3D hasil render Blender dari `aset_sumber/dadu.glb`; class `Dadu3D`: dadu kubus buatan kode sebagai cadangan |
@@ -247,12 +250,12 @@ saat bermain ditangkap di loop utama dan aplikasi kembali ke Menu Utama dengan p
 ## Pengujian
 
 `venv\Scripts\python alat\uji_logika.py` menguji otomatis kasus T2, T4-T12, T14 dari PRD, aturan kesulitan, soal tidak berulang,
-jumlah soal per kesulitan dan mapel, letak tangga, soal ular di setiap kepala ular, dan apakah semua soal muat di layar (72 pemeriksaan).
+jumlah soal per kesulitan dan mapel, letak tangga, soal ular di setiap kepala ular, cek versi GitHub (tanpa internet), dan apakah semua soal muat di layar (82 pemeriksaan).
 `alat\uji_massal.py 10000` memainkan 11.000 permainan penuh dan memeriksa setiap giliran dengan wasit independen
-(0 pelanggaran), `alat\uji_antarmuka.py` memeriksa 25 kasus input dan sentuh di PC maupun emulasi Android,
+(0 pelanggaran), `alat\uji_antarmuka.py` memeriksa 34 kasus input, sentuh, dan pop-up versi baru di PC maupun emulasi Android,
 lalu `alat\uji_simulasi.py 36` memainkan 36 permainan lewat tampilan game tanpa crash.
 `alat\ukur_kinerja.py` mengukur waktu gambar per frame, `alat\uji_memori.py` memastikan memori tidak terus naik,
-dan `alat\audit_soal.py` memeriksa 900 soal. Laporan v1.8: [docs/To Do/Bug report/uji-v1.8](docs/To%20Do/Bug%20report/uji-v1.8/README.md).
+dan `alat\audit_soal.py` memeriksa 900 soal. Laporan v1.9: [docs/To Do/Bug report/uji-v1.9](docs/To%20Do/Bug%20report/uji-v1.9/README.md).
 Hasil lengkap dan statistiknya ada di **[docs/HASIL_UJI.md](docs/HASIL_UJI.md)**. T1, T3, T13 diuji manual lewat aplikasi dan installer.
 
 ## Sumber aset
@@ -265,14 +268,14 @@ Semua file ada di halaman **[Releases](https://github.com/FazaRizkyA/ular-tangga
 
 | Perangkat | File | Cara pasang |
 | --- | --- | --- |
-| Windows 10/11 | `Setup_UlarTanggaKuis_v1.8.exe` | Jalankan, ikuti petunjuk. Tidak butuh internet atau hak admin. |
-| HP/tablet Android 7.0+ | `UlarTanggaKuis_v1.8.apk` | Lihat langkah di bawah. |
+| Windows 10/11 | `Setup_UlarTanggaKuis_v1.9.exe` | Jalankan, ikuti petunjuk. Tidak butuh internet atau hak admin. |
+| HP/tablet Android 7.0+ | `UlarTanggaKuis_v1.9.apk` | Lihat langkah di bawah. |
 
 **Memasang di HP Android:**
 
 1. Buka halaman Releases di HP, unduh file `.apk`.
 2. Ketuk file yang sudah terunduh. Bila muncul peringatan, izinkan **Instal aplikasi tidak dikenal** untuk browser/File Manager.
-3. Ketuk **Instal**, lalu **Buka**. Game berjalan mendatar (landscape) dan 100% offline.
+3. Ketuk **Instal**, lalu **Buka**. Game berjalan mendatar (landscape) dan bisa dimainkan 100% offline. Bila ada internet, game memberi tahu saat versi baru tersedia.
 
 Di HP: ketuk jawaban dan tombol dadu dengan jari, ketuk kolom nama untuk memunculkan keyboard,
 tombol **Kembali** memunculkan konfirmasi keluar.
