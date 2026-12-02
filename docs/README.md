@@ -4,7 +4,7 @@ Versi game terbaru: **1.8** · [Unduh di Releases](https://github.com/FazaRizkyA
 
 | Ingin melihat... | Buka |
 | --- | --- |
-| Video demo v1.7 (72 detik, dengan suara; masih aturan ular lama) | [`video/demo_v1.7.mp4`](video/demo_v1.7.mp4) |
+| Video demo v1.8 (88 detik, dengan suara, termasuk soal ular) | [`video/demo_v1.8.mp4`](video/demo_v1.8.mp4) |
 | Ringkasan semua hasil pengujian (total 102.788 permainan + 1,16 juta frame) | [`HASIL_UJI.md`](HASIL_UJI.md#rekap-total-pengujian-v14--v18) |
 | Daftar bug & status perbaikan | [`To Do/Bug report/`](To%20Do/Bug%20report/README.md) |
 | Laporan terbaru: revisi aturan soal ular & uji ulang v1.8 | [`To Do/Bug report/uji-v1.8/`](To%20Do/Bug%20report/uji-v1.8/README.md) |
@@ -19,7 +19,7 @@ docs/
 ├── HASIL_UJI.md                 # ringkasan hasil uji semua versi (11.000 permainan simulasi, dll.)
 ├── gambar/                      # tangkapan layar game v1.8, 1280×720
 ├── video/
-│   ├── demo_v1.7.mp4            # video demo 1920×1080
+│   ├── demo_v1.8.mp4            # video demo 1920×1080
 │   └── pratinjau_demo.webp      # cuplikan animasi untuk README
 └── To Do/
     ├── Bug report/              # laporan bug & uji per versi
