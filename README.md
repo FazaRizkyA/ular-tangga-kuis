@@ -5,7 +5,7 @@
     <img src="docs/video/pratinjau_demo.webp" width="560" alt="Cuplikan video demo Ular Tangga Kuis v1.9">
   </a>
   <br>
-  <a href="docs/video/demo_v1.9.mp4"><b>▶ Tonton video demo v1.9 (92 detik, dengan suara)</b></a>
+  <a href="docs/video/demo_v1.9.mp4"><b>▶ Tonton video demo v1.9 (88 detik, dengan suara)</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/FazaRizkyA/ular-tangga-kuis/releases/latest"><b>⬇ Unduh untuk Windows &amp; Android</b></a>
 </p>
