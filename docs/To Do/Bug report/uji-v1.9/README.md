@@ -55,4 +55,5 @@ Semua log ada di [`log/`](log/).
 | [`skrip/fuzz_pembaruan.py`](skrip/fuzz_pembaruan.py) | 20.000 frame ketukan & tombol acak, pop-up dimunculkan ulang terus (±277 kali) | ✅ Tanpa crash di 3 ukuran layar, pop-up tidak pernah tampil di luar menu atau bersama dialog keluar |
 | [`skrip/cek_github_asli.py`](skrip/cek_github_asli.py) | GitHub **sungguhan** | ✅ Terpasang 1.9 dan 1.8: "sudah versi terbaru" (tanpa pop-up) · terpasang 1.7: pop-up "Versi 1.8" muncul 0,26 detik · alamat tidak ada: diam (`URLError`) |
 | Regresi | `uji_simulasi.py 12`, `kasus_v15.py` 23/23, `main_sentuh_v18.py`, `fuzz_ui_v17.py` 10.000 frame | ✅ Lulus |
-| APK di emulator Android 13 (GitHub Actions) | Log `[UTK] cek pembaruan: ...` membuktikan https ke GitHub berjalan di HP | Lihat hasil CI rilis v1.9 |
+| APK di emulator Android 13 (GitHub Actions) | Log `[UTK] cek pembaruan: ...` membuktikan https ke GitHub berjalan di HP | ✅ Terpasang, ±30 FPS, tanpa error Python. `[UTK] cek pembaruan: sudah versi terbaru (GitHub 1.8)` 0,57 detik setelah dibuka (sebelum v1.9 dirilis) |
+| Setelah rilis v1.9 | `CekPembaruan` ke GitHub sungguhan | ✅ Terpasang 1.8: "versi baru 1.9 tersedia" · terpasang 1.9: "sudah versi terbaru" (tanpa pop-up) |
