@@ -1,8 +1,0 @@
-﻿terpasang 1.9: selesai=True ada_pembaruan=False github=1.8 pesan='sudah versi terbaru (GitHub 1.8)' (0.59 s)
-terpasang 1.8: selesai=True ada_pembaruan=False github=1.8 pesan='sudah versi terbaru (GitHub 1.8)' (0.13 s)
-terpasang 1.7: selesai=True ada_pembaruan=True github=1.8 pesan='versi baru 1.8 tersedia' (0.15 s)
-alamat tidak ada: selesai=True ada_pembaruan=False pesan='tidak bisa dicek (URLError)'
-pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
-Hello from the pygame community. https://www.pygame.org/contribute.html
-[UTK] cek pembaruan: versi baru 1.8 tersedia
-pop-up muncul setelah 0.26 detik: True
