@@ -18,7 +18,8 @@ echo [2/4] Uji logika...
 venv\Scripts\python.exe alat\uji_logika.py || goto :gagal
 
 echo [3/4] PyInstaller...
-venv\Scripts\pyinstaller.exe --noconfirm --clean --noconsole --onedir ^
+rem "python -m PyInstaller" (bukan pyinstaller.exe) tetap jalan walau folder proyek dipindah/diganti nama.
+venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --noconsole --onedir ^
   --icon=icon.ico --name UlarTanggaKuis ^
   --add-data "assets;assets" --add-data "soal.json;." --add-data "icon.ico;." ^
   main.py || goto :gagal
